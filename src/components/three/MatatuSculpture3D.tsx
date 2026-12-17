@@ -1,0 +1,216 @@
+'use client';
+
+import React, { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
+
+interface MatatuSculpture3DProps {
+  className?: string;
+}
+
+export function MatatuSculpture3D({ className = '' }: MatatuSculpture3DProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [fallback, setFallback] = useState(false);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let renderer: THREE.WebGLRenderer;
+
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+      });
+    } catch {
+      setFallback(true);
+      return;
+    }
+
+    const width = container.clientWidth || 420;
+    const height = container.clientHeight || 360;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height);
+    renderer.setClearColor(0x000000, 0);
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
+    container.innerHTML = '';
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
+    camera.position.set(3.4, 2.2, 4.4);
+    camera.lookAt(0, 0.35, 0);
+
+    scene.add(new THREE.AmbientLight(0xf6f1e7, 0.95));
+    const key = new THREE.DirectionalLight(0xffcf70, 2.1);
+    key.position.set(4, 6, 5);
+    scene.add(key);
+
+    const rim = new THREE.DirectionalLight(0x22b591, 1.4);
+    rim.position.set(-5, 2, -4);
+    scene.add(rim);
+
+    const disposables: Array<{ dispose: () => void }> = [];
+    const track = <T extends { dispose: () => void }>(item: T): T => {
+      disposables.push(item);
+      return item;
+    };
+
+    const rig = new THREE.Group();
+    scene.add(rig);
+
+    const matObsidian = track(new THREE.MeshStandardMaterial({ color: 0x171412, roughness: 0.45, metalness: 0.3 }));
+    const matGold = track(new THREE.MeshStandardMaterial({ color: 0xd99b26, roughness: 0.25, metalness: 0.6 }));
+    const matTerracotta = track(new THREE.MeshStandardMaterial({ color: 0xc85a32, roughness: 0.4, metalness: 0.2 }));
+    const matEmerald = track(new THREE.MeshStandardMaterial({ color: 0x22b591, roughness: 0.35, metalness: 0.25 }));
+    const matGlow = track(new THREE.MeshStandardMaterial({ color: 0xffe29a, emissive: 0xd99b26, emissiveIntensity: 0.8 }));
+
+    // Lower Matatu Chassis
+    const chassis = new THREE.Mesh(track(new THREE.BoxGeometry(2.35, 0.58, 1.08)), matObsidian);
+    chassis.position.y = 0.48;
+    rig.add(chassis);
+
+    // Upper Cabin
+    const cabin = new THREE.Mesh(track(new THREE.BoxGeometry(2.15, 0.54, 1.02)), matTerracotta);
+    cabin.position.set(-0.08, 0.98, 0);
+    rig.add(cabin);
+
+    // Bold Graffiti Accent Stripes
+    const stripeLeft = new THREE.Mesh(track(new THREE.BoxGeometry(1.9, 0.2, 1.11)), matGold);
+    stripeLeft.position.set(-0.04, 0.52, 0);
+    rig.add(stripeLeft);
+
+    const accentPanel = new THREE.Mesh(track(new THREE.BoxGeometry(0.9, 0.26, 1.05)), matEmerald);
+    accentPanel.position.set(0.35, 0.98, 0);
+    rig.add(accentPanel);
+
+    // Headlight Glow Strip
+    const headlight = new THREE.Mesh(track(new THREE.BoxGeometry(0.06, 0.14, 0.86)), matGlow);
+    headlight.position.set(1.18, 0.42, 0);
+    rig.add(headlight);
+
+    // Rooftop Sound-Wave Fin
+    const roofRack = new THREE.Mesh(track(new THREE.BoxGeometry(1.5, 0.08, 0.82)), matGold);
+    roofRack.position.set(-0.1, 1.3, 0);
+    rig.add(roofRack);
+
+    // 4 Stylized Wheels
+    const wheelGeo = track(new THREE.CylinderGeometry(0.24, 0.24, 0.16, 20));
+    const wheelPositions: Array<[number, number, number]> = [
+      [0.72, 0.24, 0.54],
+      [0.72, 0.24, -0.54],
+      [-0.72, 0.24, 0.54],
+      [-0.72, 0.24, -0.54],
+    ];
+    wheelPositions.forEach(([wx, wy, wz]) => {
+      const wheel = new THREE.Mesh(wheelGeo, matObsidian);
+      wheel.rotation.x = Math.PI / 2;
+      wheel.position.set(wx, wy, wz);
+      const hub = new THREE.Mesh(track(new THREE.CylinderGeometry(0.11, 0.11, 0.18, 12)), matGold);
+      hub.rotation.x = Math.PI / 2;
+      hub.position.set(wx, wy, wz);
+      rig.add(wheel, hub);
+    });
+
+    // Kinetic Street-Art Orbit Rings
+    const ring1 = new THREE.Mesh(track(new THREE.TorusGeometry(1.85, 0.018, 8, 64)), matGold);
+    ring1.rotation.set(Math.PI / 2.2, 0.2, 0);
+    ring1.position.y = 0.55;
+    rig.add(ring1);
+
+    const ring2 = new THREE.Mesh(track(new THREE.TorusGeometry(1.55, 0.014, 8, 56)), matEmerald);
+    ring2.rotation.set(-Math.PI / 2.7, -0.3, 0.2);
+    ring2.position.y = 0.65;
+    rig.add(ring2);
+
+    let pointerX = 0;
+    const handlePointerMove = (e: PointerEvent) => {
+      const rect = container.getBoundingClientRect();
+      pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.75;
+    };
+    container.addEventListener('pointermove', handlePointerMove, { passive: true });
+
+    let isVisible = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+    }, { threshold: 0.05 });
+    observer.observe(container);
+
+    const handleResize = () => {
+      if (!container) return;
+      const w = container.clientWidth || 420;
+      const h = container.clientHeight || 360;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    };
+    window.addEventListener('resize', handleResize);
+
+    const clock = new THREE.Clock();
+    let rafId = 0;
+
+    const animate = () => {
+      rafId = requestAnimationFrame(animate);
+      if (!isVisible) return;
+      const t = clock.getElapsedTime();
+      if (!prefersReduced) {
+        rig.rotation.y += (t * 0.32 + pointerX - rig.rotation.y) * 0.05;
+        rig.position.y = Math.sin(t * 2) * 0.06;
+        ring1.rotation.z = t * 0.25;
+        ring2.rotation.z = -t * 0.2;
+      }
+      renderer.render(scene, camera);
+    };
+
+    if (prefersReduced) {
+      rig.rotation.y = 0.45;
+      renderer.render(scene, camera);
+    } else {
+      animate();
+    }
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+      window.removeEventListener('resize', handleResize);
+      container.removeEventListener('pointermove', handlePointerMove);
+      disposables.forEach((d) => d.dispose());
+      renderer.dispose();
+      if (renderer.domElement.parentNode === container) {
+        container.removeChild(renderer.domElement);
+      }
+    };
+  }, []);
+
+  if (fallback) {
+    return (
+      <div
+        className={`flex h-full w-full items-center justify-center rounded-2xl border border-amber-500/20 bg-[#12100e] p-4 ${className}`}
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 320 180" className="h-full w-full max-w-xs">
+          <ellipse cx="160" cy="112" rx="125" ry="38" fill="none" stroke="#d99b26" strokeOpacity="0.35" strokeWidth="2" />
+          <ellipse cx="160" cy="108" rx="102" ry="28" fill="none" stroke="#22b591" strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="5 5" />
+          <polygon points="75,92 105,52 225,52 248,92" fill="#c85a32" stroke="#d99b26" strokeWidth="2" />
+          <rect x="70" y="90" width="182" height="36" rx="8" fill="#171412" stroke="#d99b26" strokeWidth="2" />
+          <rect x="85" y="98" width="140" height="10" rx="3" fill="#d99b26" />
+          <rect x="135" y="60" width="68" height="22" rx="4" fill="#22b591" />
+          <circle cx="108" cy="128" r="14" fill="#171412" stroke="#d99b26" strokeWidth="3" />
+          <circle cx="212" cy="128" r="14" fill="#171412" stroke="#d99b26" strokeWidth="3" />
+        </svg>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      ref={containerRef}
+      className={`relative h-full w-full select-none ${className}`}
+      role="img"
+      aria-label="Interactive 3D Nairobi Matatu street-art sculpture"
+    />
+  );
+}
