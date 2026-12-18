@@ -1,9 +1,13 @@
+import { SITE_CONFIG } from '@/config/site';
+import { IMAGE_CONTENT } from './imageContent';
+
 export interface PricingTier {
   id: string;
   label: string;
   subtitle: string;
   priceKSh: number;
   priceNote?: string;
+  category: 'adult' | 'child';
 }
 
 export interface LandmarkChapter {
@@ -34,11 +38,14 @@ export interface TourExperience {
   meetingPoint: string;
   idealFor: string;
   heroImage: string;
+  heroImageWidth: number;
+  heroImageHeight: number;
   heroAlt: string;
   accentHex: string;
   stopIds: string[];
   included: string[];
   pleaseNote: string;
+  pricingTierIds: readonly string[];
   seoTitle: string;
   seoDescription: string;
 }
@@ -62,30 +69,35 @@ export const PRICING_TIERS: PricingTier[] = [
     label: 'Kenyan Citizens',
     subtitle: 'Valid national ID / passport',
     priceKSh: 1500,
+    category: 'adult',
   },
   {
     id: 'intl-student',
     label: 'International Students',
     subtitle: 'Valid student ID card',
     priceKSh: 2000,
+    category: 'adult',
   },
   {
     id: 'intl-visitor',
     label: 'International Visitors',
     subtitle: 'Standard adult guest rate',
     priceKSh: 2500,
+    category: 'adult',
   },
   {
     id: 'senior',
     label: 'Senior Citizens (60+)',
     subtitle: 'Relaxed, thoughtful pacing',
     priceKSh: 1000,
+    category: 'adult',
   },
   {
     id: 'child-6-12',
     label: 'Children (6–12 years)',
     subtitle: 'Engaging stories for young minds',
     priceKSh: 500,
+    category: 'child',
   },
   {
     id: 'child-under-6',
@@ -93,18 +105,23 @@ export const PRICING_TIERS: PricingTier[] = [
     subtitle: 'Free with a paying adult',
     priceKSh: 0,
     priceNote: 'Free',
+    category: 'child',
   },
 ];
+
+export const ALL_PRICING_TIER_IDS: readonly string[] = Object.freeze(
+  PRICING_TIERS.map((tier) => tier.id)
+);
 
 export const TOUR_INCLUSIONS: string[] = [
   'A dedicated local Nairobi tour guide',
   'Living historical & cultural storytelling',
-  'Curated, safe guided walking experience',
+  'Guide-led walking experience with a route and pacing briefing',
   'Scenic photography stops & local framing tips',
 ];
 
 export const TOUR_DISCLAIMER =
-  'Attraction entrance fees, transport, meals, and personal expenses are not included. Any applicable entrance fees are clearly communicated upfront on WhatsApp before you confirm.';
+  'Attraction entrance fees, transport, meals, and personal expenses are not included. Confirm current prices, availability, and any ID requirements with the guide on WhatsApp before booking.';
 
 export const LANDMARK_CHAPTERS: LandmarkChapter[] = [
   {
@@ -121,8 +138,8 @@ export const LANDMARK_CHAPTERS: LandmarkChapter[] = [
     coordinates: { lat: -1.2884, lng: 36.8232 },
     mapPosition: [0.0, 0.35, 0.15],
     totemType: 'spire',
-    image: '/images/hero-kicc-skyline.jpg',
-    imageAlt: 'Golden-hour panoramic view from the KICC rooftop helipad overlooking the Nairobi skyline and Uhuru Park',
+    image: IMAGE_CONTENT.kiccSkyline.src,
+    imageAlt: IMAGE_CONTENT.kiccSkyline.alt,
     experienceSlug: 'nairobi-heritage-walking-tour',
   },
   {
@@ -139,8 +156,8 @@ export const LANDMARK_CHAPTERS: LandmarkChapter[] = [
     coordinates: { lat: -1.2903, lng: 36.8165 },
     mapPosition: [-2.1, 0.1, 0.55],
     totemType: 'canopy',
-    image: '/images/uhuru-park.jpg',
-    imageAlt: 'Sunlit acacia trees and calm lake at Uhuru Park with Nairobi skyscrapers rising in the distance',
+    image: IMAGE_CONTENT.uhuruPark.src,
+    imageAlt: IMAGE_CONTENT.uhuruPark.alt,
     experienceSlug: 'nairobi-heritage-walking-tour',
   },
   {
@@ -157,8 +174,8 @@ export const LANDMARK_CHAPTERS: LandmarkChapter[] = [
     coordinates: { lat: -1.2845, lng: 36.8195 },
     mapPosition: [-1.15, 0.2, -0.75],
     totemType: 'arch',
-    image: '/images/heritage-monuments.jpg',
-    imageAlt: 'Historic early twentieth-century cut-stone heritage architecture and monument plaza in downtown Nairobi',
+    image: IMAGE_CONTENT.heritageMonuments.src,
+    imageAlt: IMAGE_CONTENT.heritageMonuments.alt,
     experienceSlug: 'nairobi-heritage-walking-tour',
   },
   {
@@ -175,8 +192,8 @@ export const LANDMARK_CHAPTERS: LandmarkChapter[] = [
     coordinates: { lat: -1.2909, lng: 36.8278 },
     mapPosition: [1.35, 0.15, 1.35],
     totemType: 'rail',
-    image: '/images/railway-heritage.jpg',
-    imageAlt: 'Vintage East African steam locomotive and brick colonial-era canopy at Nairobi Railway Station in morning light',
+    image: IMAGE_CONTENT.railway.src,
+    imageAlt: IMAGE_CONTENT.railway.alt,
     experienceSlug: 'nairobi-heritage-walking-tour',
   },
   {
@@ -193,8 +210,8 @@ export const LANDMARK_CHAPTERS: LandmarkChapter[] = [
     coordinates: { lat: -1.2849, lng: 36.8211 },
     mapPosition: [-0.65, 0.25, -0.45],
     totemType: 'memorial',
-    image: '/images/heritage-monuments.jpg',
-    imageAlt: 'Bronze war memorial and historic avenue trees glowing in late-afternoon Nairobi sunlight',
+    image: IMAGE_CONTENT.heritageMonuments.src,
+    imageAlt: IMAGE_CONTENT.heritageMonuments.alt,
     experienceSlug: 'nairobi-heritage-walking-tour',
   },
   {
@@ -211,8 +228,8 @@ export const LANDMARK_CHAPTERS: LandmarkChapter[] = [
     coordinates: { lat: -1.2841, lng: 36.8253 },
     mapPosition: [0.65, 0.3, -0.85],
     totemType: 'memorial',
-    image: '/images/local-guide-experience.jpg',
-    imageAlt: 'Local Kenyan guide sharing independence stories with travelers along a sunlit downtown Nairobi avenue',
+    image: IMAGE_CONTENT.heritageMonuments.src,
+    imageAlt: IMAGE_CONTENT.heritageMonuments.alt,
     experienceSlug: 'nairobi-heritage-walking-tour',
   },
   {
@@ -229,8 +246,8 @@ export const LANDMARK_CHAPTERS: LandmarkChapter[] = [
     coordinates: { lat: -1.2846, lng: 36.8261 },
     mapPosition: [0.95, 0.25, -0.55],
     totemType: 'memorial',
-    image: '/images/heritage-monuments.jpg',
-    imageAlt: 'Sunlit downtown Nairobi monument plaza surrounded by historic architecture and urban energy',
+    image: IMAGE_CONTENT.heritageMonuments.src,
+    imageAlt: IMAGE_CONTENT.heritageMonuments.alt,
     experienceSlug: 'nairobi-heritage-walking-tour',
   },
   {
@@ -247,8 +264,8 @@ export const LANDMARK_CHAPTERS: LandmarkChapter[] = [
     coordinates: { lat: -1.2744, lng: 36.8146 },
     mapPosition: [-1.85, 0.3, -1.75],
     totemType: 'museum',
-    image: '/images/museum-gallery.jpg',
-    imageAlt: 'Sunlit Kenyan art and heritage museum gallery showcasing wooden sculptures, woven textiles, and contemporary paintings',
+    image: IMAGE_CONTENT.museum.src,
+    imageAlt: IMAGE_CONTENT.museum.alt,
     experienceSlug: 'heritage-art-and-culture',
   },
   {
@@ -260,13 +277,13 @@ export const LANDMARK_CHAPTERS: LandmarkChapter[] = [
     outcome: 'What once seemed chaotic from a taxi window becomes your favourite Nairobi memory.',
     historicalStory: [
       'Nairobi’s matatus are moving works of art—custom-painted in vibrant graffiti, powered by urban music, and pulsing with youth creativity and street pride.',
-      'With your local guide choosing safe routes and trusted stops, you experience the artwork up close, feel the music, and understand how matatus choreograph daily life across the city.',
+      'With a local guide selecting the route and stops, you can look at the artwork, hear the music, and learn how matatus fit into daily life across the city.',
     ],
     coordinates: { lat: -1.2862, lng: 36.8286 },
     mapPosition: [1.95, 0.25, 0.35],
     totemType: 'matatu',
-    image: '/images/matatu-culture.jpg',
-    imageAlt: 'Vibrant custom-painted Nairobi matatu covered in bold Kenyan street-art graffiti cruising down a sunlit avenue',
+    image: IMAGE_CONTENT.matatu.src,
+    imageAlt: IMAGE_CONTENT.matatu.alt,
     experienceSlug: 'nairobi-matatu-culture',
   },
 ];
@@ -289,8 +306,10 @@ export const TOUR_EXPERIENCES: TourExperience[] = [
     pace: 'Relaxed, flat walking with shade & photo stops',
     meetingPoint: 'KICC Courtyard / Central Nairobi CBD (exact pin sent on WhatsApp)',
     idealFor: 'First-time Nairobi visitors, solo travelers, couples, families & curious locals',
-    heroImage: '/images/hero-kicc-skyline.jpg',
-    heroAlt: 'Panoramic golden-hour skyline view from KICC rooftop overlooking Nairobi and Uhuru Park',
+    heroImage: IMAGE_CONTENT.kiccSkyline.src,
+    heroImageWidth: 1344,
+    heroImageHeight: 756,
+    heroAlt: IMAGE_CONTENT.kiccSkyline.alt,
     accentHex: '#D99B26',
     stopIds: [
       'kicc-rooftop',
@@ -303,6 +322,7 @@ export const TOUR_EXPERIENCES: TourExperience[] = [
     ],
     included: TOUR_INCLUSIONS,
     pleaseNote: TOUR_DISCLAIMER,
+    pricingTierIds: ALL_PRICING_TIER_IDS,
     seoTitle: 'Nairobi Heritage Walking Tour & KICC Rooftop',
     seoDescription:
       'Feel the real Nairobi on a guided heritage walking tour from KICC Rooftop to Uhuru Park, Kipande House, and independence monuments. From KSh 1,500.',
@@ -324,13 +344,16 @@ export const TOUR_EXPERIENCES: TourExperience[] = [
     pace: 'Gentle indoor/outdoor cultural exploration',
     meetingPoint: 'Nairobi Gallery (Point Zero) or Museum Hill (confirmed on booking)',
     idealFor: 'Art lovers, cultural travelers, photographers & thoughtful explorers',
-    heroImage: '/images/museum-gallery.jpg',
-    heroAlt: 'Sunlit Kenyan museum and art gallery exhibition featuring wooden sculptures and contemporary paintings',
+    heroImage: IMAGE_CONTENT.museum.src,
+    heroImageWidth: 1152,
+    heroImageHeight: 864,
+    heroAlt: IMAGE_CONTENT.museum.alt,
     accentHex: '#1F6B52',
     stopIds: ['museum-and-gallery'],
     included: TOUR_INCLUSIONS,
     pleaseNote:
-      'Museum and Gallery official citizen/resident/non-resident entrance tickets are paid separately at the gate and communicated clearly before you book.',
+      'Museum and Gallery entrance tickets are not included. Confirm current citizen, resident, and non-resident prices, opening hours, and availability with the venues and your guide before booking.',
+    pricingTierIds: ALL_PRICING_TIER_IDS,
     seoTitle: 'Nairobi Museum, Art & Culture Guided Tour',
     seoDescription:
       'Explore Nairobi National Museum, the 1913 Nairobi Gallery, and the Murumbi Collection with a local storyteller. Immersive art & heritage walk.',
@@ -340,33 +363,36 @@ export const TOUR_EXPERIENCES: TourExperience[] = [
     name: 'Nairobi Matatu Culture Experience',
     emotionalHeadline: 'Trade tourist glass windows for the electric colour, music, and joy of Nairobi’s streets.',
     outcomeSummary:
-      'Experience Kenya’s world-famous rolling street-art culture safely alongside a local guide who knows every route, artist crew, and rhythm.',
+      'Explore Nairobi’s rolling street-art culture with a local guide, a planned route, and context for the artwork and music.',
     whatYouFeel:
-      'Pure street-level exhilaration—vibrant graffiti, warm conversation with crew and locals, and effortless safety in trusted hands.',
+      'A guide-led introduction to vibrant graffiti, urban music, and the people and routines behind Nairobi’s matatu culture.',
     whatYouLeaveWith: [
-      'Safe, curated ride along vetted matatu routes with trusted stops',
+      'A guide-selected matatu route with a pre-ride safety briefing',
       'Insight into the street artists, music culture & urban slang behind the art',
-      'Unforgettable energy & candid portraits from Nairobi’s creative pulse',
+      'A clearer understanding of Nairobi’s contemporary creative culture',
     ],
     duration: 'Approx. 2 to 2.5 hours',
-    pace: 'Lively urban ride & street-art stops at trusted hubs',
+    pace: 'Lively urban ride & guide-selected street-art stops',
     meetingPoint: 'Central Nairobi CBD hub (shared live via WhatsApp)',
     idealFor: 'Adventurous travelers, creatives, photographers & music lovers',
-    heroImage: '/images/matatu-culture.jpg',
-    heroAlt: 'Custom-painted Nairobi matatu covered in colorful Kenyan street-art murals along a sunlit street',
+    heroImage: IMAGE_CONTENT.matatu.src,
+    heroImageWidth: 1344,
+    heroImageHeight: 756,
+    heroAlt: IMAGE_CONTENT.matatu.alt,
     accentHex: '#C85A32',
     stopIds: ['matatu-culture'],
     included: [
       'Dedicated local Nairobi guide & route host',
-      'Safe, vetted matatu route & trusted stops',
+      'Guide-selected matatu route with a pre-ride safety briefing',
       'Street-art & urban music storytelling',
-      'Photography guidance at safe hubs',
+      'Photography guidance at guide-selected stops',
     ],
     pleaseNote:
-      'Standard local matatu fare and personal refreshments are paid locally (typically only a few hundred KSh) and explained transparently before departure.',
+      'Standard local matatu fare and personal refreshments are not included. Ask the guide for the expected fare, route, and stop plan before departure.',
+    pricingTierIds: ALL_PRICING_TIER_IDS,
     seoTitle: 'Nairobi Matatu Culture Street-Art Tour',
     seoDescription:
-      'Discover Nairobi’s famous graffiti matatus safely with a local guide. Experience rolling street art, urban music, and vibrant city energy.',
+      'Explore Nairobi’s graffiti matatus with a local guide. Learn about rolling street art, urban music, and contemporary city culture.',
   },
 ];
 
@@ -392,23 +418,32 @@ export const TRAVELER_OUTCOMES: TravelerOutcomeStory[] = [
   {
     id: 'solo-arrival',
     travelerType: 'Solo Traveler on Day One',
-    beforeFeeling: '“Nairobi looked overwhelming from my taxi—I almost stayed inside my hotel before my safari.”',
-    momentOfShift: 'Standing on the KICC rooftop as our guide pointed out every neighbourhood below, followed by a quiet walk under Uhuru Park’s trees.',
-    afterOutcome: '“By afternoon I knew the streets by name, felt genuinely safe, and wished I had booked two more days in the city.”',
+    beforeFeeling:
+      'Nairobi can look overwhelming from a taxi window—many first-time visitors hesitate to explore beyond their hotel before a safari.',
+    momentOfShift:
+      'Standing on the KICC rooftop as a local guide maps out every neighbourhood below, followed by an unhurried walk under Uhuru Park’s trees.',
+    afterOutcome:
+      'Leave knowing the streets by name, feeling grounded in the city, and ready to explore more of Nairobi on your own.',
   },
   {
     id: 'returning-kenyan',
     travelerType: 'Kenyan & Diaspora Explorer',
-    beforeFeeling: '“I had walked past Kipande House and the Askari Monument a hundred times without ever slowing down.”',
-    momentOfShift: 'Hearing the interconnected stories of the 1899 railway workers, Wangari Maathai’s 1989 stand, and Tom Mboya’s legacy on one cohesive route.',
-    afterOutcome: '“It transformed familiar downtown streets into living pride. You fall in love with Nairobi all over again.”',
+    beforeFeeling:
+      'Even locals and returning diaspora visitors pass Kipande House and the Askari Monument every day without ever slowing down.',
+    momentOfShift:
+      'Hearing the interconnected stories of the 1899 railway workers, Wangari Maathai’s 1989 stand, and Tom Mboya’s legacy on one cohesive route.',
+    afterOutcome:
+      'Familiar downtown streets come alive with fresh context and pride—letting you experience Nairobi anew.',
   },
   {
     id: 'creative-couple',
     travelerType: 'Creative & Culture Seekers',
-    beforeFeeling: '“We wanted the real contemporary Nairobi—not a generic souvenir bus tour.”',
-    momentOfShift: 'Seeing the Murumbi Collection at Nairobi Gallery and stepping aboard a hand-painted matatu along a safe local route.',
-    afterOutcome: '“The colours, music, and warmth of the people we met made this the emotional highlight of our entire trip to Kenya.”',
+    beforeFeeling:
+      'Travelers craving contemporary Nairobi often want more connection than a souvenir stop or a bus window can offer.',
+    momentOfShift:
+      'Exploring the Murumbi Collection at Nairobi Gallery before stepping aboard a custom-painted matatu along a guide-led route.',
+    afterOutcome:
+      'Walk away with a real feel for the street art, music, and creative energy shaping Kenya’s capital today.',
   },
 ];
 
@@ -416,22 +451,21 @@ export const FAQS: FaqItem[] = [
   {
     question: 'Is walking downtown Nairobi and riding a matatu safe for visitors?',
     answer:
-      'Yes. Your local Urban 2 World guide leads every step along well-known daylight routes, manages pacing and street crossings, and selects only safe, vetted matatu routes and trusted stops. We keep group sizes intimate so you always feel cared for and relaxed.',
+      'Our local Urban 2 World guides lead every walk along daylight routes, manage pacing and street crossings, and select familiar matatu routes and stops. Before departure, your guide walks you through the route plan and local tips, and you can always adjust the pace or skip any stop to match your comfort level.',
   },
   {
     question: 'Are attraction entrance fees included in the KSh tour price?',
     answer:
-      'Our tour price (from KSh 1,500 for Kenyan Citizens to KSh 2,500 for International Visitors) covers your dedicated local guide, storytelling, guided walk, and photography stops. Official venue entrance tickets (such as KICC rooftop or the National Museum), transport, and meals are separate—and we send you the exact breakdown on WhatsApp before you confirm so there are zero surprises.',
+      'Guide fees vary by guest category, and the estimator shows the current amounts. Official venue entrance tickets (such as KICC rooftop or the National Museum), transport, and meals are separate. Ask for the expected cost breakdown on WhatsApp before you confirm.',
   },
   {
-    question: 'How do I book, and how quickly do you confirm?',
-    answer:
-      'Use our quick price estimator on this page and tap "Confirm on WhatsApp" (or reach us directly at +254 184 603 330 or Urban2World@gmail.com). Your message arrives pre-filled with your preferred experience, guest mix, and date, and we confirm your meeting pin and schedule promptly.',
+    question: 'How do I book, and when is my place confirmed?',
+    answer: `Use our quick price estimator on this page and tap "Confirm on WhatsApp" (or reach us directly at ${SITE_CONFIG.contact.phoneDisplay} or ${SITE_CONFIG.contact.email}). Your message arrives pre-filled with your preferred experience, guest mix, and date. The meeting pin and schedule are confirmed separately.`,
   },
   {
     question: 'Can I combine the Heritage Walk with the Matatu Culture or Museum experience?',
     answer:
-      'Absolutely. Many travelers start with the morning Nairobi Heritage Walking Tour and add either the Nairobi Gallery / Museum chapter or a late-afternoon Matatu Culture ride. Mention your interest when messaging us on WhatsApp and we will tailor the flow to your energy and schedule.',
+      'Yes, subject to availability and timing. You can ask to combine the Heritage Walking Tour with the Nairobi Gallery / Museum chapter or a Matatu Culture ride. Mention your preferred date and pace on WhatsApp so the guide can confirm whether the combination is practical.',
   },
   {
     question: 'What should I wear and bring for the walking tour?',

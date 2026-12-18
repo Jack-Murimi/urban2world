@@ -2,6 +2,10 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import {
+  createSceneRuntime,
+  type SceneRuntime,
+} from './sceneRuntime';
 
 interface NairobiKicc3DProps {
   className?: string;
@@ -15,7 +19,6 @@ export function NairobiKicc3D({ className = '' }: NairobiKicc3DProps) {
     const container = containerRef.current;
     if (!container) return;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let renderer: THREE.WebGLRenderer;
 
     try {
@@ -25,8 +28,8 @@ export function NairobiKicc3D({ className = '' }: NairobiKicc3DProps) {
         powerPreference: 'high-performance',
       });
     } catch {
-      setFallback(true);
-      return;
+      const fallbackFrame = requestAnimationFrame(() => setFallback(true));
+      return () => cancelAnimationFrame(fallbackFrame);
     }
 
     const width = container.clientWidth || 460;
@@ -178,70 +181,61 @@ export function NairobiKicc3D({ className = '' }: NairobiKicc3DProps) {
     const particles = new THREE.Points(particleGeo, particleMat);
     root.add(particles);
 
-    // Pointer interaction + IntersectionObserver pause
     let targetPointerX = 0;
     let targetPointerY = 0;
-    let isVisible = true;
-    let rafId = 0;
+    let runtime: SceneRuntime | null = null;
 
-    const handlePointerMove = (e: PointerEvent) => {
+    const handlePointerMove = (event: PointerEvent) => {
       const rect = container.getBoundingClientRect();
-      targetPointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.5;
-      targetPointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.25;
+      targetPointerX = ((event.clientX - rect.left) / rect.width - 0.5) * 0.5;
+      targetPointerY = ((event.clientY - rect.top) / rect.height - 0.5) * 0.25;
     };
 
-    container.addEventListener('pointermove', handlePointerMove, { passive: true });
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isVisible = entry.isIntersecting;
-      },
-      { threshold: 0.05 }
-    );
-    observer.observe(container);
+    container.addEventListener('pointermove', handlePointerMove, {
+      passive: true,
+    });
 
     const handleResize = () => {
-      if (!container) return;
-      const w = container.clientWidth || 460;
-      const h = container.clientHeight || 460;
-      camera.aspect = w / h;
+      const width = container.clientWidth || 460;
+      const height = container.clientHeight || 460;
+      camera.aspect = width / height;
       camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      renderer.setSize(width, height);
+      runtime?.renderAfterResize();
     };
     window.addEventListener('resize', handleResize);
 
-    const clock = new THREE.Clock();
-
-    const renderFrame = () => {
-      rafId = requestAnimationFrame(renderFrame);
-      if (!isVisible) return;
-
-      const t = clock.getElapsedTime();
-      if (!prefersReduced) {
-        root.rotation.y += (t * 0.18 + targetPointerX - root.rotation.y) * 0.04;
-        root.rotation.x += (targetPointerY * 0.6 - root.rotation.x) * 0.04;
-        orbit1.rotation.z = t * 0.12;
-        orbit2.rotation.z = -t * 0.09;
-        particles.rotation.y = -t * 0.04;
-      }
-
-      renderer.render(scene, camera);
-    };
-
-    if (prefersReduced) {
+    function renderStaticFrame() {
       root.rotation.y = 0.45;
+      root.rotation.x = 0;
       renderer.render(scene, camera);
-    } else {
-      renderFrame();
     }
 
+    function renderAnimatedFrame(elapsedSeconds: number) {
+      root.rotation.y +=
+        (elapsedSeconds * 0.18 + targetPointerX - root.rotation.y) * 0.04;
+      root.rotation.x +=
+        (targetPointerY * 0.6 - root.rotation.x) * 0.04;
+      orbit1.rotation.z = elapsedSeconds * 0.12;
+      orbit2.rotation.z = -elapsedSeconds * 0.09;
+      particles.rotation.y = -elapsedSeconds * 0.04;
+      renderer.render(scene, camera);
+    }
+
+    runtime = createSceneRuntime({
+      container,
+      renderAnimatedFrame,
+      renderStaticFrame,
+    });
+
     return () => {
-      cancelAnimationFrame(rafId);
-      observer.disconnect();
+      runtime?.destroy();
+      runtime = null;
       window.removeEventListener('resize', handleResize);
       container.removeEventListener('pointermove', handlePointerMove);
-      disposables.forEach((d) => d.dispose());
+      disposables.forEach((disposable) => disposable.dispose());
       renderer.dispose();
+      renderer.forceContextLoss();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
@@ -270,7 +264,7 @@ export function NairobiKicc3D({ className = '' }: NairobiKicc3DProps) {
       ref={containerRef}
       className={`relative h-full w-full select-none ${className}`}
       role="img"
-      aria-label="Interactive 3D architectural sculpture of Nairobi's KICC Tower and rooftop helipad"
+      aria-label="Stylized 3D architectural sketch of Nairobi's KICC Tower and rooftop helipad"
     />
   );
 }

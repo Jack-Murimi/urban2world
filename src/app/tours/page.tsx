@@ -7,21 +7,21 @@ import { LandmarkExplorer } from '@/components/tours/LandmarkExplorer';
 import { PricingEstimator } from '@/components/booking/PricingEstimator';
 import { BookButton } from '@/components/booking/BookButton';
 import { getBreadcrumbSchema, JsonLd } from '@/components/seo/JsonLd';
+import { getSocialMetadata } from '@/lib/socialMetadata';
 
 export const metadata: Metadata = {
   title: 'Nairobi Walking, Art & Matatu Tours',
   description:
-    'Explore all Urban 2 World Nairobi tours: KICC rooftop & heritage walk, National Museum & Nairobi Gallery, and safe matatu culture experiences from KSh 1,500.',
+    'Explore Urban 2 World Nairobi tours: KICC rooftop and heritage walks, National Museum and Nairobi Gallery, and guide-led matatu culture experiences.',
   alternates: {
     canonical: '/tours',
   },
-  openGraph: {
+  ...getSocialMetadata({
     title: 'Our Nairobi Tours | Urban 2 World',
     description:
       'Compare our three guided Nairobi experiences: Heritage Walking Tour, Heritage Art & Culture, and Matatu Culture Experience.',
-    url: '/tours',
-    images: ['/images/og-urban2world.jpg'],
-  },
+    path: '/tours',
+  }),
 };
 
 export default function ToursPage() {

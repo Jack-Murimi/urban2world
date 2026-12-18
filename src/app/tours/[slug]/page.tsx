@@ -9,6 +9,7 @@ import { PricingEstimator } from '@/components/booking/PricingEstimator';
 import { BookButton } from '@/components/booking/BookButton';
 import { MatatuSculpture3DCanvas } from '@/components/three/ThreeCanvases';
 import { getBreadcrumbSchema, getTourSchema, JsonLd } from '@/components/seo/JsonLd';
+import { getSocialMetadata } from '@/lib/socialMetadata';
 
 export function generateStaticParams() {
   return TOUR_EXPERIENCES.map((tour) => ({ slug: tour.slug }));
@@ -31,19 +32,17 @@ export async function generateMetadata({
     alternates: {
       canonical: `/tours/${tour.slug}`,
     },
-    openGraph: {
+    ...getSocialMetadata({
       title: tour.seoTitle,
       description: tour.seoDescription,
-      url: `/tours/${tour.slug}`,
-      images: [
-        {
-          url: tour.heroImage,
-          width: 1200,
-          height: 800,
-          alt: tour.heroAlt,
-        },
-      ],
-    },
+      path: `/tours/${tour.slug}`,
+      image: {
+        url: tour.heroImage,
+        width: tour.heroImageWidth,
+        height: tour.heroImageHeight,
+        alt: tour.heroAlt,
+      },
+    }),
   };
 }
 

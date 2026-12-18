@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import Image from 'next/image';
 import { ChevronDown } from 'lucide-react';
 import type { LandmarkChapter } from '@/data/tours';
@@ -9,17 +9,27 @@ interface LandmarkAccordionListProps {
   chapters: LandmarkChapter[];
 }
 
-export function LandmarkAccordionList({ chapters }: LandmarkAccordionListProps) {
+export function LandmarkAccordionList({
+  chapters,
+}: LandmarkAccordionListProps) {
+  const idPrefix = `landmark-list-${useId()}`;
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
 
   const toggle = (id: string) => {
-    setOpenIds((prev) => ({ ...prev, [id]: !prev[id] }));
+    setOpenIds((previous) => ({ ...previous, [id]: !previous[id] }));
   };
+
+  if (chapters.length === 0) {
+    return <p role="status">No chapters are available for this experience.</p>;
+  }
 
   return (
     <div className="space-y-5">
       {chapters.map((chapter) => {
         const isOpen = !!openIds[chapter.id];
+        const buttonId = `${idPrefix}-button-${chapter.id}`;
+        const panelId = `${idPrefix}-panel-${chapter.id}`;
+
         return (
           <article
             key={chapter.id}
@@ -60,9 +70,11 @@ export function LandmarkAccordionList({ chapters }: LandmarkAccordionListProps) 
 
                 <div>
                   <button
+                    id={buttonId}
                     type="button"
                     onClick={() => toggle(chapter.id)}
                     aria-expanded={isOpen}
+                    aria-controls={panelId}
                     className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-amber-800 transition-colors hover:text-amber-700"
                   >
                     <span>
@@ -79,9 +91,14 @@ export function LandmarkAccordionList({ chapters }: LandmarkAccordionListProps) 
                   </button>
 
                   {isOpen && (
-                    <div className="mt-3 space-y-2.5 border-t border-stone-200 pt-3 text-sm leading-relaxed text-stone-700">
-                      {chapter.historicalStory.map((p) => (
-                        <p key={p}>{p}</p>
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      className="mt-3 space-y-2.5 border-t border-stone-200 pt-3 text-sm leading-relaxed text-stone-700"
+                    >
+                      {chapter.historicalStory.map((paragraph) => (
+                        <p key={paragraph}>{paragraph}</p>
                       ))}
                     </div>
                   )}

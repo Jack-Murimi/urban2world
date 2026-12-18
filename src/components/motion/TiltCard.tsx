@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { useMediaQuery, usePrefersReducedMotion } from '@/lib/useMediaQuery';
 
 interface TiltCardProps {
   children: React.ReactNode;
@@ -10,13 +11,9 @@ interface TiltCardProps {
 export function TiltCard({ children, className = '' }: TiltCardProps) {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, mx: 50, my: 50, active: false });
-  const [canTilt, setCanTilt] = useState(false);
-
-  useEffect(() => {
-    const finePointer = window.matchMedia('(pointer: fine)').matches;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setCanTilt(finePointer && !reduced);
-  }, []);
+  const finePointer = useMediaQuery('(pointer: fine)');
+  const reducedMotion = usePrefersReducedMotion();
+  const canTilt = finePointer && !reducedMotion;
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!canTilt || !cardRef.current) return;

@@ -1,8 +1,13 @@
 'use client';
 
-import React, { createContext, useCallback, useContext, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+} from 'react';
 import { TOUR_EXPERIENCES } from '@/data/tours';
-import { useSmoothScroll } from '@/components/providers/SmoothScrollProvider';
 
 interface BookingContextValue {
   isOpen: boolean;
@@ -11,40 +16,45 @@ interface BookingContextValue {
   closeBooking: () => void;
 }
 
-const BookingContext = createContext<BookingContextValue>({
-  isOpen: false,
-  selectedSlug: TOUR_EXPERIENCES[0].slug,
-  openBooking: () => {},
-  closeBooking: () => {},
-});
+const BookingContext = createContext<BookingContextValue | null>(null);
 
-export function useBooking() {
-  return useContext(BookingContext);
+export function useBooking(): BookingContextValue {
+  const context = useContext(BookingContext);
+
+  if (!context) {
+    throw new Error('useBooking must be used within a BookingProvider.');
+  }
+
+  return context;
 }
 
 export function BookingProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedSlug, setSelectedSlug] = useState<string>(TOUR_EXPERIENCES[0].slug);
-  const { stopScroll, startScroll } = useSmoothScroll();
-
-  const openBooking = useCallback(
-    (tourSlug?: string) => {
-      if (tourSlug) {
-        setSelectedSlug(tourSlug);
-      }
-      setIsOpen(true);
-      stopScroll();
-    },
-    [stopScroll]
+  const [selectedSlug, setSelectedSlug] = useState<string>(
+    TOUR_EXPERIENCES[0].slug
   );
+
+  const openBooking = useCallback((tourSlug?: string) => {
+    const nextSlug =
+      tourSlug && TOUR_EXPERIENCES.some((tour) => tour.slug === tourSlug)
+        ? tourSlug
+        : TOUR_EXPERIENCES[0].slug;
+
+    setSelectedSlug(nextSlug);
+    setIsOpen(true);
+  }, []);
 
   const closeBooking = useCallback(() => {
     setIsOpen(false);
-    startScroll();
-  }, [startScroll]);
+  }, []);
+
+  const value = useMemo(
+    () => ({ isOpen, selectedSlug, openBooking, closeBooking }),
+    [isOpen, selectedSlug, openBooking, closeBooking]
+  );
 
   return (
-    <BookingContext.Provider value={{ isOpen, selectedSlug, openBooking, closeBooking }}>
+    <BookingContext.Provider value={value}>
       {children}
     </BookingContext.Provider>
   );

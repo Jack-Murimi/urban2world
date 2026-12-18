@@ -47,6 +47,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? 'page' : undefined}
                 className={`text-sm font-medium transition-colors ${
                   active
                     ? 'text-amber-400'
@@ -80,7 +81,8 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-stone-700 text-stone-200"
+            aria-controls="mobile-navigation"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-stone-700 text-stone-200"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -94,6 +96,7 @@ export function Navbar() {
       {/* Mobile Drawer */}
       {mobileOpen && (
         <nav
+          id="mobile-navigation"
           aria-label="Mobile navigation"
           className="border-t border-stone-800 bg-[#141210] px-4 py-4 md:hidden"
         >
@@ -108,6 +111,7 @@ export function Navbar() {
                   <Link
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
+                    aria-current={active ? 'page' : undefined}
                     className={`block rounded-xl px-3.5 py-2.5 text-base font-medium ${
                       active
                         ? 'bg-amber-500/15 text-amber-400'

@@ -17,15 +17,14 @@ export function Footer() {
             {SITE_CONFIG.brandName}
           </p>
           <p className="max-w-md text-sm leading-relaxed text-stone-300">
-            Experiencing Nairobi like a local. Intimate, safe, story-driven walking
+            Experiencing Nairobi like a local. Story-driven walking
             experiences across Kenya’s capital—turning unfamiliar streets into memories
             you carry home.
           </p>
           <p className="font-mono-num flex items-center gap-2 text-xs text-amber-400">
             <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
-              Nairobi CBD, Kenya · {SITE_CONFIG.coordinates.lat.toFixed(4)}° S,{' '}
-              {SITE_CONFIG.coordinates.lng.toFixed(4)}° E
+              Nairobi, Kenya · Meeting point confirmed with your guide
             </span>
           </p>
         </div>

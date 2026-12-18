@@ -6,7 +6,9 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, '\\u003c'),
+      }}
     />
   );
 }
@@ -21,7 +23,7 @@ export function getOrganizationSchema() {
         name: SITE_CONFIG.brandName,
         url: SITE_CONFIG.url,
         description:
-          'Local-led guided walking tours, heritage storytelling, museum walks, and safe matatu culture experiences in Nairobi, Kenya.',
+          'Local-led guided walking tours, heritage storytelling, museum walks, and matatu culture experiences in Nairobi, Kenya.',
         telephone: SITE_CONFIG.contact.phoneDisplay,
         email: SITE_CONFIG.contact.email,
         image: `${SITE_CONFIG.url}${SITE_CONFIG.defaultOgImage}`,
@@ -32,10 +34,9 @@ export function getOrganizationSchema() {
           addressRegion: 'Nairobi County',
           addressCountry: 'KE',
         },
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: SITE_CONFIG.coordinates.lat,
-          longitude: SITE_CONFIG.coordinates.lng,
+        areaServed: {
+          '@type': 'City',
+          name: 'Nairobi',
         },
         sameAs: [
           SITE_CONFIG.contact.instagramUrl,
@@ -100,15 +101,17 @@ export function getTourSchema(tour: TourExperience) {
     touristType: tour.idealFor,
     provider: {
       '@type': 'TravelAgency',
+      '@id': `${SITE_CONFIG.url}/#organization`,
       name: SITE_CONFIG.brandName,
       url: SITE_CONFIG.url,
     },
-    offers: PRICING_TIERS.filter((t) => t.priceKSh > 0).map((tier) => ({
+    offers: PRICING_TIERS.filter(
+      (tier) => tour.pricingTierIds.includes(tier.id) && tier.priceKSh > 0
+    ).map((tier) => ({
       '@type': 'Offer',
       name: tier.label,
       price: tier.priceKSh,
       priceCurrency: 'KES',
-      availability: 'https://schema.org/InStock',
       url: `${SITE_CONFIG.url}/tours/${tour.slug}`,
     })),
   };
