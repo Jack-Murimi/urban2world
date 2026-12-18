@@ -138,34 +138,27 @@ export function LandmarkExplorer({ chapters }: LandmarkExplorerProps) {
         className="flex flex-col justify-between rounded-3xl border border-stone-800 bg-[#171512] p-6 text-stone-100 focus-visible:outline-amber-400 lg:col-span-5"
       >
         <div className="space-y-5">
-          <figure>
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-stone-900">
-              <Image
-                src={active.image}
-                alt={active.imageAlt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover"
-                loading="lazy"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-transparent to-transparent"
-              />
-              <div className="font-mono-num absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-stone-950/80 px-3 py-1 text-xs text-amber-300 backdrop-blur-xs">
-                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>
-                  {Math.abs(active.coordinates.lat).toFixed(4)}° S,{' '}
-                  {active.coordinates.lng.toFixed(4)}° E
-                </span>
-              </div>
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-stone-900">
+            <Image
+              src={active.image}
+              alt={active.imageAlt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="object-cover"
+              loading="lazy"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-transparent to-transparent"
+            />
+            <div className="font-mono-num absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-stone-950/80 px-3 py-1 text-xs text-amber-300 backdrop-blur-xs">
+              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>
+                {Math.abs(active.coordinates.lat).toFixed(4)}° S,{' '}
+                {active.coordinates.lng.toFixed(4)}° E
+              </span>
             </div>
-            {active.imageCaption && (
-              <figcaption className="mt-2 text-xs text-stone-400">
-                {active.imageCaption}
-              </figcaption>
-            )}
-          </figure>
+          </div>
 
           <div>
             <h3 className="text-2xl font-bold text-white sm:text-3xl">

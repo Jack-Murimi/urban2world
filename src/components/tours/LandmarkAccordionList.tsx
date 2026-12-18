@@ -36,23 +36,16 @@ export function LandmarkAccordionList({
             className="overflow-hidden rounded-2xl border border-stone-300/80 bg-white shadow-xs"
           >
             <div className="grid gap-6 p-5 sm:grid-cols-12 sm:items-center sm:p-6">
-              <figure className="sm:col-span-4">
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-stone-200">
-                  <Image
-                    src={chapter.image}
-                    alt={chapter.imageAlt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, 33vw"
-                    className="object-cover"
-                    loading="lazy"
-                  />
-                </div>
-                {chapter.imageCaption && (
-                  <figcaption className="mt-2 text-xs leading-relaxed text-stone-600">
-                    {chapter.imageCaption}
-                  </figcaption>
-                )}
-              </figure>
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-stone-200 sm:col-span-4">
+                <Image
+                  src={chapter.image}
+                  alt={chapter.imageAlt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 33vw"
+                  className="object-cover"
+                  loading="lazy"
+                />
+              </div>
 
               <div className="space-y-3 sm:col-span-8">
                 <div className="flex flex-wrap items-center justify-between gap-2">

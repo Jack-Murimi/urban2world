@@ -19,6 +19,12 @@ export const metadata: Metadata = {
     description:
       'Discover why Urban 2 World exists: turning Nairobi from a quick layover into the emotional highlight of your Kenya journey.',
     path: '/about',
+    image: {
+      url: IMAGE_CONTENT.localGuide.src,
+      width: 1152,
+      height: 864,
+      alt: IMAGE_CONTENT.localGuide.alt,
+    },
   }),
 };
 
@@ -59,21 +65,16 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <figure>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-stone-700/70 shadow-2xl">
-                <Image
-                  src={IMAGE_CONTENT.localGuide.src}
-                  alt={IMAGE_CONTENT.localGuide.alt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="mt-2 text-xs leading-relaxed text-stone-400">
-                {IMAGE_CONTENT.localGuide.caption}
-              </figcaption>
-            </figure>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-stone-700/70 shadow-2xl">
+              <Image
+                src={IMAGE_CONTENT.localGuide.src}
+                alt={IMAGE_CONTENT.localGuide.alt}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -82,7 +83,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <h2 className="text-3xl font-bold text-stone-900 sm:text-4xl">
-              How we plan each walk
+              How we keep every walk human, unhurried, and well-guided
             </h2>
             <p className="mt-3 text-base text-stone-700">
               Our commitment blends real Kenyan hospitality with thoughtful urban planning.
@@ -96,8 +97,9 @@ export default function AboutPage() {
                 Daylight Route Planning
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-stone-700">
-                Routes and stops are selected in advance. Guides should review current
-                conditions, road crossings, and pacing with guests before departure.
+                Every walking path and matatu route is planned for daylight hours, with
+                your guide briefing you on road crossings, stops, and pacing before
+                departure.
               </p>
             </div>
             <div className="rounded-2xl border border-stone-300/80 bg-white p-6">

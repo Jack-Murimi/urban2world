@@ -125,21 +125,16 @@ export default async function TourDetailPage({
             </div>
 
             <div className="space-y-4 lg:col-span-5">
-              <figure>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-stone-700/80 shadow-2xl">
-                  <Image
-                    src={tour.heroImage}
-                    alt={tour.heroAlt}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover"
-                  />
-                </div>
-                <figcaption className="mt-2 text-xs leading-relaxed text-stone-400">
-                  {tour.heroImageCaption}
-                </figcaption>
-              </figure>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-stone-700/80 shadow-2xl">
+                <Image
+                  src={tour.heroImage}
+                  alt={tour.heroAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+              </div>
 
               {tour.slug === 'nairobi-matatu-culture' && (
                 <div className="rounded-2xl border border-stone-800 bg-stone-950/90 p-3">

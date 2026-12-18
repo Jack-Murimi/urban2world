@@ -1,6 +1,15 @@
 import { IMAGE_CONTENT } from '@/data/imageContent';
 
 const LOCAL_SITE_URL = 'http://localhost:3000';
+const PRODUCTION_CANONICAL_URL = 'https://urban2world.com';
+
+function withHttps(value: string): string {
+  const trimmed = value.trim();
+  if (/^https?:\/\//i.test(trimmed)) {
+    return trimmed;
+  }
+  return `https://${trimmed}`;
+}
 
 export function normalizeSiteUrl(value: string): string {
   let url: URL;
@@ -25,14 +34,24 @@ export function normalizeSiteUrl(value: string): string {
   return url.origin;
 }
 
-function getSiteUrl(): string {
-  const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+export function resolveSiteUrl(env: NodeJS.ProcessEnv = process.env): string {
+  const configuredUrl = env.NEXT_PUBLIC_SITE_URL?.trim();
 
   if (configuredUrl) {
     return normalizeSiteUrl(configuredUrl);
   }
 
-  if (process.env.NODE_ENV === 'production') {
+  const vercelProductionHost = env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (env.VERCEL_ENV === 'production' && vercelProductionHost) {
+    return normalizeSiteUrl(withHttps(vercelProductionHost));
+  }
+
+  const vercelHost = env.VERCEL_URL?.trim();
+  if (vercelHost) {
+    return normalizeSiteUrl(withHttps(vercelHost));
+  }
+
+  if (env.NODE_ENV === 'production') {
     throw new Error(
       'NEXT_PUBLIC_SITE_URL is required for production builds so canonical and structured-data URLs are correct.'
     );
@@ -41,14 +60,23 @@ function getSiteUrl(): string {
   return LOCAL_SITE_URL;
 }
 
-const siteUrl = getSiteUrl();
+export function resolveIsIndexable(
+  siteUrl: string,
+  env: NodeJS.ProcessEnv = process.env
+): boolean {
+  return (
+    siteUrl === PRODUCTION_CANONICAL_URL || env.VERCEL_ENV === 'production'
+  );
+}
+
+const siteUrl = resolveSiteUrl();
 
 export const SITE_CONFIG = {
   brandName: 'Urban 2 World',
   shortName: 'Urban 2 World',
   tagline: 'Experience Nairobi Like a Local',
   url: siteUrl,
-  isIndexable: siteUrl === 'https://urban2world.com',
+  isIndexable: resolveIsIndexable(siteUrl),
   locale: 'en_US',
   city: 'Nairobi',
   country: 'Kenya',

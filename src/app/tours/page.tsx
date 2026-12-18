@@ -72,25 +72,20 @@ export default function ToursPage() {
               key={tour.slug}
               className="grid overflow-hidden rounded-3xl border border-stone-300/90 bg-white shadow-sm lg:grid-cols-12"
             >
-              <figure
-                className={`flex flex-col bg-stone-100 lg:col-span-5 ${
+              <div
+                className={`relative min-h-[260px] bg-stone-200 lg:col-span-5 ${
                   index % 2 === 1 ? 'lg:order-2' : ''
                 }`}
               >
-                <div className="relative min-h-[260px] flex-1 bg-stone-200">
-                  <Image
-                    src={tour.heroImage}
-                    alt={tour.heroAlt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover"
-                    priority={index === 0}
-                  />
-                </div>
-                <figcaption className="p-3 text-xs leading-relaxed text-stone-600">
-                  {tour.heroImageCaption}
-                </figcaption>
-              </figure>
+                <Image
+                  src={tour.heroImage}
+                  alt={tour.heroAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                  priority={index === 0}
+                />
+              </div>
 
               <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
                 <div className="space-y-4">

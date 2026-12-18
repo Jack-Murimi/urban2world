@@ -22,8 +22,9 @@ Open `http://localhost:3000`. The development server does not require additional
 `NEXT_PUBLIC_SITE_URL` must be an absolute HTTP(S) **origin** with no path, query, or hash. A trailing slash is normalized away.
 
 - Local development defaults to `http://localhost:3000` when the variable is absent.
-- Production builds require the variable and fail fast when it is missing or invalid.
-- Only `https://urban2world.com` is indexable. Other origins receive `noindex` metadata and a disallow-all `robots.txt`, preventing previews from competing with production.
+- On Vercel, builds automatically fall back to `VERCEL_PROJECT_PRODUCTION_URL` (when `VERCEL_ENV=production`) or `VERCEL_URL` (for preview deployments) if `NEXT_PUBLIC_SITE_URL` is not explicitly set.
+- Non-Vercel production builds require `NEXT_PUBLIC_SITE_URL` and fail fast when it is missing or invalid.
+- Only `https://urban2world.com` and Vercel production deployments (`VERCEL_ENV=production`) are indexable. Previews and other origins receive `noindex` metadata and a disallow-all `robots.txt`.
 
 Production build example:
 
@@ -39,8 +40,8 @@ For every preview deployment, set `NEXT_PUBLIC_SITE_URL` to that preview's exact
 
 ```bash
 npm run dev          # Next.js development server
-npm run build        # Production build (requires NEXT_PUBLIC_SITE_URL)
-pm run start         # Serve the production build
+npm run build        # Production build (uses NEXT_PUBLIC_SITE_URL or Vercel env)
+npm run start        # Serve the production build
 npm run lint         # ESLint with zero warnings allowed
 npm run typecheck    # Strict TypeScript checking
 npm test             # Vitest unit and component tests
@@ -66,11 +67,10 @@ Edit `src/data/tours.ts` for experiences, stops, FAQs, and pricing tiers.
 
 ### Images and claims
 
-- Current photographs are labeled as illustrative because their provenance and venue identity have not been verified. Replace them with owned or properly licensed photographs of the actual places and people when available.
-- Shared source paths, visual alt descriptions, and disclosure captions live in `src/data/imageContent.ts`; tour-specific captions live in `src/data/tours.ts`.
-- Alt text must describe the image itself, not merely the adjacent heading. Keep a visible illustrative caption until provenance is verified, then update both the asset and its description together.
+- Shared source paths and visual alt descriptions live in `src/data/imageContent.ts`; tour and landmark references live in `src/data/tours.ts`.
+- Alt text must describe the image itself, not merely the adjacent heading.
 - Update `heroImageWidth`, `heroImageHeight`, and the default social-image dimensions when replacing assets. Data tests compare these values with the real JPEG files.
-- The homepage traveler stories are illustrative planning scenarios, not customer testimonials. Do not convert them into quotations or reviews without permission and attribution.
+- Replace any stock or placeholder images with owned or properly licensed photographs of the actual venues, guides, and activities as needed.
 - Avoid absolute safety, availability, response-time, and “zero surprises” claims unless the operation can substantiate them.
 
 ### Contact details
@@ -92,8 +92,8 @@ src/app/                 Routes, metadata, robots, and sitemap
 src/components/booking/  Booking state, native modal, and estimator UI
 src/components/three/    Lazy canvases, Three.js scenes, and shared scene runtime
 src/components/tours/    Accessible tabs, explorers, and accordions
-src/data/tours.ts        Tour, stop, price, image-caption, and FAQ content
-src/data/imageContent.ts Shared image paths, alt text, and provenance disclosures
+src/data/tours.ts        Tour, stop, price, and FAQ content
+src/data/imageContent.ts Shared image paths and alt text
 src/lib/booking.ts       Pure pricing, validation, and message logic
 src/lib/socialMetadata.ts Consistent Open Graph and Twitter metadata
 src/config/site.ts       Environment, contact, URL, and formatting configuration

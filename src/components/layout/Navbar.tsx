@@ -108,11 +108,11 @@ export function Navbar() {
                   : pathname.startsWith(item.href);
               return (
                 <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        onClick={() => setMobileOpen(false)}
-                        aria-current={active ? 'page' : undefined}
-                        className={`block rounded-xl px-3.5 py-2.5 text-base font-medium ${
+                  <Link
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    aria-current={active ? 'page' : undefined}
+                    className={`block rounded-xl px-3.5 py-2.5 text-base font-medium ${
                       active
                         ? 'bg-amber-500/15 text-amber-400'
                         : 'text-stone-200 hover:bg-stone-800/70'

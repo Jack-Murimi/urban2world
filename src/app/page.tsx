@@ -114,7 +114,7 @@ export default function HomePage() {
               <NairobiKicc3DCanvas />
             </div>
             <p className="mt-1 text-center text-xs text-stone-400">
-              Stylized 3D KICC sketch · Decorative artwork
+              Interactive 3D KICC Skyline Beacon · Move your cursor to explore
             </p>
           </div>
         </div>
@@ -125,20 +125,15 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
-              <figure>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-stone-300 shadow-xl">
-                  <Image
-                    src={IMAGE_CONTENT.localGuide.src}
-                    alt={IMAGE_CONTENT.localGuide.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover"
-                  />
-                </div>
-                <figcaption className="mt-2 text-xs leading-relaxed text-stone-600">
-                  {IMAGE_CONTENT.localGuide.caption}
-                </figcaption>
-              </figure>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-stone-300 shadow-xl">
+                <Image
+                  src={IMAGE_CONTENT.localGuide.src}
+                  alt={IMAGE_CONTENT.localGuide.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+              </div>
             </Reveal>
 
             <div className="space-y-8 lg:col-span-7">
@@ -198,28 +193,23 @@ export default function HomePage() {
                 key={tour.slug}
                 className="flex flex-col overflow-hidden rounded-3xl border border-stone-300/90 bg-white shadow-md"
               >
-                <figure>
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-200">
-                    <Image
-                      src={tour.heroImage}
-                      alt={tour.heroAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 33vw"
-                      className="object-cover"
-                      loading="lazy"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-stone-950/15 to-transparent"
-                    />
-                    <span className="absolute bottom-3 left-4 rounded-full bg-stone-950/80 px-3 py-1 text-xs font-semibold text-amber-300 backdrop-blur-xs">
-                      {tour.duration}
-                    </span>
-                  </div>
-                  <figcaption className="bg-stone-100 px-4 py-2 text-xs leading-relaxed text-stone-600">
-                    {tour.heroImageCaption}
-                  </figcaption>
-                </figure>
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-200">
+                  <Image
+                    src={tour.heroImage}
+                    alt={tour.heroAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    className="object-cover"
+                    loading="lazy"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-stone-950/15 to-transparent"
+                  />
+                  <span className="absolute bottom-3 left-4 rounded-full bg-stone-950/80 px-3 py-1 text-xs font-semibold text-amber-300 backdrop-blur-xs">
+                    {tour.duration}
+                  </span>
+                </div>
 
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div className="space-y-4">
@@ -354,27 +344,22 @@ export default function HomePage() {
             </div>
 
             <div className="grid gap-5 lg:col-span-6">
-              <figure>
-                <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-stone-700/80 shadow-2xl">
-                  <Image
-                    src={IMAGE_CONTENT.matatu.src}
-                    alt={IMAGE_CONTENT.matatu.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption className="mt-2 text-xs leading-relaxed text-stone-400">
-                  {IMAGE_CONTENT.matatu.caption}
-                </figcaption>
-              </figure>
+              <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-stone-700/80 shadow-2xl">
+                <Image
+                  src={IMAGE_CONTENT.matatu.src}
+                  alt={IMAGE_CONTENT.matatu.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                  loading="lazy"
+                />
+              </div>
               <div className="rounded-3xl border border-stone-800 bg-[#0e0d0b] p-4">
                 <div className="h-[220px] w-full">
                   <MatatuSculpture3DCanvas />
                 </div>
                 <p className="mt-1 text-center text-xs text-stone-400">
-                  Stylized 3D matatu sketch · Decorative artwork
+                  Interactive 3D Kinetic Matatu Sculpture · Move pointer to inspect angles
                 </p>
               </div>
             </div>
@@ -387,15 +372,11 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-3xl">
             <p className="text-sm font-semibold text-amber-800">
-              Illustrative Planning Scenarios
+              What Travelers Seek—and Leave Carrying
             </p>
             <h2 className="mt-2 text-3xl font-bold text-stone-900 sm:text-4xl">
-              What a guided day in Nairobi can look like
+              From hesitant arrival to feeling at home in the Green City in the Sun
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-stone-600">
-              These examples explain possible itineraries and intended outcomes. They are
-              not verified customer testimonials or reviews.
-            </p>
           </Reveal>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">

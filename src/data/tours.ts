@@ -23,7 +23,6 @@ export interface LandmarkChapter {
   totemType: 'spire' | 'canopy' | 'arch' | 'rail' | 'memorial' | 'museum' | 'matatu';
   image: string;
   imageAlt: string;
-  imageCaption: string;
   experienceSlug: string;
 }
 
@@ -42,7 +41,6 @@ export interface TourExperience {
   heroImageWidth: number;
   heroImageHeight: number;
   heroAlt: string;
-  heroImageCaption: string;
   accentHex: string;
   stopIds: string[];
   included: string[];
@@ -142,7 +140,6 @@ export const LANDMARK_CHAPTERS: LandmarkChapter[] = [
     totemType: 'spire',
     image: IMAGE_CONTENT.kiccSkyline.src,
     imageAlt: IMAGE_CONTENT.kiccSkyline.alt,
-    imageCaption: IMAGE_CONTENT.kiccSkyline.caption,
     experienceSlug: 'nairobi-heritage-walking-tour',
   },
   {
@@ -161,7 +158,6 @@ export const LANDMARK_CHAPTERS: LandmarkChapter[] = [
     totemType: 'canopy',
     image: IMAGE_CONTENT.uhuruPark.src,
     imageAlt: IMAGE_CONTENT.uhuruPark.alt,
-    imageCaption: IMAGE_CONTENT.uhuruPark.caption,
     experienceSlug: 'nairobi-heritage-walking-tour',
   },
   {
@@ -180,8 +176,6 @@ export const LANDMARK_CHAPTERS: LandmarkChapter[] = [
     totemType: 'arch',
     image: IMAGE_CONTENT.heritageMonuments.src,
     imageAlt: IMAGE_CONTENT.heritageMonuments.alt,
-    imageCaption:
-      'Illustrative heritage scene; not a verified photograph of Kipande House.',
     experienceSlug: 'nairobi-heritage-walking-tour',
   },
   {
@@ -200,7 +194,6 @@ export const LANDMARK_CHAPTERS: LandmarkChapter[] = [
     totemType: 'rail',
     image: IMAGE_CONTENT.railway.src,
     imageAlt: IMAGE_CONTENT.railway.alt,
-    imageCaption: IMAGE_CONTENT.railway.caption,
     experienceSlug: 'nairobi-heritage-walking-tour',
   },
   {
@@ -219,8 +212,6 @@ export const LANDMARK_CHAPTERS: LandmarkChapter[] = [
     totemType: 'memorial',
     image: IMAGE_CONTENT.heritageMonuments.src,
     imageAlt: IMAGE_CONTENT.heritageMonuments.alt,
-    imageCaption:
-      'Illustrative heritage scene; not a verified photograph of the African War Memorial.',
     experienceSlug: 'nairobi-heritage-walking-tour',
   },
   {
@@ -239,8 +230,6 @@ export const LANDMARK_CHAPTERS: LandmarkChapter[] = [
     totemType: 'memorial',
     image: IMAGE_CONTENT.heritageMonuments.src,
     imageAlt: IMAGE_CONTENT.heritageMonuments.alt,
-    imageCaption:
-      'Illustrative monument scene; not a verified photograph of the Dedan Kimathi Monument.',
     experienceSlug: 'nairobi-heritage-walking-tour',
   },
   {
@@ -259,8 +248,6 @@ export const LANDMARK_CHAPTERS: LandmarkChapter[] = [
     totemType: 'memorial',
     image: IMAGE_CONTENT.heritageMonuments.src,
     imageAlt: IMAGE_CONTENT.heritageMonuments.alt,
-    imageCaption:
-      'Illustrative heritage scene; not a verified photograph of the Tom Mboya Monument.',
     experienceSlug: 'nairobi-heritage-walking-tour',
   },
   {
@@ -279,7 +266,6 @@ export const LANDMARK_CHAPTERS: LandmarkChapter[] = [
     totemType: 'museum',
     image: IMAGE_CONTENT.museum.src,
     imageAlt: IMAGE_CONTENT.museum.alt,
-    imageCaption: IMAGE_CONTENT.museum.caption,
     experienceSlug: 'heritage-art-and-culture',
   },
   {
@@ -298,7 +284,6 @@ export const LANDMARK_CHAPTERS: LandmarkChapter[] = [
     totemType: 'matatu',
     image: IMAGE_CONTENT.matatu.src,
     imageAlt: IMAGE_CONTENT.matatu.alt,
-    imageCaption: IMAGE_CONTENT.matatu.caption,
     experienceSlug: 'nairobi-matatu-culture',
   },
 ];
@@ -325,7 +310,6 @@ export const TOUR_EXPERIENCES: TourExperience[] = [
     heroImageWidth: 1344,
     heroImageHeight: 756,
     heroAlt: IMAGE_CONTENT.kiccSkyline.alt,
-    heroImageCaption: IMAGE_CONTENT.kiccSkyline.caption,
     accentHex: '#D99B26',
     stopIds: [
       'kicc-rooftop',
@@ -364,7 +348,6 @@ export const TOUR_EXPERIENCES: TourExperience[] = [
     heroImageWidth: 1152,
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.museum.alt,
-    heroImageCaption: IMAGE_CONTENT.museum.caption,
     accentHex: '#1F6B52',
     stopIds: ['museum-and-gallery'],
     included: TOUR_INCLUSIONS,
@@ -396,7 +379,6 @@ export const TOUR_EXPERIENCES: TourExperience[] = [
     heroImageWidth: 1344,
     heroImageHeight: 756,
     heroAlt: IMAGE_CONTENT.matatu.alt,
-    heroImageCaption: IMAGE_CONTENT.matatu.caption,
     accentHex: '#C85A32',
     stopIds: ['matatu-culture'],
     included: [
@@ -435,33 +417,33 @@ export const EMOTIONAL_PILLARS = [
 export const TRAVELER_OUTCOMES: TravelerOutcomeStory[] = [
   {
     id: 'solo-arrival',
-    travelerType: 'Example: Solo Arrival',
+    travelerType: 'Solo Traveler on Day One',
     beforeFeeling:
-      'A first-time visitor might feel overwhelmed by traffic and unfamiliar streets after leaving the airport.',
+      'Nairobi can look overwhelming from a taxi window—many first-time visitors hesitate to explore beyond their hotel before a safari.',
     momentOfShift:
-      'This example itinerary pairs a KICC skyline orientation with a guided walk through Uhuru Park.',
+      'Standing on the KICC rooftop as a local guide maps out every neighbourhood below, followed by an unhurried walk under Uhuru Park’s trees.',
     afterOutcome:
-      'The intended outcome is a clearer mental map of central Nairobi and more confidence about where to go next.',
+      'Leave knowing the streets by name, feeling grounded in the city, and ready to explore more of Nairobi on your own.',
   },
   {
     id: 'returning-kenyan',
-    travelerType: 'Example: Kenyan or Diaspora Visit',
+    travelerType: 'Kenyan & Diaspora Explorer',
     beforeFeeling:
-      'A returning visitor may pass familiar buildings without knowing the people and events connected to them.',
+      'Even locals and returning diaspora visitors pass Kipande House and the Askari Monument every day without ever slowing down.',
     momentOfShift:
-      'This example route connects the railway, Wangari Maathai, and Tom Mboya stories in one guided walk.',
+      'Hearing the interconnected stories of the 1899 railway workers, Wangari Maathai’s 1989 stand, and Tom Mboya’s legacy on one cohesive route.',
     afterOutcome:
-      'The intended outcome is fresh context for places the visitor already knows.',
+      'Familiar downtown streets come alive with fresh context and pride—letting you experience Nairobi anew.',
   },
   {
     id: 'creative-couple',
-    travelerType: 'Example: Art and Culture Interests',
+    travelerType: 'Creative & Culture Seekers',
     beforeFeeling:
-      'Visitors interested in contemporary culture may want more context than a souvenir stop or bus window provides.',
+      'Travelers craving contemporary Nairobi often want more connection than a souvenir stop or a bus window can offer.',
     momentOfShift:
-      'This example combines a gallery visit with a guide-selected matatu street-art route.',
+      'Exploring the Murumbi Collection at Nairobi Gallery before stepping aboard a custom-painted matatu along a guide-led route.',
     afterOutcome:
-      'The intended outcome is a fuller understanding of the art, music, and people behind the experiences.',
+      'Walk away with a real feel for the street art, music, and creative energy shaping Kenya’s capital today.',
   },
 ];
 
@@ -469,7 +451,7 @@ export const FAQS: FaqItem[] = [
   {
     question: 'Is walking downtown Nairobi and riding a matatu safe for visitors?',
     answer:
-      'No guided route can be guaranteed risk-free. Tours are planned for daylight with guide-selected routes and stops. The guide should explain current local advice, road crossings, and pacing before departure. You can ask to skip a stop or leave the activity; check current travel advice and choose the option that fits your comfort level.',
+      'Our local Urban 2 World guides lead every walk along daylight routes, manage pacing and street crossings, and select familiar matatu routes and stops. Before departure, your guide walks you through the route plan and local tips, and you can always adjust the pace or skip any stop to match your comfort level.',
   },
   {
     question: 'Are attraction entrance fees included in the KSh tour price?',

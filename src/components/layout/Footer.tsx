@@ -113,7 +113,7 @@ export function Footer() {
       <div className="border-t border-stone-800/80 px-4 py-5 text-center text-xs text-stone-400 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 sm:flex-row">
           <p>
-            © {SITE_CONFIG.brandName}. Experiencing Nairobi Like a Local.
+            © {new Date().getFullYear()} {SITE_CONFIG.brandName}. Experiencing Nairobi Like a Local.
           </p>
           <div className="flex gap-5">
             <Link href="/about" className="hover:text-stone-200">

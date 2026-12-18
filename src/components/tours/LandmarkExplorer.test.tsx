@@ -73,7 +73,7 @@ describe('LandmarkExplorer', () => {
     );
   });
 
-  it('labels reused images as illustrative with accurate alt text', async () => {
+  it('renders accurate alt text when switching landmark tabs', async () => {
     const user = userEvent.setup();
     renderExplorer();
 
@@ -83,7 +83,6 @@ describe('LandmarkExplorer', () => {
       (item) => item.id === 'kipande-house'
     );
     expect(chapter).toBeDefined();
-    expect(screen.getByText(chapter?.imageCaption ?? '')).toBeInTheDocument();
     expect(
       screen.getByRole('img', { name: chapter?.imageAlt ?? '' })
     ).toBeInTheDocument();
