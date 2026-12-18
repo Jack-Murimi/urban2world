@@ -3,22 +3,23 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { HeartHandshake, MapPinned, Shield, Sparkles } from 'lucide-react';
 import { BookButton } from '@/components/booking/BookButton';
+import { IMAGE_CONTENT } from '@/data/imageContent';
 import { getBreadcrumbSchema, JsonLd } from '@/components/seo/JsonLd';
+import { getSocialMetadata } from '@/lib/socialMetadata';
 
 export const metadata: Metadata = {
   title: 'Our Story & Local Nairobi Guides',
   description:
-    'Meet Urban 2 World: why we guide travelers on foot through Nairobi’s skyline, parks, freedom monuments, museums, and matatu culture with warmth and safety.',
+    'Meet Urban 2 World: why we guide travelers on foot through Nairobi’s skyline, parks, freedom monuments, museums, and matatu culture with local context.',
   alternates: {
     canonical: '/about',
   },
-  openGraph: {
+  ...getSocialMetadata({
     title: 'Our Story | Urban 2 World',
     description:
       'Discover why Urban 2 World exists: turning Nairobi from a quick layover into the emotional highlight of your Kenya journey.',
-    url: '/about',
-    images: ['/images/local-guide-experience.jpg'],
-  },
+    path: '/about',
+  }),
 };
 
 export default function AboutPage() {
@@ -58,16 +59,21 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-stone-700/70 shadow-2xl">
-              <Image
-                src="/images/local-guide-experience.jpg"
-                alt="Urban 2 World local guide leading a small group of travelers through sunlit Nairobi"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
+            <figure>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-stone-700/70 shadow-2xl">
+                <Image
+                  src={IMAGE_CONTENT.localGuide.src}
+                  alt={IMAGE_CONTENT.localGuide.alt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="mt-2 text-xs leading-relaxed text-stone-400">
+                {IMAGE_CONTENT.localGuide.caption}
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -76,7 +82,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <h2 className="text-3xl font-bold text-stone-900 sm:text-4xl">
-              How we keep every walk human, unhurried, and safe
+              How we plan each walk
             </h2>
             <p className="mt-3 text-base text-stone-700">
               Our commitment blends real Kenyan hospitality with thoughtful urban planning.
@@ -87,11 +93,11 @@ export default function AboutPage() {
             <div className="rounded-2xl border border-stone-300/80 bg-white p-6">
               <Shield className="h-6 w-6 text-emerald-700" aria-hidden="true" />
               <h3 className="mt-4 text-xl font-bold text-stone-900">
-                Vetted Daylight Routes
+                Daylight Route Planning
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-stone-700">
-                Every walking path and matatu route is carefully selected for safety,
-                visibility, and smooth pedestrian flow.
+                Routes and stops are selected in advance. Guides should review current
+                conditions, road crossings, and pacing with guests before departure.
               </p>
             </div>
             <div className="rounded-2xl border border-stone-300/80 bg-white p-6">

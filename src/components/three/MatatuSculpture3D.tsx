@@ -2,6 +2,10 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import {
+  createSceneRuntime,
+  type SceneRuntime,
+} from './sceneRuntime';
 
 interface MatatuSculpture3DProps {
   className?: string;
@@ -15,7 +19,6 @@ export function MatatuSculpture3D({ className = '' }: MatatuSculpture3DProps) {
     const container = containerRef.current;
     if (!container) return;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let renderer: THREE.WebGLRenderer;
 
     try {
@@ -25,8 +28,8 @@ export function MatatuSculpture3D({ className = '' }: MatatuSculpture3DProps) {
         powerPreference: 'high-performance',
       });
     } catch {
-      setFallback(true);
-      return;
+      const fallbackFrame = requestAnimationFrame(() => setFallback(true));
+      return () => cancelAnimationFrame(fallbackFrame);
     }
 
     const width = container.clientWidth || 420;
@@ -36,6 +39,7 @@ export function MatatuSculpture3D({ className = '' }: MatatuSculpture3DProps) {
     renderer.setClearColor(0x000000, 0);
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
+    renderer.domElement.setAttribute('aria-hidden', 'true');
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
@@ -127,58 +131,55 @@ export function MatatuSculpture3D({ className = '' }: MatatuSculpture3DProps) {
     rig.add(ring2);
 
     let pointerX = 0;
-    const handlePointerMove = (e: PointerEvent) => {
-      const rect = container.getBoundingClientRect();
-      pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.75;
-    };
-    container.addEventListener('pointermove', handlePointerMove, { passive: true });
+    let runtime: SceneRuntime | null = null;
 
-    let isVisible = true;
-    const observer = new IntersectionObserver(([entry]) => {
-      isVisible = entry.isIntersecting;
-    }, { threshold: 0.05 });
-    observer.observe(container);
+    const handlePointerMove = (event: PointerEvent) => {
+      const rect = container.getBoundingClientRect();
+      pointerX = ((event.clientX - rect.left) / rect.width - 0.5) * 0.75;
+    };
+    container.addEventListener('pointermove', handlePointerMove, {
+      passive: true,
+    });
 
     const handleResize = () => {
-      if (!container) return;
-      const w = container.clientWidth || 420;
-      const h = container.clientHeight || 360;
-      camera.aspect = w / h;
+      const width = container.clientWidth || 420;
+      const height = container.clientHeight || 360;
+      camera.aspect = width / height;
       camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      renderer.setSize(width, height);
+      runtime?.renderAfterResize();
     };
     window.addEventListener('resize', handleResize);
 
-    const clock = new THREE.Clock();
-    let rafId = 0;
-
-    const animate = () => {
-      rafId = requestAnimationFrame(animate);
-      if (!isVisible) return;
-      const t = clock.getElapsedTime();
-      if (!prefersReduced) {
-        rig.rotation.y += (t * 0.32 + pointerX - rig.rotation.y) * 0.05;
-        rig.position.y = Math.sin(t * 2) * 0.06;
-        ring1.rotation.z = t * 0.25;
-        ring2.rotation.z = -t * 0.2;
-      }
-      renderer.render(scene, camera);
-    };
-
-    if (prefersReduced) {
+    function renderStaticFrame() {
       rig.rotation.y = 0.45;
+      rig.position.y = 0;
       renderer.render(scene, camera);
-    } else {
-      animate();
     }
 
+    function renderAnimatedFrame(elapsedSeconds: number) {
+      rig.rotation.y +=
+        (elapsedSeconds * 0.32 + pointerX - rig.rotation.y) * 0.05;
+      rig.position.y = Math.sin(elapsedSeconds * 2) * 0.06;
+      ring1.rotation.z = elapsedSeconds * 0.25;
+      ring2.rotation.z = -elapsedSeconds * 0.2;
+      renderer.render(scene, camera);
+    }
+
+    runtime = createSceneRuntime({
+      container,
+      renderAnimatedFrame,
+      renderStaticFrame,
+    });
+
     return () => {
-      cancelAnimationFrame(rafId);
-      observer.disconnect();
+      runtime?.destroy();
+      runtime = null;
       window.removeEventListener('resize', handleResize);
       container.removeEventListener('pointermove', handlePointerMove);
-      disposables.forEach((d) => d.dispose());
+      disposables.forEach((disposable) => disposable.dispose());
       renderer.dispose();
+      renderer.forceContextLoss();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
@@ -210,7 +211,7 @@ export function MatatuSculpture3D({ className = '' }: MatatuSculpture3DProps) {
       ref={containerRef}
       className={`relative h-full w-full select-none ${className}`}
       role="img"
-      aria-label="Interactive 3D Nairobi Matatu street-art sculpture"
+      aria-label="Stylized 3D Nairobi matatu street-art sketch"
     />
   );
 }

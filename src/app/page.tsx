@@ -9,6 +9,7 @@ import {
   TOUR_EXPERIENCES,
   TRAVELER_OUTCOMES,
 } from '@/data/tours';
+import { IMAGE_CONTENT } from '@/data/imageContent';
 import { buildWhatsAppUrl, SITE_CONFIG } from '@/config/site';
 import { Reveal } from '@/components/motion/Reveal';
 import { TiltCard } from '@/components/motion/TiltCard';
@@ -36,7 +37,7 @@ export default function HomePage() {
         {/* Ambient skyline backdrop with guaranteed dark scrim */}
         <div className="pointer-events-none absolute inset-0">
           <Image
-            src="/images/hero-kicc-skyline.jpg"
+            src={IMAGE_CONTENT.kiccSkyline.src}
             alt=""
             fill
             priority
@@ -82,7 +83,7 @@ export default function HomePage() {
             <div className="grid grid-cols-2 gap-3 border-t border-stone-800/90 pt-6 text-xs text-stone-300 sm:flex sm:flex-wrap sm:gap-6 sm:text-sm">
               <div className="flex items-center gap-2">
                 <Shield className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
-                <span>Safe daylight routes</span>
+                <span>Daylight route planning</span>
               </div>
               <div className="flex items-center gap-2">
                 <HeartHandshake className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
@@ -113,7 +114,7 @@ export default function HomePage() {
               <NairobiKicc3DCanvas />
             </div>
             <p className="mt-1 text-center text-xs text-stone-400">
-              Interactive 3D KICC Skyline Beacon · Move your cursor to explore
+              Stylized 3D KICC sketch · Decorative artwork
             </p>
           </div>
         </div>
@@ -124,15 +125,20 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-stone-300 shadow-xl">
-                <Image
-                  src="/images/local-guide-experience.jpg"
-                  alt="Local Kenyan Urban 2 World guide smiling and sharing Nairobi stories with travelers on a sunlit street"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
-                />
-              </div>
+              <figure>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-stone-300 shadow-xl">
+                  <Image
+                    src={IMAGE_CONTENT.localGuide.src}
+                    alt={IMAGE_CONTENT.localGuide.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="mt-2 text-xs leading-relaxed text-stone-600">
+                  {IMAGE_CONTENT.localGuide.caption}
+                </figcaption>
+              </figure>
             </Reveal>
 
             <div className="space-y-8 lg:col-span-7">
@@ -192,23 +198,28 @@ export default function HomePage() {
                 key={tour.slug}
                 className="flex flex-col overflow-hidden rounded-3xl border border-stone-300/90 bg-white shadow-md"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-200">
-                  <Image
-                    src={tour.heroImage}
-                    alt={tour.heroAlt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 33vw"
-                    className="object-cover"
-                    loading="lazy"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-stone-950/15 to-transparent"
-                  />
-                  <span className="absolute bottom-3 left-4 rounded-full bg-stone-950/80 px-3 py-1 text-xs font-semibold text-amber-300 backdrop-blur-xs">
-                    {tour.duration}
-                  </span>
-                </div>
+                <figure>
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-200">
+                    <Image
+                      src={tour.heroImage}
+                      alt={tour.heroAlt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      className="object-cover"
+                      loading="lazy"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-stone-950/15 to-transparent"
+                    />
+                    <span className="absolute bottom-3 left-4 rounded-full bg-stone-950/80 px-3 py-1 text-xs font-semibold text-amber-300 backdrop-blur-xs">
+                      {tour.duration}
+                    </span>
+                  </div>
+                  <figcaption className="bg-stone-100 px-4 py-2 text-xs leading-relaxed text-stone-600">
+                    {tour.heroImageCaption}
+                  </figcaption>
+                </figure>
 
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div className="space-y-4">
@@ -302,14 +313,14 @@ export default function HomePage() {
               <p className="text-base leading-relaxed text-stone-200">
                 From the outside, Nairobi’s custom-painted matatus look like rolling bursts
                 of street art and bass. With an Urban 2 World host, you don’t just film
-                them from a sidewalk—we pick safe, trusted routes so you step inside, meet
-                the vibrant urban rhythm up close, and carry home an electric story.
+                them from a sidewalk—we plan the route and stops in advance and brief you
+                before departure, then introduce the artwork and music up close.
               </p>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="rounded-2xl border border-stone-800 bg-stone-900/70 p-4">
                   <h3 className="text-base font-bold text-amber-300">
-                    Safe &amp; Vetted Routes
+                    Guide-Selected Daylight Routes
                   </h3>
                   <p className="mt-1 text-sm text-stone-300">
                     Trusted stops and daylight timing chosen specifically for relaxed
@@ -343,22 +354,27 @@ export default function HomePage() {
             </div>
 
             <div className="grid gap-5 lg:col-span-6">
-              <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-stone-700/80 shadow-2xl">
-                <Image
-                  src="/images/matatu-culture.jpg"
-                  alt="Vibrant custom-painted Nairobi matatu covered in Kenyan street-art graffiti along a sunlit jacaranda street"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                  loading="lazy"
-                />
-              </div>
+              <figure>
+                <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-stone-700/80 shadow-2xl">
+                  <Image
+                    src={IMAGE_CONTENT.matatu.src}
+                    alt={IMAGE_CONTENT.matatu.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption className="mt-2 text-xs leading-relaxed text-stone-400">
+                  {IMAGE_CONTENT.matatu.caption}
+                </figcaption>
+              </figure>
               <div className="rounded-3xl border border-stone-800 bg-[#0e0d0b] p-4">
                 <div className="h-[220px] w-full">
                   <MatatuSculpture3DCanvas />
                 </div>
                 <p className="mt-1 text-center text-xs text-stone-400">
-                  Interactive 3D Kinetic Matatu Sculpture · Move pointer to inspect angles
+                  Stylized 3D matatu sketch · Decorative artwork
                 </p>
               </div>
             </div>
@@ -371,11 +387,15 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-3xl">
             <p className="text-sm font-semibold text-amber-800">
-              What Travelers Seek—and Leave Carrying
+              Illustrative Planning Scenarios
             </p>
             <h2 className="mt-2 text-3xl font-bold text-stone-900 sm:text-4xl">
-              From hesitant arrival to feeling at home in the Green City in the Sun
+              What a guided day in Nairobi can look like
             </h2>
+            <p className="mt-3 text-sm leading-relaxed text-stone-600">
+              These examples explain possible itineraries and intended outcomes. They are
+              not verified customer testimonials or reviews.
+            </p>
           </Reveal>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
@@ -388,7 +408,7 @@ export default function HomePage() {
                   <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
                     {story.travelerType}
                   </span>
-                  <p className="text-sm italic text-stone-600">{story.beforeFeeling}</p>
+                  <p className="text-sm text-stone-600">{story.beforeFeeling}</p>
                   <p className="text-sm leading-relaxed text-stone-800">
                     <strong className="font-semibold text-stone-950">The shift: </strong>
                     {story.momentOfShift}
@@ -414,8 +434,8 @@ export default function HomePage() {
               Calculate your walk in seconds—confirm when you’re ready
             </h2>
             <p className="mt-3 text-base text-stone-700">
-              Fair tiers for Kenyan citizens, students, international guests, seniors, and
-              families. Zero hidden booking fees.
+              Rates for Kenyan citizens, students, international guests, seniors, and
+              families. Venue tickets, transport, and personal expenses are separate.
             </p>
           </Reveal>
 

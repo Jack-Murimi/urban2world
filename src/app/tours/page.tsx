@@ -7,21 +7,21 @@ import { LandmarkExplorer } from '@/components/tours/LandmarkExplorer';
 import { PricingEstimator } from '@/components/booking/PricingEstimator';
 import { BookButton } from '@/components/booking/BookButton';
 import { getBreadcrumbSchema, JsonLd } from '@/components/seo/JsonLd';
+import { getSocialMetadata } from '@/lib/socialMetadata';
 
 export const metadata: Metadata = {
   title: 'Nairobi Walking, Art & Matatu Tours',
   description:
-    'Explore all Urban 2 World Nairobi tours: KICC rooftop & heritage walk, National Museum & Nairobi Gallery, and safe matatu culture experiences from KSh 1,500.',
+    'Explore Urban 2 World Nairobi tours: KICC rooftop and heritage walks, National Museum and Nairobi Gallery, and guide-led matatu culture experiences.',
   alternates: {
     canonical: '/tours',
   },
-  openGraph: {
+  ...getSocialMetadata({
     title: 'Our Nairobi Tours | Urban 2 World',
     description:
       'Compare our three guided Nairobi experiences: Heritage Walking Tour, Heritage Art & Culture, and Matatu Culture Experience.',
-    url: '/tours',
-    images: ['/images/og-urban2world.jpg'],
-  },
+    path: '/tours',
+  }),
 };
 
 export default function ToursPage() {
@@ -72,20 +72,25 @@ export default function ToursPage() {
               key={tour.slug}
               className="grid overflow-hidden rounded-3xl border border-stone-300/90 bg-white shadow-sm lg:grid-cols-12"
             >
-              <div
-                className={`relative min-h-[260px] bg-stone-200 lg:col-span-5 ${
+              <figure
+                className={`flex flex-col bg-stone-100 lg:col-span-5 ${
                   index % 2 === 1 ? 'lg:order-2' : ''
                 }`}
               >
-                <Image
-                  src={tour.heroImage}
-                  alt={tour.heroAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
-                  priority={index === 0}
-                />
-              </div>
+                <div className="relative min-h-[260px] flex-1 bg-stone-200">
+                  <Image
+                    src={tour.heroImage}
+                    alt={tour.heroAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover"
+                    priority={index === 0}
+                  />
+                </div>
+                <figcaption className="p-3 text-xs leading-relaxed text-stone-600">
+                  {tour.heroImageCaption}
+                </figcaption>
+              </figure>
 
               <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
                 <div className="space-y-4">

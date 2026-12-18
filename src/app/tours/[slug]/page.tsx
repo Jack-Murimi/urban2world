@@ -9,6 +9,7 @@ import { PricingEstimator } from '@/components/booking/PricingEstimator';
 import { BookButton } from '@/components/booking/BookButton';
 import { MatatuSculpture3DCanvas } from '@/components/three/ThreeCanvases';
 import { getBreadcrumbSchema, getTourSchema, JsonLd } from '@/components/seo/JsonLd';
+import { getSocialMetadata } from '@/lib/socialMetadata';
 
 export function generateStaticParams() {
   return TOUR_EXPERIENCES.map((tour) => ({ slug: tour.slug }));
@@ -31,19 +32,17 @@ export async function generateMetadata({
     alternates: {
       canonical: `/tours/${tour.slug}`,
     },
-    openGraph: {
+    ...getSocialMetadata({
       title: tour.seoTitle,
       description: tour.seoDescription,
-      url: `/tours/${tour.slug}`,
-      images: [
-        {
-          url: tour.heroImage,
-          width: 1200,
-          height: 800,
-          alt: tour.heroAlt,
-        },
-      ],
-    },
+      path: `/tours/${tour.slug}`,
+      image: {
+        url: tour.heroImage,
+        width: tour.heroImageWidth,
+        height: tour.heroImageHeight,
+        alt: tour.heroAlt,
+      },
+    }),
   };
 }
 
@@ -126,16 +125,21 @@ export default async function TourDetailPage({
             </div>
 
             <div className="space-y-4 lg:col-span-5">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-stone-700/80 shadow-2xl">
-                <Image
-                  src={tour.heroImage}
-                  alt={tour.heroAlt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
-                />
-              </div>
+              <figure>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-stone-700/80 shadow-2xl">
+                  <Image
+                    src={tour.heroImage}
+                    alt={tour.heroAlt}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="mt-2 text-xs leading-relaxed text-stone-400">
+                  {tour.heroImageCaption}
+                </figcaption>
+              </figure>
 
               {tour.slug === 'nairobi-matatu-culture' && (
                 <div className="rounded-2xl border border-stone-800 bg-stone-950/90 p-3">

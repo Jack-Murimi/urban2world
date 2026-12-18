@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
 import { SITE_CONFIG } from '@/config/site';
 import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider';
@@ -9,24 +11,7 @@ import { Footer } from '@/components/layout/Footer';
 import { BookingModal } from '@/components/booking/BookingModal';
 import { FloatingWhatsAppBar } from '@/components/booking/FloatingWhatsAppBar';
 import { getOrganizationSchema, JsonLd } from '@/components/seo/JsonLd';
-
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-});
+import { getSocialMetadata } from '@/lib/socialMetadata';
 
 export const viewport: Viewport = {
   themeColor: '#0e0d0b',
@@ -41,7 +26,7 @@ export const metadata: Metadata = {
     template: '%s | Urban 2 World',
   },
   description:
-    'Feel Nairobi beyond the ordinary. Local-led walking tours from KICC rooftop to Uhuru Park, historic monuments, National Museum, and safe matatu culture.',
+    'Local-led walking tours from KICC rooftop to Uhuru Park, historic monuments, National Museum, and guide-led matatu culture experiences.',
   keywords: [
     'Nairobi walking tour',
     'Urban 2 World',
@@ -52,11 +37,11 @@ export const metadata: Metadata = {
     'things to do in Nairobi',
   ],
   robots: {
-    index: true,
-    follow: true,
+    index: SITE_CONFIG.isIndexable,
+    follow: SITE_CONFIG.isIndexable,
     googleBot: {
-      index: true,
-      follow: true,
+      index: SITE_CONFIG.isIndexable,
+      follow: SITE_CONFIG.isIndexable,
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
@@ -64,30 +49,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
-  openGraph: {
-    type: 'website',
-    locale: SITE_CONFIG.locale,
-    url: SITE_CONFIG.url,
-    siteName: SITE_CONFIG.brandName,
-    title: 'Urban 2 World — Experience Nairobi Like a Local',
-    description:
-      'Discover Nairobi’s heartbeat with a trusted local guide. KICC sky views, Uhuru Park, freedom monuments, National Museum & safe matatu culture.',
-    images: [
-      {
-        url: SITE_CONFIG.defaultOgImage,
-        width: 1200,
-        height: 675,
-        alt: 'Golden-hour skyline of Nairobi featuring KICC tower and Uhuru Park',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
+  ...getSocialMetadata({
     title: 'Urban 2 World — Experience Nairobi Like a Local',
     description:
       'Walk Nairobi with calm confidence and local storytelling. From KICC rooftop to vibrant matatu culture.',
-    images: [SITE_CONFIG.defaultOgImage],
-  },
+    path: '/',
+  }),
 };
 
 export default function RootLayout({
@@ -96,10 +63,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} ${jakarta.variable} ${jetbrainsMono.variable}`}
-    >
+    <html lang="en">
       <body className="min-h-screen antialiased selection:bg-amber-500/30 selection:text-stone-950">
         <a
           href="#main-content"

@@ -5,21 +5,21 @@ import { FAQS } from '@/data/tours';
 import { PricingEstimator } from '@/components/booking/PricingEstimator';
 import { FaqAccordion } from '@/components/tours/FaqAccordion';
 import { getBreadcrumbSchema, getFaqSchema, JsonLd } from '@/components/seo/JsonLd';
+import { getSocialMetadata } from '@/lib/socialMetadata';
 
 export const metadata: Metadata = {
   title: 'Book Your Nairobi Walk & Contact Us',
   description:
-    'Book your Urban 2 World Nairobi tour directly on WhatsApp (+254 184 603 330) or email Urban2World@gmail.com. Build your group estimate in KSh instantly.',
+    `Book your Urban 2 World Nairobi tour directly on WhatsApp (${SITE_CONFIG.contact.phoneDisplay}) or email ${SITE_CONFIG.contact.email}. Build your group estimate in KSh instantly.`,
   alternates: {
     canonical: '/contact',
   },
-  openGraph: {
+  ...getSocialMetadata({
     title: 'Book & Contact | Urban 2 World',
     description:
       'Connect with Urban 2 World on WhatsApp, phone, email, Instagram, or TikTok to schedule your Nairobi walking tour.',
-    url: '/contact',
-    images: ['/images/og-urban2world.jpg'],
-  },
+    path: '/contact',
+  }),
 };
 
 export default function ContactPage() {
@@ -48,7 +48,7 @@ export default function ContactPage() {
             </h1>
             <p className="text-base leading-relaxed text-stone-300 sm:text-lg">
               Ready to experience Nairobi like a local? Use the instant estimator below or
-              message us directly—no bots, no third-party markups.
+              message us directly. Your place is confirmed only after the guide replies.
             </p>
           </div>
 
@@ -61,7 +61,7 @@ export default function ContactPage() {
               className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 transition-colors hover:bg-amber-500/20"
             >
               <MessageCircle className="h-6 w-6 text-amber-400" aria-hidden="true" />
-              <p className="mt-3 text-sm font-semibold text-amber-300">WhatsApp (Fastest)</p>
+              <p className="mt-3 text-sm font-semibold text-amber-300">WhatsApp</p>
               <p className="font-mono-num mt-1 text-base font-bold text-white">
                 {SITE_CONFIG.contact.phoneDisplay}
               </p>

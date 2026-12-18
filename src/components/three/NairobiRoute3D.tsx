@@ -1,8 +1,12 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import * as THREE from 'three';
 import type { LandmarkChapter } from '@/data/tours';
+import {
+  createSceneRuntime,
+  type SceneRuntime,
+} from './sceneRuntime';
 
 interface NairobiRoute3DProps {
   chapters: LandmarkChapter[];
@@ -20,10 +24,13 @@ export function NairobiRoute3D({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const activeIdRef = useRef(activeId);
   const onSelectRef = useRef(onSelect);
+  const runtimeRef = useRef<SceneRuntime | null>(null);
+  const gradientId = `route-gradient-${useId()}`;
   const [fallback, setFallback] = useState(false);
 
   useEffect(() => {
     activeIdRef.current = activeId;
+    runtimeRef.current?.refreshStatic();
   }, [activeId]);
 
   useEffect(() => {
@@ -32,9 +39,8 @@ export function NairobiRoute3D({
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container) return;
+    if (!container || chapters.length === 0) return;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let renderer: THREE.WebGLRenderer;
 
     try {
@@ -44,8 +50,8 @@ export function NairobiRoute3D({
         powerPreference: 'high-performance',
       });
     } catch {
-      setFallback(true);
-      return;
+      const fallbackFrame = requestAnimationFrame(() => setFallback(true));
+      return () => cancelAnimationFrame(fallbackFrame);
     }
 
     const width = container.clientWidth || 560;
@@ -56,6 +62,7 @@ export function NairobiRoute3D({
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
     renderer.domElement.style.cursor = 'pointer';
+    renderer.domElement.setAttribute('aria-hidden', 'true');
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
@@ -99,6 +106,11 @@ export function NairobiRoute3D({
 
     // Subtle Grid Overlay
     const grid = new THREE.GridHelper(6.4, 16, 0x5c4723, 0x2c261f);
+    track(grid.geometry);
+    const gridMaterials = Array.isArray(grid.material)
+      ? grid.material
+      : [grid.material];
+    gridMaterials.forEach((material) => track(material));
     grid.position.y = -0.02;
     mapGroup.add(grid);
 
@@ -234,91 +246,114 @@ export function NairobiRoute3D({
     };
     renderer.domElement.addEventListener('click', handleClick);
 
-    let isVisible = true;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isVisible = entry.isIntersecting;
-      },
-      { threshold: 0.05 }
-    );
-    observer.observe(container);
+    let runtime: SceneRuntime | null = null;
 
     const handleResize = () => {
-      if (!container) return;
-      const w = container.clientWidth || 560;
-      const h = container.clientHeight || 440;
-      camera.aspect = w / h;
+      const width = container.clientWidth || 560;
+      const height = container.clientHeight || 440;
+      camera.aspect = width / height;
       camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      renderer.setSize(width, height);
+      runtime?.renderAfterResize();
     };
     window.addEventListener('resize', handleResize);
 
-    const clock = new THREE.Clock();
     const targetPos = new THREE.Vector3(0, 0.2, 0);
     const currentLook = new THREE.Vector3(0, 0.2, 0);
-    let rafId = 0;
 
-    const animate = () => {
-      rafId = requestAnimationFrame(animate);
-      if (!isVisible) return;
-
-      const t = clock.getElapsedTime();
-      const activeChapter = chapters.find((c) => c.id === activeIdRef.current) || chapters[0];
-      const activeGroup = totemGroups.get(activeChapter.id);
-
-      if (activeGroup) {
-        beacon.position.x += (activeGroup.position.x - beacon.position.x) * 0.12;
-        beacon.position.z += (activeGroup.position.z - beacon.position.z) * 0.12;
-        if (!prefersReduced) {
-          const pulse = 1 + Math.sin(t * 3.5) * 0.12;
-          beacon.scale.set(pulse, pulse, 1);
-        }
-        targetPos.set(activeGroup.position.x * 0.45, 0.15, activeGroup.position.z * 0.45);
-      }
-
-      if (!prefersReduced) {
-        mapGroup.rotation.y = Math.sin(t * 0.22) * 0.14;
-      }
-
-      currentLook.lerp(targetPos, 0.06);
-      camera.position.x += (currentLook.x * 0.9 - camera.position.x) * 0.05;
-      camera.position.z += (5.8 + currentLook.z * 0.45 - camera.position.z) * 0.05;
-      camera.lookAt(currentLook);
-
-      renderer.render(scene, camera);
-    };
-
-    if (prefersReduced) {
-      const activeChapter = chapters.find((c) => c.id === activeIdRef.current) || chapters[0];
-      beacon.position.set(activeChapter.mapPosition[0], 0.08, activeChapter.mapPosition[2]);
-      renderer.render(scene, camera);
-    } else {
-      animate();
+    function getActiveGroup() {
+      const activeChapter =
+        chapters.find((chapter) => chapter.id === activeIdRef.current) ??
+        chapters[0];
+      return activeChapter
+        ? totemGroups.get(activeChapter.id) ?? null
+        : null;
     }
 
+    function renderStaticFrame() {
+      const activeGroup = getActiveGroup();
+      mapGroup.rotation.y = 0;
+
+      if (activeGroup) {
+        beacon.position.set(activeGroup.position.x, 0.08, activeGroup.position.z);
+        beacon.scale.set(1, 1, 1);
+        targetPos.set(
+          activeGroup.position.x * 0.45,
+          0.15,
+          activeGroup.position.z * 0.45
+        );
+        currentLook.copy(targetPos);
+        camera.position.x = currentLook.x * 0.9;
+        camera.position.z = 5.8 + currentLook.z * 0.45;
+        camera.lookAt(currentLook);
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    function renderAnimatedFrame(elapsedSeconds: number) {
+      const activeGroup = getActiveGroup();
+
+      if (activeGroup) {
+        beacon.position.x +=
+          (activeGroup.position.x - beacon.position.x) * 0.12;
+        beacon.position.z +=
+          (activeGroup.position.z - beacon.position.z) * 0.12;
+        const pulse = 1 + Math.sin(elapsedSeconds * 3.5) * 0.12;
+        beacon.scale.set(pulse, pulse, 1);
+        targetPos.set(
+          activeGroup.position.x * 0.45,
+          0.15,
+          activeGroup.position.z * 0.45
+        );
+      }
+
+      mapGroup.rotation.y = Math.sin(elapsedSeconds * 0.22) * 0.14;
+      currentLook.lerp(targetPos, 0.06);
+      camera.position.x +=
+        (currentLook.x * 0.9 - camera.position.x) * 0.05;
+      camera.position.z +=
+        (5.8 + currentLook.z * 0.45 - camera.position.z) * 0.05;
+      camera.lookAt(currentLook);
+      renderer.render(scene, camera);
+    }
+
+    runtime = createSceneRuntime({
+      container,
+      renderAnimatedFrame,
+      renderStaticFrame,
+    });
+    runtimeRef.current = runtime;
+
     return () => {
-      cancelAnimationFrame(rafId);
-      observer.disconnect();
+      runtime?.destroy();
+      runtime = null;
+      runtimeRef.current = null;
       window.removeEventListener('resize', handleResize);
       renderer.domElement.removeEventListener('click', handleClick);
-      disposables.forEach((d) => d.dispose());
+      disposables.forEach((disposable) => disposable.dispose());
       renderer.dispose();
+      renderer.forceContextLoss();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
     };
   }, [chapters]);
 
+  if (chapters.length === 0) {
+    return <p role="status">No route stops are available yet.</p>;
+  }
+
   if (fallback) {
     return (
       <div
         className={`relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border border-amber-500/20 bg-[#12100e] p-4 ${className}`}
         role="img"
-        aria-label="Interactive Nairobi CBD route overview connecting all 9 walking tour stops"
+        aria-label={`Nairobi CBD route overview connecting ${chapters.length} tour stops`}
       >
         <svg viewBox="0 0 420 260" className="h-full w-full max-w-lg">
           <defs>
-            <linearGradient id="u2w-route-grad" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#d99b26" />
               <stop offset="100%" stopColor="#c85a32" />
             </linearGradient>
@@ -333,7 +368,7 @@ export function NairobiRoute3D({
           <path
             d="M 210 135 Q 150 180 115 160 T 165 95 T 275 185 T 240 105 T 140 70 T 325 140"
             fill="none"
-            stroke="url(#u2w-route-grad)"
+            stroke={`url(#${gradientId})`}
             strokeWidth="3"
             strokeLinecap="round"
           />

@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 :root {
+  --font-display: 'Fraunces Variable';
+  --font-sans: 'Plus Jakarta Sans Variable';
+  --font-mono: 'JetBrains Mono Variable';
   --bg-obsidian: #0e0d0b;
   --bg-charcoal: #171512;
   --bg-sandstone: #f6f1e7;
