@@ -64,7 +64,10 @@ export function LandmarkExplorer({ chapters }: LandmarkExplorerProps) {
 
   if (!active) {
     return (
-      <p role="status" className="rounded-2xl border border-stone-700 p-6">
+      <p
+        role="status"
+        className="rounded-[4px] border border-[#F8F7F4]/20 p-6 text-sm text-[#F8F7F4]"
+      >
         No landmark chapters are available yet.
       </p>
     );
@@ -72,22 +75,22 @@ export function LandmarkExplorer({ chapters }: LandmarkExplorerProps) {
 
   return (
     <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
-      <div className="flex flex-col justify-between rounded-3xl border border-stone-800 bg-[#141210] p-4 sm:p-6 lg:col-span-7">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-2">
+      {/* Left Interactive 3D Relief Map & Chapter Index */}
+      <div className="flex flex-col justify-between rounded-[4px] border border-[#F8F7F4]/14 bg-[#112B25] p-5 sm:p-7 lg:col-span-7">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold text-amber-400">
-              Interactive 3D Route Map
-            </p>
-            <p className="text-sm text-stone-300">
-              Select a monument or pick a stop to explore Nairobi’s story.
+            <p className="type-label text-[#D5BE9B]">Interactive Relief Map</p>
+            <p className="mt-1 text-sm text-[#F8F7F4]/76">
+              Select a landmark monument or step through the nine stops.
             </p>
           </div>
-          <span className="font-mono-num rounded-full border border-stone-700 bg-stone-900 px-3 py-1 text-xs text-stone-300">
-            Stop {active.stepNumber} of {chapters.length}
+          <span className="font-mono-num rounded-[4px] border border-[#F8F7F4]/18 px-3 py-1 text-xs text-[#D5BE9B]">
+            {String(active.stepNumber).padStart(2, '0')} /{' '}
+            {String(chapters.length).padStart(2, '0')}
           </span>
         </div>
 
-        <div className="h-[320px] w-full overflow-hidden rounded-2xl bg-[#0e0d0b] sm:h-[380px]">
+        <div className="h-[310px] w-full overflow-hidden rounded-[4px] bg-[#0D211C] sm:h-[380px]">
           <NairobiRoute3DCanvas
             chapters={chapters}
             activeId={active.id}
@@ -96,7 +99,7 @@ export function LandmarkExplorer({ chapters }: LandmarkExplorerProps) {
         </div>
 
         <div
-          className="mt-4 flex flex-wrap gap-2"
+          className="mt-6 flex flex-wrap gap-2"
           role="tablist"
           aria-label="Nairobi walking tour stops"
           aria-orientation="horizontal"
@@ -117,42 +120,46 @@ export function LandmarkExplorer({ chapters }: LandmarkExplorerProps) {
                 tabIndex={isActive ? 0 : -1}
                 onClick={() => handleSelect(chapter.id)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
-                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                className={`cursor-pointer rounded-[4px] px-3.5 py-2 text-xs font-medium tracking-[0.04em] transition-colors duration-300 ${
                   isActive
-                    ? 'bg-amber-500 text-stone-950'
-                    : 'border border-stone-700 bg-stone-900 text-stone-200 hover:border-amber-500/50 hover:text-amber-300'
+                    ? 'bg-[#F8F7F4] text-[#1A1A1A]'
+                    : 'border border-[#F8F7F4]/18 bg-transparent text-[#F8F7F4]/85 hover:border-[#D5BE9B] hover:text-[#F8F7F4]'
                 }`}
               >
-                {chapter.stepNumber}. {chapter.shortLabel}
+                <span className="font-mono-num mr-1.5 opacity-70">
+                  {String(chapter.stepNumber).padStart(2, '0')}
+                </span>
+                {chapter.shortLabel}
               </button>
             );
           })}
         </div>
       </div>
 
+      {/* Right Warm Ivory Editorial Chapter Dossier */}
       <div
         id={panelId}
         role="tabpanel"
         aria-labelledby={`${idPrefix}-tab-${active.id}`}
         tabIndex={0}
-        className="flex flex-col justify-between rounded-3xl border border-stone-800 bg-[#171512] p-6 text-stone-100 focus-visible:outline-amber-400 lg:col-span-5"
+        className="flex flex-col justify-between rounded-[4px] bg-[#F8F7F4] p-6 text-[#1A1A1A] sm:p-8 lg:col-span-5"
       >
-        <div className="space-y-5">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-stone-900">
+        <div className="space-y-6">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-[#E8E2D8]">
             <Image
               src={active.image}
               alt={active.imageAlt}
               fill
-              sizes="(max-width: 1024px) 100vw, 42vw"
+              sizes="(max-width: 1024px) 100vw, 40vw"
               className="object-cover"
               loading="lazy"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-transparent to-transparent"
+              className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A]/75 via-transparent to-transparent"
             />
-            <div className="font-mono-num absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-stone-950/80 px-3 py-1 text-xs text-amber-300 backdrop-blur-xs">
-              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+            <div className="font-mono-num absolute bottom-3 left-3 flex items-center gap-1.5 rounded-[4px] bg-[#1A1A1A]/80 px-3 py-1 text-[0.7rem] text-[#F8F7F4] backdrop-blur-xs">
+              <MapPin className="h-3 w-3 text-[#D5BE9B]" aria-hidden="true" />
               <span>
                 {Math.abs(active.coordinates.lat).toFixed(4)}° S,{' '}
                 {active.coordinates.lng.toFixed(4)}° E
@@ -160,37 +167,36 @@ export function LandmarkExplorer({ chapters }: LandmarkExplorerProps) {
             </div>
           </div>
 
-          <div>
-            <h3 className="text-2xl font-bold text-white sm:text-3xl">
-              {active.title}
-            </h3>
-            <p className="mt-2.5 text-base leading-relaxed text-amber-200">
+          <div className="space-y-2.5">
+            <p className="type-label text-[#7A5F3A]">
+              Chapter {String(active.stepNumber).padStart(2, '0')}
+            </p>
+            <h3 className="type-heading text-[#1A1A1A]">{active.title}</h3>
+            <p className="font-serif text-lg italic leading-snug text-[#183D35]">
               {active.feelingHook}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-emerald-700/30 bg-emerald-950/30 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
-              What You Carry Away
-            </p>
-            <p className="mt-1 text-sm leading-relaxed text-stone-200">
+          <div className="border-l-2 border-[#B89B72] pl-4">
+            <p className="type-label text-[#7A5F3A]">What You Carry Away</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#595651]">
               {active.outcome}
             </p>
           </div>
 
-          <div className="border-t border-stone-800 pt-3">
+          <div className="border-t border-[#E8E2D8] pt-4">
             <button
               id={storyButtonId}
               type="button"
               onClick={() => setStoryOpen((previous) => !previous)}
               aria-expanded={storyOpen}
               aria-controls={storyPanelId}
-              className="flex w-full cursor-pointer items-center justify-between py-2 text-left text-sm font-semibold text-stone-200 transition-colors hover:text-amber-300"
+              className="flex w-full cursor-pointer items-center justify-between py-1 text-left text-sm font-medium text-[#1A1A1A] transition-colors hover:text-[#183D35]"
             >
               <span>Read the full historical story</span>
               <ChevronDown
-                className={`h-4 w-4 transition-transform duration-200 ${
-                  storyOpen ? 'rotate-180 text-amber-400' : ''
+                className={`h-4 w-4 text-[#7A5F3A] transition-transform duration-300 ${
+                  storyOpen ? 'rotate-180' : ''
                 }`}
                 aria-hidden="true"
               />
@@ -205,10 +211,10 @@ export function LandmarkExplorer({ chapters }: LandmarkExplorerProps) {
                   initial={prefersReduced ? false : { opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
-                  transition={{ duration: 0.25 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="space-y-2.5 pb-2 pt-1 text-sm leading-relaxed text-stone-300">
+                  <div className="space-y-3 pb-2 pt-3 text-sm leading-relaxed text-[#595651]">
                     {active.historicalStory.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
@@ -219,10 +225,11 @@ export function LandmarkExplorer({ chapters }: LandmarkExplorerProps) {
           </div>
         </div>
 
-        <div className="mt-6 pt-2">
+        <div className="mt-8 pt-2">
           <BookButton
             tourSlug={active.experienceSlug}
             label="Walk This Chapter With Us"
+            variant="primary"
             className="w-full"
           />
         </div>

@@ -15,7 +15,7 @@ export function Reveal({
   children,
   className = '',
   delay = 0,
-  yOffset = 18,
+  yOffset = 20,
 }: RevealProps) {
   const prefersReduced = usePrefersReducedMotion();
 
@@ -29,7 +29,7 @@ export function Reveal({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
       transition={{
-        duration: 0.6,
+        duration: 0.65,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}

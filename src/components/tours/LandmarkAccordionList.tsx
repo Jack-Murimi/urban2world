@@ -24,58 +24,55 @@ export function LandmarkAccordionList({
   }
 
   return (
-    <div className="space-y-5">
+    <div className="divide-y divide-[#1A1A1A]/14 border-y border-[#1A1A1A]/14">
       {chapters.map((chapter) => {
         const isOpen = !!openIds[chapter.id];
         const buttonId = `${idPrefix}-button-${chapter.id}`;
         const panelId = `${idPrefix}-panel-${chapter.id}`;
 
         return (
-          <article
-            key={chapter.id}
-            className="overflow-hidden rounded-2xl border border-stone-300/80 bg-white shadow-xs"
-          >
-            <div className="grid gap-6 p-5 sm:grid-cols-12 sm:items-center sm:p-6">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-stone-200 sm:col-span-4">
+          <article key={chapter.id} className="py-10 sm:py-12">
+            <div className="grid gap-8 sm:grid-cols-12 sm:items-start lg:gap-12">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[4px] bg-[#1A1A1A] sm:col-span-4">
                 <Image
                   src={chapter.image}
                   alt={chapter.imageAlt}
                   fill
-                  sizes="(max-width: 640px) 100vw, 33vw"
+                  sizes="(max-width: 640px) 100vw, 32vw"
                   className="object-cover"
                   loading="lazy"
                 />
               </div>
 
-              <div className="space-y-3 sm:col-span-8">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-xl font-bold text-stone-900 sm:text-2xl">
+              <div className="space-y-4 sm:col-span-8">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="type-heading text-[#1A1A1A]">
                     {chapter.title}
                   </h3>
-                  <span className="font-mono-num rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">
-                    Stop {chapter.stepNumber}
+                  <span className="font-mono-num text-xs tracking-[0.18em] text-[#7A5F3A]">
+                    STOP {String(chapter.stepNumber).padStart(2, '0')}
                   </span>
                 </div>
 
-                <p className="text-base font-medium text-stone-800">
+                <p className="font-serif text-lg italic leading-snug text-[#183D35]">
                   {chapter.feelingHook}
                 </p>
 
-                <p className="rounded-xl bg-[#f6f1e7] px-3.5 py-2.5 text-sm text-stone-700">
-                  <strong className="font-semibold text-emerald-900">
+                <p className="border-l-2 border-[#B89B72] pl-4 text-sm leading-relaxed text-[#595651]">
+                  <strong className="font-medium text-[#1A1A1A]">
                     What you leave with:{' '}
                   </strong>
                   {chapter.outcome}
                 </p>
 
-                <div>
+                <div className="pt-1">
                   <button
                     id={buttonId}
                     type="button"
                     onClick={() => toggle(chapter.id)}
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-amber-800 transition-colors hover:text-amber-700"
+                    className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium tracking-[0.14em] uppercase text-[#183D35] transition-colors hover:text-[#1A1A1A]"
                   >
                     <span>
                       {isOpen
@@ -83,7 +80,7 @@ export function LandmarkAccordionList({
                         : 'Read the historical backstory'}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform duration-200 ${
+                      className={`h-4 w-4 text-[#7A5F3A] transition-transform duration-300 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                       aria-hidden="true"
@@ -95,7 +92,7 @@ export function LandmarkAccordionList({
                       id={panelId}
                       role="region"
                       aria-labelledby={buttonId}
-                      className="mt-3 space-y-2.5 border-t border-stone-200 pt-3 text-sm leading-relaxed text-stone-700"
+                      className="mt-4 space-y-3 border-t border-[#1A1A1A]/10 pt-4 text-sm leading-relaxed text-[#595651]"
                     >
                       {chapter.historicalStory.map((paragraph) => (
                         <p key={paragraph}>{paragraph}</p>

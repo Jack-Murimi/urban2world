@@ -144,30 +144,28 @@ export function PricingEstimator({
       ...previous,
       [id]: Math.max(
         0,
-        Math.min(
-          MAX_GUESTS_PER_TIER,
-          (previous[id] || 0) + delta
-        )
+        Math.min(MAX_GUESTS_PER_TIER, (previous[id] || 0) + delta)
       ),
     }));
   };
 
   return (
-    <div className="grid gap-8 lg:grid-cols-12">
-      <div className="space-y-6 lg:col-span-7">
+    <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      {/* Left Selection Studio */}
+      <div className="space-y-8 lg:col-span-7">
         <div>
           <label
             htmlFor={tourSelectId}
-            className="mb-2 block text-sm font-semibold text-stone-800"
+            className="type-label mb-2.5 block text-[#595651]"
           >
-            1. Choose Your Nairobi Experience
+            01 · Choose Your Nairobi Experience
           </label>
           <select
             id={tourSelectId}
             name="experience"
             value={selectedTour.slug}
             onChange={(event) => setSelectedSlug(event.target.value)}
-            className="w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base font-medium text-stone-900 shadow-xs transition-colors hover:border-amber-600 focus-visible:border-amber-600"
+            className="w-full rounded-[4px] border border-[#1A1A1A]/18 bg-[#F8F7F4] px-4 py-3.5 text-sm font-medium text-[#1A1A1A] transition-colors hover:border-[#183D35] focus-visible:border-[#183D35]"
           >
             {TOUR_EXPERIENCES.map((tour) => (
               <option key={tour.slug} value={tour.slug}>
@@ -178,27 +176,27 @@ export function PricingEstimator({
         </div>
 
         <fieldset>
-          <legend className="mb-3 text-sm font-semibold text-stone-800">
-            2. Select Your Group (Transparent Per-Person Rates)
+          <legend className="type-label mb-3.5 text-[#595651]">
+            02 · Select Your Group (Transparent Per-Person Rates)
           </legend>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3.5 sm:grid-cols-2">
             {pricingTiers.map((tier) => {
               const quantity = counts[tier.id] || 0;
               return (
                 <div
                   key={tier.id}
-                  className={`flex items-center justify-between rounded-xl border p-3.5 transition-colors ${
+                  className={`flex items-center justify-between rounded-[4px] border px-4 py-3.5 transition-colors duration-300 ${
                     quantity > 0
-                      ? 'border-amber-600/60 bg-amber-50/70'
-                      : 'border-stone-200 bg-white'
+                      ? 'border-[#183D35] bg-[#E8E2D8]/55'
+                      : 'border-[#1A1A1A]/14 bg-[#F8F7F4]'
                   }`}
                 >
-                  <div className="min-w-0 pr-2">
-                    <p className="text-sm font-semibold text-stone-900">
+                  <div className="min-w-0 pr-3">
+                    <p className="text-sm font-medium text-[#1A1A1A]">
                       {tier.label}
                     </p>
-                    <p className="text-xs text-stone-600">{tier.subtitle}</p>
-                    <p className="font-mono-num mt-0.5 text-sm font-semibold text-amber-800">
+                    <p className="text-xs text-[#595651]">{tier.subtitle}</p>
+                    <p className="font-mono-num mt-1 text-xs font-medium text-[#183D35]">
                       {tier.priceKSh === 0 && tier.priceNote
                         ? tier.priceNote
                         : formatKSh(tier.priceKSh)}
@@ -210,12 +208,12 @@ export function PricingEstimator({
                       onClick={() => updateCount(tier.id, -1)}
                       disabled={quantity === 0}
                       aria-label={`Decrease ${tier.label} count`}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-stone-300 bg-white text-stone-800 transition-colors hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[4px] border border-[#1A1A1A]/18 bg-[#F8F7F4] text-[#1A1A1A] transition-colors hover:border-[#183D35] hover:bg-[#E8E2D8]/60 disabled:cursor-not-allowed disabled:opacity-35"
                     >
                       <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                     <span
-                      className="font-mono-num w-6 text-center text-sm font-bold text-stone-900"
+                      className="font-mono-num w-6 text-center text-sm font-medium text-[#1A1A1A]"
                       aria-live="polite"
                       aria-label={`${tier.label} quantity`}
                     >
@@ -226,7 +224,7 @@ export function PricingEstimator({
                       onClick={() => updateCount(tier.id, 1)}
                       disabled={quantity >= MAX_GUESTS_PER_TIER}
                       aria-label={`Increase ${tier.label} count`}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg border border-stone-300 bg-white text-stone-800 transition-colors hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[4px] border border-[#1A1A1A]/18 bg-[#F8F7F4] text-[#1A1A1A] transition-colors hover:border-[#183D35] hover:bg-[#E8E2D8]/60 disabled:cursor-not-allowed disabled:opacity-35"
                     >
                       <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -235,9 +233,9 @@ export function PricingEstimator({
               );
             })}
           </div>
-          <p className="mt-2 text-xs text-stone-600">
-            Up to {MAX_GUESTS_PER_TIER} guests per tier. For a larger group, mention
-            your total when you contact us.
+          <p className="mt-3 text-xs text-[#595651]">
+            Up to {MAX_GUESTS_PER_TIER} guests per tier. For larger private
+            groups, mention your total when you write to us.
           </p>
         </fieldset>
 
@@ -245,10 +243,10 @@ export function PricingEstimator({
           <div>
             <label
               htmlFor={dateId}
-              className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-stone-800"
+              className="type-label mb-2 flex items-center gap-1.5 text-[#595651]"
             >
-              <Calendar className="h-4 w-4 text-amber-700" aria-hidden="true" />
-              Preferred Date (Optional)
+              <Calendar className="h-3.5 w-3.5 text-[#7A5F3A]" aria-hidden="true" />
+              <span>Preferred Date (Optional)</span>
             </label>
             <input
               id={dateId}
@@ -257,13 +255,13 @@ export function PricingEstimator({
               min={today || undefined}
               value={preferredDate}
               onChange={(event) => setPreferredDate(event.target.value)}
-              className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900"
+              className="w-full rounded-[4px] border border-[#1A1A1A]/18 bg-[#F8F7F4] px-3.5 py-2.5 text-sm text-[#1A1A1A] transition-colors hover:border-[#183D35]"
             />
           </div>
           <div>
             <label
               htmlFor={timeId}
-              className="mb-1.5 block text-sm font-semibold text-stone-800"
+              className="type-label mb-2 block text-[#595651]"
             >
               Preferred Start Window
             </label>
@@ -272,7 +270,7 @@ export function PricingEstimator({
               name="preferredTime"
               value={preferredTime}
               onChange={(event) => setPreferredTime(event.target.value)}
-              className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900"
+              className="w-full rounded-[4px] border border-[#1A1A1A]/18 bg-[#F8F7F4] px-3.5 py-2.5 text-sm text-[#1A1A1A] transition-colors hover:border-[#183D35]"
             >
               {TIME_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -285,7 +283,7 @@ export function PricingEstimator({
             <div className="sm:col-span-2">
               <label
                 htmlFor={customTimeId}
-                className="mb-1.5 block text-sm font-semibold text-stone-800"
+                className="type-label mb-2 block text-[#595651]"
               >
                 Custom Start Time
               </label>
@@ -295,7 +293,7 @@ export function PricingEstimator({
                 type="time"
                 value={customTime}
                 onChange={(event) => setCustomTime(event.target.value)}
-                className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 sm:max-w-xs"
+                className="w-full rounded-[4px] border border-[#1A1A1A]/18 bg-[#F8F7F4] px-3.5 py-2.5 text-sm text-[#1A1A1A] sm:max-w-xs"
                 required
               />
             </div>
@@ -303,35 +301,34 @@ export function PricingEstimator({
         </div>
       </div>
 
-      <div className="flex flex-col justify-between rounded-2xl bg-[#161412] p-6 text-stone-100 shadow-xl lg:col-span-5">
-        <div className="space-y-5">
-          <div>
-            <p className="text-xs font-medium tracking-wide text-amber-400">
-              Your Instant Estimate
-            </p>
-            <h3 className="mt-1 text-2xl font-semibold text-white">
+      {/* Right Summary Ledger */}
+      <div className="flex flex-col justify-between rounded-[4px] bg-[#1A1A1A] p-7 text-[#F8F7F4] sm:p-9 lg:col-span-5">
+        <div className="space-y-6">
+          <div className="space-y-2 border-b border-[#F8F7F4]/12 pb-6">
+            <p className="type-label text-[#D5BE9B]">Instant Estimate</p>
+            <h3 className="type-heading text-[#F8F7F4]">
               {selectedTour.name}
             </h3>
-            <p className="mt-1 text-sm text-stone-300">
+            <p className="text-xs text-[#F8F7F4]/72">
               {selectedTour.duration} · {selectedTour.pace}
             </p>
           </div>
 
-          <div className="rounded-xl border border-stone-700/70 bg-stone-900/80 p-4">
+          <div className="border-b border-[#F8F7F4]/12 pb-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="text-sm text-stone-300">
+              <span className="text-sm text-[#F8F7F4]/80">
                 Guided Experience ({estimate.totalGuests}{' '}
                 {estimate.totalGuests === 1 ? 'guest' : 'guests'})
               </span>
               <span
-                className="font-mono-num text-3xl font-bold text-amber-400"
+                className="font-mono-num text-3xl font-medium text-[#D5BE9B]"
                 aria-live="polite"
               >
                 {formatKSh(estimate.totalKSh)}
               </span>
             </div>
             {estimate.summaryLines.length > 0 && (
-              <ul className="mt-3 space-y-1 border-t border-stone-800 pt-2.5 text-xs text-stone-300">
+              <ul className="mt-4 space-y-1.5 text-xs text-[#F8F7F4]/72">
                 {estimate.summaryLines.map((line) => (
                   <li key={line}>{line}</li>
                 ))}
@@ -340,15 +337,15 @@ export function PricingEstimator({
           </div>
 
           {!compact && (
-            <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-stone-400">
+            <div className="space-y-3">
+              <p className="type-label text-[#D5BE9B]">
                 Included With Your Guide
               </p>
-              <ul className="space-y-1.5 text-sm text-stone-200">
+              <ul className="space-y-2 text-sm text-[#F8F7F4]/84">
                 {selectedTour.included.map((inclusion) => (
-                  <li key={inclusion} className="flex items-start gap-2">
+                  <li key={inclusion} className="flex items-start gap-2.5">
                     <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                      className="mt-1 h-3.5 w-3.5 shrink-0 text-[#B89B72]"
                       aria-hidden="true"
                     />
                     <span>{inclusion}</span>
@@ -358,24 +355,24 @@ export function PricingEstimator({
             </div>
           )}
 
-          <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/20 bg-amber-950/30 p-3 text-xs leading-relaxed text-amber-100/90">
+          <div className="flex items-start gap-3 rounded-[4px] border border-[#B89B72]/30 bg-[#F8F7F4]/5 p-4 text-xs leading-relaxed text-[#F8F7F4]/80">
             <ShieldCheck
-              className="mt-0.5 h-4 w-4 shrink-0 text-amber-400"
+              className="mt-0.5 h-4 w-4 shrink-0 text-[#D5BE9B]"
               aria-hidden="true"
             />
             <p>{selectedTour.pleaseNote}</p>
           </div>
         </div>
 
-        <div className="mt-6 space-y-3">
+        <div className="mt-8 space-y-4">
           {errors.length > 0 && (
             <div
               id={errorsId}
               role="alert"
-              className="rounded-xl border border-red-300/30 bg-red-950/40 p-3 text-sm text-red-100"
+              className="rounded-[4px] border border-red-300/35 bg-red-950/50 p-3.5 text-sm text-red-100"
             >
-              <p className="font-semibold">Please complete your request:</p>
-              <ul className="mt-1 list-disc space-y-1 pl-5 text-xs leading-relaxed">
+              <p className="font-medium">Please complete your request:</p>
+              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs leading-relaxed">
                 {errors.map((error) => (
                   <li key={error}>{error}</li>
                 ))}
@@ -388,7 +385,7 @@ export function PricingEstimator({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center rounded-xl bg-amber-500 px-5 py-3.5 text-center text-base font-bold text-stone-950 shadow-md transition-colors hover:bg-amber-400"
+              className="flex w-full items-center justify-center rounded-[4px] bg-[#F8F7F4] px-5 py-3.5 text-center text-[0.78rem] font-medium tracking-[0.14em] uppercase text-[#1A1A1A] transition-colors duration-300 hover:bg-[#E8E2D8]"
             >
               Confirm on WhatsApp
             </a>
@@ -397,23 +394,24 @@ export function PricingEstimator({
               type="button"
               disabled
               aria-describedby={errorsId}
-              className="flex w-full cursor-not-allowed items-center justify-center rounded-xl bg-amber-500/50 px-5 py-3.5 text-center text-base font-bold text-stone-950/70"
+              className="flex w-full cursor-not-allowed items-center justify-center rounded-[4px] bg-[#F8F7F4]/30 px-5 py-3.5 text-center text-[0.78rem] font-medium tracking-[0.14em] uppercase text-[#F8F7F4]/70"
             >
               Complete Details to Continue
             </button>
           )}
-          <p className="text-center text-xs leading-relaxed text-stone-400">
+
+          <p className="text-center text-xs leading-relaxed text-[#F8F7F4]/68">
             Prefer email or a quick call?{' '}
             <a
               href={SITE_CONFIG.contact.emailHref}
-              className="text-amber-300 underline underline-offset-2 hover:text-amber-200"
+              className="text-[#D5BE9B] underline underline-offset-4 hover:text-[#F8F7F4]"
             >
               {SITE_CONFIG.contact.email}
             </a>{' '}
             ·{' '}
             <a
               href={SITE_CONFIG.contact.phoneHref}
-              className="text-amber-300 underline underline-offset-2 hover:text-amber-200"
+              className="text-[#D5BE9B] underline underline-offset-4 hover:text-[#F8F7F4]"
             >
               {SITE_CONFIG.contact.phoneDisplay}
             </a>

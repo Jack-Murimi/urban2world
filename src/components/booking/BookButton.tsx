@@ -6,7 +6,7 @@ import { useBooking } from './BookingContext';
 interface BookButtonProps {
   tourSlug?: string;
   label?: string;
-  variant?: 'primary' | 'secondary' | 'dark';
+  variant?: 'primary' | 'secondary' | 'dark' | 'ivory';
   className?: string;
 }
 
@@ -19,17 +19,19 @@ export function BookButton({
   const { openBooking } = useBooking();
 
   const variantClasses =
-    variant === 'primary'
-      ? 'bg-amber-500 text-stone-950 hover:bg-amber-400 shadow-lg shadow-amber-950/20'
+    variant === 'ivory'
+      ? 'bg-[#F8F7F4] text-[#1A1A1A] hover:bg-[#E8E2D8]'
       : variant === 'dark'
-        ? 'bg-[#171512] text-[#f6f1e7] hover:bg-stone-800 shadow-md'
-        : 'border border-stone-300 bg-white/10 text-white hover:bg-white/20 backdrop-blur-xs';
+        ? 'bg-[#1A1A1A] text-[#F8F7F4] hover:bg-[#183D35]'
+        : variant === 'secondary'
+          ? 'border border-[#F8F7F4]/55 bg-transparent text-[#F8F7F4] hover:border-[#F8F7F4] hover:bg-[#F8F7F4]/10'
+          : 'bg-[#183D35] text-[#F8F7F4] hover:bg-[#112B25]';
 
   return (
     <button
       type="button"
       onClick={() => openBooking(tourSlug)}
-      className={`inline-flex cursor-pointer items-center justify-center rounded-xl px-6 py-3.5 text-sm font-bold tracking-tight transition-colors sm:text-base ${variantClasses} ${className}`}
+      className={`inline-flex cursor-pointer items-center justify-center rounded-[4px] px-7 py-3.5 text-[0.78rem] font-medium tracking-[0.14em] uppercase transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${variantClasses} ${className}`}
     >
       {label}
     </button>

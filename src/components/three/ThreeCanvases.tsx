@@ -12,7 +12,7 @@ import dynamic from 'next/dynamic';
 function CanvasPlaceholder({ className = '' }: { className?: string }) {
   return (
     <div
-      className={`h-full w-full animate-pulse border border-amber-400/15 bg-stone-900/40 ${className}`}
+      className={`h-full w-full animate-pulse border border-[#B89B72]/20 bg-[#1A1A1A]/40 ${className}`}
       aria-hidden="true"
     />
   );

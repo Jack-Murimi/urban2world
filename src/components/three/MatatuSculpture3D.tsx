@@ -48,12 +48,12 @@ export function MatatuSculpture3D({ className = '' }: MatatuSculpture3DProps) {
     camera.position.set(3.4, 2.2, 4.4);
     camera.lookAt(0, 0.35, 0);
 
-    scene.add(new THREE.AmbientLight(0xf6f1e7, 0.95));
-    const key = new THREE.DirectionalLight(0xffcf70, 2.1);
+    scene.add(new THREE.AmbientLight(0xf8f7f4, 0.95));
+    const key = new THREE.DirectionalLight(0xe5cfa9, 2.0);
     key.position.set(4, 6, 5);
     scene.add(key);
 
-    const rim = new THREE.DirectionalLight(0x22b591, 1.4);
+    const rim = new THREE.DirectionalLight(0x2d6a5c, 1.4);
     rim.position.set(-5, 2, -4);
     scene.add(rim);
 
@@ -66,11 +66,11 @@ export function MatatuSculpture3D({ className = '' }: MatatuSculpture3DProps) {
     const rig = new THREE.Group();
     scene.add(rig);
 
-    const matObsidian = track(new THREE.MeshStandardMaterial({ color: 0x171412, roughness: 0.45, metalness: 0.3 }));
-    const matGold = track(new THREE.MeshStandardMaterial({ color: 0xd99b26, roughness: 0.25, metalness: 0.6 }));
-    const matTerracotta = track(new THREE.MeshStandardMaterial({ color: 0xc85a32, roughness: 0.4, metalness: 0.2 }));
-    const matEmerald = track(new THREE.MeshStandardMaterial({ color: 0x22b591, roughness: 0.35, metalness: 0.25 }));
-    const matGlow = track(new THREE.MeshStandardMaterial({ color: 0xffe29a, emissive: 0xd99b26, emissiveIntensity: 0.8 }));
+    const matObsidian = track(new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.48, metalness: 0.28 }));
+    const matGold = track(new THREE.MeshStandardMaterial({ color: 0xb89b72, roughness: 0.28, metalness: 0.6 }));
+    const matTerracotta = track(new THREE.MeshStandardMaterial({ color: 0x183d35, roughness: 0.42, metalness: 0.22 }));
+    const matEmerald = track(new THREE.MeshStandardMaterial({ color: 0xe8e2d8, roughness: 0.38, metalness: 0.18 }));
+    const matGlow = track(new THREE.MeshStandardMaterial({ color: 0xf8f7f4, emissive: 0xb89b72, emissiveIntensity: 0.7 }));
 
     // Lower Matatu Chassis
     const chassis = new THREE.Mesh(track(new THREE.BoxGeometry(2.35, 0.58, 1.08)), matObsidian);
@@ -189,18 +189,18 @@ export function MatatuSculpture3D({ className = '' }: MatatuSculpture3DProps) {
   if (fallback) {
     return (
       <div
-        className={`flex h-full w-full items-center justify-center rounded-2xl border border-amber-500/20 bg-[#12100e] p-4 ${className}`}
+        className={`flex h-full w-full items-center justify-center rounded-[4px] border border-[#B89B72]/20 bg-[#1A1A1A] p-4 ${className}`}
         aria-hidden="true"
       >
         <svg viewBox="0 0 320 180" className="h-full w-full max-w-xs">
-          <ellipse cx="160" cy="112" rx="125" ry="38" fill="none" stroke="#d99b26" strokeOpacity="0.35" strokeWidth="2" />
-          <ellipse cx="160" cy="108" rx="102" ry="28" fill="none" stroke="#22b591" strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="5 5" />
-          <polygon points="75,92 105,52 225,52 248,92" fill="#c85a32" stroke="#d99b26" strokeWidth="2" />
-          <rect x="70" y="90" width="182" height="36" rx="8" fill="#171412" stroke="#d99b26" strokeWidth="2" />
-          <rect x="85" y="98" width="140" height="10" rx="3" fill="#d99b26" />
-          <rect x="135" y="60" width="68" height="22" rx="4" fill="#22b591" />
-          <circle cx="108" cy="128" r="14" fill="#171412" stroke="#d99b26" strokeWidth="3" />
-          <circle cx="212" cy="128" r="14" fill="#171412" stroke="#d99b26" strokeWidth="3" />
+          <ellipse cx="160" cy="112" rx="125" ry="38" fill="none" stroke="#B89B72" strokeOpacity="0.35" strokeWidth="1.5" />
+          <ellipse cx="160" cy="108" rx="102" ry="28" fill="none" stroke="#E8E2D8" strokeOpacity="0.3" strokeWidth="1.25" strokeDasharray="5 5" />
+          <polygon points="75,92 105,52 225,52 248,92" fill="#183D35" stroke="#B89B72" strokeWidth="1.75" />
+          <rect x="70" y="90" width="182" height="36" rx="6" fill="#1A1A1A" stroke="#B89B72" strokeWidth="1.75" />
+          <rect x="85" y="98" width="140" height="10" rx="2" fill="#B89B72" />
+          <rect x="135" y="60" width="68" height="22" rx="3" fill="#E8E2D8" />
+          <circle cx="108" cy="128" r="14" fill="#1A1A1A" stroke="#B89B72" strokeWidth="2.5" />
+          <circle cx="212" cy="128" r="14" fill="#1A1A1A" stroke="#B89B72" strokeWidth="2.5" />
         </svg>
       </div>
     );

@@ -1,22 +1,25 @@
 'use client';
 
 import React, { useId, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Minus, Plus } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import type { FaqItem } from '@/data/tours';
+import { usePrefersReducedMotion } from '@/lib/useMediaQuery';
 
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
   const idPrefix = `faq-${useId()}`;
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const prefersReduced = usePrefersReducedMotion();
 
   return (
-    <div className="divide-y divide-stone-300/80 rounded-2xl border border-stone-300/80 bg-white">
+    <div className="divide-y divide-[#1A1A1A]/15 border-y border-[#1A1A1A]/15">
       {items.map((item, index) => {
         const isOpen = openIndex === index;
         const buttonId = `${idPrefix}-button-${index}`;
         const panelId = `${idPrefix}-panel-${index}`;
 
         return (
-          <div key={item.question} className="px-5 py-4 sm:px-6">
+          <div key={item.question} className="py-6">
             <h3>
               <button
                 id={buttonId}
@@ -24,27 +27,39 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                 onClick={() => setOpenIndex(isOpen ? null : index)}
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                className="flex w-full cursor-pointer items-center justify-between gap-4 py-1 text-left font-serif text-lg font-semibold text-stone-900"
+                className="flex w-full cursor-pointer items-center justify-between gap-6 text-left font-serif text-xl font-medium leading-snug text-[#1A1A1A] transition-colors hover:text-[#183D35] sm:text-2xl"
               >
                 <span>{item.question}</span>
-                <ChevronDown
-                  className={`h-5 w-5 shrink-0 text-amber-700 transition-transform duration-200 ${
-                    isOpen ? 'rotate-180' : ''
-                  }`}
+                <span
                   aria-hidden="true"
-                />
+                  className="flex h-8 w-8 shrink-0 items-center justify-center text-[#7A5F3A]"
+                >
+                  {isOpen ? (
+                    <Minus className="h-4 w-4" strokeWidth={1.5} />
+                  ) : (
+                    <Plus className="h-4 w-4" strokeWidth={1.5} />
+                  )}
+                </span>
               </button>
             </h3>
-            {isOpen && (
-              <div
-                id={panelId}
-                role="region"
-                aria-labelledby={buttonId}
-                className="mt-2.5 pb-1 text-sm leading-relaxed text-stone-700 sm:text-base"
-              >
-                <p>{item.answer}</p>
-              </div>
-            )}
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  initial={prefersReduced ? false : { opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden"
+                >
+                  <p className="max-w-2xl pt-4 text-sm leading-relaxed text-[#595651] sm:text-base">
+                    {item.answer}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         );
       })}

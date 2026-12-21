@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { CheckCircle2, Clock, Compass, MapPin } from 'lucide-react';
+import { ArrowRight, Clock, MapPin } from 'lucide-react';
 import { LANDMARK_CHAPTERS, TOUR_EXPERIENCES } from '@/data/tours';
+import { IMAGE_CONTENT } from '@/data/imageContent';
+import { Reveal } from '@/components/motion/Reveal';
 import { LandmarkExplorer } from '@/components/tours/LandmarkExplorer';
 import { PricingEstimator } from '@/components/booking/PricingEstimator';
 import { BookButton } from '@/components/booking/BookButton';
@@ -34,134 +36,161 @@ export default function ToursPage() {
         ])}
       />
 
-      {/* Page Hero */}
-      <section className="bg-[#0e0d0b] py-16 text-[#f6f1e7] sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-5">
-            <p className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-3.5 py-1 text-xs font-semibold text-amber-300">
-              <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Our Nairobi Experiences</span>
-            </p>
-            <h1 className="text-4xl font-bold leading-tight text-white sm:text-5xl">
-              Nairobi walking &amp; culture tours built around how you want to feel
+      {/* Editorial Page Hero */}
+      <section className="relative overflow-hidden bg-[#1A1A1A] pb-20 pt-36 text-[#F8F7F4] sm:pb-28 sm:pt-44">
+        <div className="pointer-events-none absolute inset-0">
+          <Image
+            src={IMAGE_CONTENT.heritageMonuments.src}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover opacity-30"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-[#1A1A1A]/75 via-[#1A1A1A]/65 to-[#1A1A1A]"
+          />
+        </div>
+
+        <div className="editorial-container relative z-10">
+          <div className="max-w-3xl space-y-6">
+            <div className="flex items-center gap-3 text-[#D5BE9B]">
+              <span aria-hidden="true" className="h-[1px] w-7 bg-[#B89B72]" />
+              <p className="type-label">Curated Nairobi Experiences</p>
+            </div>
+            <h1 className="type-hero text-[#F8F7F4]">
+              Walks crafted around how Nairobi feels.
             </h1>
-            <p className="text-base leading-relaxed text-stone-300 sm:text-lg">
-              Whether you want panoramic clarity from the KICC rooftop, quiet awe inside
-              Kenya’s finest art collections, or the pulse of matatu street art, every walk
-              is paced for genuine human connection—with history details ready whenever
-              you want them.
+            <p className="max-w-2xl text-base leading-relaxed text-[#F8F7F4]/80 sm:text-lg">
+              From panoramic clarity atop the KICC helipad to sunlit museum
+              halls and the kinetic energy of matatu street art, each journey is
+              paced for genuine connection.
             </p>
-            <div className="flex flex-wrap gap-3 pt-1">
-              <BookButton label="Plan Your Walk" variant="primary" />
+            <div className="flex flex-wrap items-center gap-5 pt-2">
+              <BookButton label="Plan Your Walk" variant="ivory" />
               <a
                 href="#all-stops"
-                className="inline-flex items-center justify-center rounded-xl border border-stone-600 px-5 py-3.5 text-sm font-semibold text-stone-200 hover:border-amber-400 hover:text-amber-300"
+                className="editorial-link text-[0.78rem] font-medium tracking-[0.14em] uppercase text-[#F8F7F4]/90 hover:text-[#D5BE9B]"
               >
-                Explore 3D Stop Map
+                <span>Explore the 9-Stop Atlas</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Three Experiences Deep Comparison */}
-      <section className="bg-[#f6f1e7] py-16 text-stone-900 sm:py-20">
-        <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+      {/* Three Experiences — Alternating Magazine Spreads */}
+      <section className="section-space bg-[#F8F7F4] text-[#1A1A1A]">
+        <div className="editorial-container space-y-24 lg:space-y-32">
           {TOUR_EXPERIENCES.map((tour, index) => (
-            <article
-              key={tour.slug}
-              className="grid overflow-hidden rounded-3xl border border-stone-300/90 bg-white shadow-sm lg:grid-cols-12"
-            >
-              <div
-                className={`relative min-h-[260px] bg-stone-200 lg:col-span-5 ${
-                  index % 2 === 1 ? 'lg:order-2' : ''
-                }`}
-              >
-                <Image
-                  src={tour.heroImage}
-                  alt={tour.heroAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
-                  priority={index === 0}
-                />
-              </div>
+            <Reveal key={tour.slug}>
+              <article className="grid items-center gap-10 border-t border-[#E8E2D8] pt-14 lg:grid-cols-12 lg:gap-16">
+                <Link
+                  href={`/tours/${tour.slug}`}
+                  className={`group relative block aspect-[4/3] overflow-hidden rounded-[4px] bg-[#E8E2D8] sm:aspect-[16/11] lg:col-span-6 lg:aspect-[4/4.3] ${
+                    index % 2 === 1 ? 'lg:order-2' : ''
+                  }`}
+                >
+                  <Image
+                    src={tour.heroImage}
+                    alt={tour.heroAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 48vw"
+                    className="editorial-photo object-cover"
+                    priority={index === 0}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A]/40 via-transparent to-transparent"
+                  />
+                  <span className="font-mono-num absolute left-6 top-6 text-xs tracking-[0.2em] text-[#F8F7F4]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </Link>
 
-              <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-stone-600">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 font-semibold text-amber-900">
+                <div className="space-y-7 lg:col-span-6">
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#595651]">
+                    <span className="inline-flex items-center gap-2 font-medium tracking-[0.1em] uppercase text-[#7A5F3A]">
                       <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                       {tour.duration}
                     </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="h-3.5 w-3.5 text-stone-500" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-2">
+                      <MapPin
+                        className="h-3.5 w-3.5 text-[#7A5F3A]"
+                        aria-hidden="true"
+                      />
                       {tour.meetingPoint}
                     </span>
                   </div>
 
-                  <h2 className="text-2xl font-bold text-stone-900 sm:text-3xl">
-                    {tour.name}
-                  </h2>
+                  <div className="space-y-3">
+                    <h2 className="type-display text-[#1A1A1A]">{tour.name}</h2>
+                    <p className="font-serif text-xl italic leading-snug text-[#183D35]">
+                      {tour.emotionalHeadline}
+                    </p>
+                  </div>
 
-                  <p className="text-base font-semibold text-amber-900">
-                    {tour.emotionalHeadline}
-                  </p>
-
-                  <p className="text-sm leading-relaxed text-stone-700 sm:text-base">
+                  <p className="text-base leading-relaxed text-[#595651]">
                     {tour.outcomeSummary}
                   </p>
 
-                  <div>
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-emerald-900">
-                      Tourist Outcome Highlights
+                  <div className="border-t border-[#E8E2D8] pt-6">
+                    <p className="type-label mb-4 text-[#7A5F3A]">
+                      What You Carry Home
                     </p>
-                    <ul className="grid gap-2 sm:grid-cols-2">
+                    <ul className="space-y-2.5 text-sm text-[#1A1A1A]">
                       {tour.whatYouLeaveWith.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2 text-sm text-stone-800"
-                        >
-                          <CheckCircle2
-                            className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700"
+                        <li key={item} className="flex items-start gap-3">
+                          <span
                             aria-hidden="true"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#B89B72]"
                           />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
-                </div>
 
-                <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-stone-200 pt-5">
-                  <BookButton
-                    tourSlug={tour.slug}
-                    label="Book This Walk"
-                    variant="dark"
-                  />
-                  <Link
-                    href={`/tours/${tour.slug}`}
-                    className="inline-flex items-center justify-center rounded-xl border border-stone-300 px-5 py-3.5 text-sm font-semibold text-stone-800 transition-colors hover:border-amber-700 hover:text-amber-900"
-                  >
-                    Full Itinerary &amp; Stop Stories
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-5 pt-2">
+                    <BookButton
+                      tourSlug={tour.slug}
+                      label="Reserve This Walk"
+                      variant="primary"
+                    />
+                    <Link
+                      href={`/tours/${tour.slug}`}
+                      className="editorial-link text-[0.78rem] font-medium tracking-[0.14em] uppercase text-[#1A1A1A] hover:text-[#183D35]"
+                    >
+                      <span>Full Itinerary &amp; Stop Stories</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            </article>
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>
 
-      {/* Interactive 3D Route Explorer */}
-      <section id="all-stops" className="bg-[#0e0d0b] py-16 text-[#f6f1e7] sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 max-w-3xl">
-            <h2 className="text-3xl font-bold text-white sm:text-4xl">
-              Interactive 3D Map of All 9 Nairobi Stops
+      {/* Interactive 3D Route Atlas */}
+      <section
+        id="all-stops"
+        className="section-space bg-[#183D35] text-[#F8F7F4]"
+      >
+        <div className="editorial-container">
+          <div className="mb-12 max-w-2xl space-y-4">
+            <div className="flex items-center gap-3 text-[#D5BE9B]">
+              <span aria-hidden="true" className="h-[1px] w-7 bg-[#B89B72]" />
+              <p className="type-label">Interactive Route Atlas</p>
+            </div>
+            <h2 className="type-display text-[#F8F7F4]">
+              All nine Nairobi stops at a glance.
             </h2>
-            <p className="mt-2 text-base text-stone-300">
-              Preview each stop’s feeling and outcome first, then expand the historical
-              story drawer whenever you’d like deeper context.
+            <p className="text-sm leading-relaxed text-[#F8F7F4]/78">
+              Explore each landmark’s atmosphere first, then open its historical
+              dossier whenever you want deeper context.
             </p>
           </div>
           <LandmarkExplorer chapters={LANDMARK_CHAPTERS} />
@@ -169,16 +198,23 @@ export default function ToursPage() {
       </section>
 
       {/* Pricing Estimator */}
-      <section id="pricing" className="bg-[#ebe3d3] py-16 text-stone-900 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 max-w-3xl">
-            <h2 className="text-3xl font-bold text-stone-900 sm:text-4xl">
-              Transparent Rates &amp; Group Calculator
+      <section
+        id="pricing"
+        className="section-space bg-[#E8E2D8] text-[#1A1A1A]"
+      >
+        <div className="editorial-container">
+          <div className="mb-12 max-w-2xl space-y-4">
+            <div className="flex items-center gap-3 text-[#7A5F3A]">
+              <span aria-hidden="true" className="h-[1px] w-7 bg-[#B89B72]" />
+              <p className="type-label">Transparent Rates</p>
+            </div>
+            <h2 className="type-display text-[#1A1A1A]">
+              Estimate your group in seconds.
             </h2>
-            <p className="mt-2 text-base text-stone-700">
-              Kenyan Citizens from KSh 1,500 · International Students KSh 2,000 ·
-              International Visitors KSh 2,500 · Seniors KSh 1,000 · Children 6–12 KSh 500
-              · Under 6 Free.
+            <p className="text-sm leading-relaxed text-[#595651]">
+              Kenyan Citizens KSh 1,500 · International Students KSh 2,000 ·
+              International Visitors KSh 2,500 · Seniors KSh 1,000 · Children
+              6–12 KSh 500 · Under 6 Free.
             </p>
           </div>
           <PricingEstimator />

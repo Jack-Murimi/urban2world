@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, CheckCircle2, Clock, MapPin, ShieldCheck, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock, MapPin, ShieldCheck, Users } from 'lucide-react';
 import { LANDMARK_CHAPTERS, TOUR_EXPERIENCES } from '@/data/tours';
 import { LandmarkAccordionList } from '@/components/tours/LandmarkAccordionList';
 import { PricingEstimator } from '@/components/booking/PricingEstimator';
@@ -71,142 +71,187 @@ export default async function TourDetailPage({
         ])}
       />
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[#0e0d0b] py-14 text-[#f6f1e7] sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Full-bleed Cinematic Tour Hero */}
+      <section className="relative flex min-h-[78svh] flex-col justify-end overflow-hidden bg-[#1A1A1A] pb-16 pt-36 text-[#F8F7F4] sm:pb-24">
+        <div className="pointer-events-none absolute inset-0">
+          <Image
+            src={tour.heroImage}
+            alt={tour.heroAlt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-[#1A1A1A]/70 via-[#1A1A1A]/45 to-[#1A1A1A]/92"
+          />
+        </div>
+
+        <div className="editorial-container relative z-10">
           <Link
             href="/tours"
-            className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-amber-300 hover:text-amber-200"
+            className="editorial-link mb-10 text-xs font-medium tracking-[0.14em] uppercase text-[#D5BE9B] hover:text-[#F8F7F4]"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back to All Experiences</span>
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>All Experiences</span>
           </Link>
 
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="space-y-5 lg:col-span-7">
-              <h1 className="text-3xl font-bold leading-tight text-white sm:text-5xl">
-                {tour.name}
-              </h1>
-              <p className="text-xl font-medium leading-snug text-amber-200">
+          <div className="grid items-end gap-12 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-8">
+              <p className="type-label text-[#D5BE9B]">Nairobi, Kenya</p>
+              <h1 className="type-hero text-[#F8F7F4]">{tour.name}</h1>
+              <p className="font-serif text-xl italic leading-snug text-[#F8F7F4]/90 sm:text-2xl">
                 {tour.emotionalHeadline}
               </p>
-              <p className="text-base leading-relaxed text-stone-300">
+              <p className="max-w-2xl text-base leading-relaxed text-[#F8F7F4]/80">
                 {tour.whatYouFeel}
               </p>
 
-              <div className="grid gap-3 pt-2 text-sm text-stone-200 sm:grid-cols-2">
-                <div className="flex items-center gap-2.5 rounded-xl border border-stone-800 bg-stone-900/70 px-4 py-3">
-                  <Clock className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
-                  <span>{tour.duration}</span>
-                </div>
-                <div className="flex items-center gap-2.5 rounded-xl border border-stone-800 bg-stone-900/70 px-4 py-3">
-                  <Users className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
-                  <span>{tour.pace}</span>
-                </div>
-                <div className="flex items-center gap-2.5 rounded-xl border border-stone-800 bg-stone-900/70 px-4 py-3 sm:col-span-2">
-                  <MapPin className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
-                  <span>{tour.meetingPoint}</span>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-4 pt-3">
                 <BookButton
                   tourSlug={tour.slug}
                   label="Reserve on WhatsApp"
-                  variant="primary"
+                  variant="ivory"
                 />
                 <a
                   href="#tour-pricing"
-                  className="inline-flex items-center justify-center rounded-xl border border-stone-600 px-5 py-3.5 text-sm font-semibold text-stone-200 hover:border-amber-400 hover:text-amber-300"
+                  className="inline-flex items-center gap-2 rounded-[4px] border border-[#F8F7F4]/45 px-7 py-3.5 text-[0.78rem] font-medium tracking-[0.14em] uppercase text-[#F8F7F4] transition-colors hover:border-[#F8F7F4] hover:bg-[#F8F7F4]/10"
                 >
-                  Calculate Group Price
+                  <span>Calculate Group Price</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
             </div>
 
-            <div className="space-y-4 lg:col-span-5">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-stone-700/80 shadow-2xl">
-                <Image
-                  src={tour.heroImage}
-                  alt={tour.heroAlt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
+            {/* Architectural Logistics Strip */}
+            <div className="space-y-4 border-t border-[#F8F7F4]/20 pt-6 text-sm text-[#F8F7F4]/85 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+              <div className="flex items-start gap-3">
+                <Clock
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#D5BE9B]"
+                  aria-hidden="true"
                 />
-              </div>
-
-              {tour.slug === 'nairobi-matatu-culture' && (
-                <div className="rounded-2xl border border-stone-800 bg-stone-950/90 p-3">
-                  <div className="h-[190px] w-full">
-                    <MatatuSculpture3DCanvas />
-                  </div>
+                <div>
+                  <p className="type-label text-[#D5BE9B]">Duration</p>
+                  <p className="mt-0.5">{tour.duration}</p>
                 </div>
-              )}
+              </div>
+              <div className="flex items-start gap-3">
+                <Users
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#D5BE9B]"
+                  aria-hidden="true"
+                />
+                <div>
+                  <p className="type-label text-[#D5BE9B]">Pace</p>
+                  <p className="mt-0.5">{tour.pace}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <MapPin
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#D5BE9B]"
+                  aria-hidden="true"
+                />
+                <div>
+                  <p className="type-label text-[#D5BE9B]">Meeting Point</p>
+                  <p className="mt-0.5">{tour.meetingPoint}</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Emotional Outcomes & Inclusions */}
-      <section className="bg-[#f6f1e7] py-14 text-stone-900 sm:py-16">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="rounded-3xl border border-stone-300/80 bg-white p-6 shadow-xs sm:p-8 lg:col-span-7">
-            <h2 className="text-2xl font-bold text-stone-900 sm:text-3xl">
-              What You Carry Home From This Experience
-            </h2>
-            <p className="mt-2 text-base text-stone-700">{tour.outcomeSummary}</p>
-            <ul className="mt-5 space-y-3">
-              {tour.whatYouLeaveWith.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-base text-stone-800">
-                  <CheckCircle2
-                    className="mt-1 h-5 w-5 shrink-0 text-emerald-700"
-                    aria-hidden="true"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-5 rounded-xl bg-[#f6f1e7] p-4 text-sm text-stone-700">
-              <strong className="font-semibold text-stone-900">Ideal for: </strong>
-              {tour.idealFor}
-            </p>
-          </div>
+      {/* Editorial Overview & Inclusions */}
+      <section className="section-space-compact bg-[#F8F7F4] text-[#1A1A1A]">
+        <div className="editorial-container">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="space-y-7 lg:col-span-7">
+              <div className="flex items-center gap-3 text-[#7A5F3A]">
+                <span aria-hidden="true" className="h-[1px] w-7 bg-[#B89B72]" />
+                <p className="type-label">The Experience</p>
+              </div>
+              <h2 className="type-display text-[#1A1A1A]">
+                What you carry home from this journey.
+              </h2>
+              <p className="text-base leading-relaxed text-[#595651]">
+                {tour.outcomeSummary}
+              </p>
 
-          <div className="flex flex-col justify-between rounded-3xl border border-stone-300/80 bg-[#171512] p-6 text-stone-100 sm:p-8 lg:col-span-5">
-            <div>
-              <h2 className="text-2xl font-bold text-white">What’s Included</h2>
-              <ul className="mt-4 space-y-2.5 text-sm text-stone-200">
-                {tour.included.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-amber-400"
+              <ul className="space-y-4 border-t border-[#E8E2D8] pt-7 text-base text-[#1A1A1A]">
+                {tour.whatYouLeaveWith.map((item) => (
+                  <li key={item} className="flex items-start gap-3.5">
+                    <span
                       aria-hidden="true"
+                      className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#B89B72]"
                     />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
+
+              <div className="border-l-2 border-[#B89B72] pl-5 text-sm leading-relaxed text-[#595651]">
+                <strong className="font-medium text-[#1A1A1A]">
+                  Ideal for:{' '}
+                </strong>
+                {tour.idealFor}
+              </div>
+
+              {tour.slug === 'nairobi-matatu-culture' && (
+                <div className="pt-4">
+                  <div className="h-[220px] overflow-hidden rounded-[4px] bg-[#1A1A1A]">
+                    <MatatuSculpture3DCanvas />
+                  </div>
+                  <p className="mt-2.5 text-xs text-[#595651]">
+                    Interactive 3D kinetic matatu sculpture · Move pointer to
+                    inspect angles
+                  </p>
+                </div>
+              )}
             </div>
 
-            <div className="mt-6 flex items-start gap-2.5 rounded-2xl border border-amber-500/20 bg-amber-950/30 p-4 text-xs leading-relaxed text-amber-100">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
-              <p>{tour.pleaseNote}</p>
+            <div className="flex flex-col justify-between rounded-[4px] bg-[#183D35] p-8 text-[#F8F7F4] sm:p-10 lg:col-span-5">
+              <div className="space-y-6">
+                <p className="type-label text-[#D5BE9B]">Guide Inclusions</p>
+                <h2 className="type-heading text-[#F8F7F4]">What’s Included</h2>
+                <ul className="space-y-3.5 border-t border-[#F8F7F4]/15 pt-6 text-sm leading-relaxed text-[#F8F7F4]/88">
+                  {tour.included.map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#B89B72]"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-10 flex items-start gap-3 border-t border-[#F8F7F4]/15 pt-6 text-xs leading-relaxed text-[#F8F7F4]/78">
+                <ShieldCheck
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#D5BE9B]"
+                  aria-hidden="true"
+                />
+                <p>{tour.pleaseNote}</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Stop-by-Stop Stories (Details Second Accordion) */}
-      <section className="bg-[#ebe3d3] py-16 text-stone-900 sm:py-20">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <h2 className="text-3xl font-bold text-stone-900 sm:text-4xl">
-              Chapters Along This Route
+      {/* Stop-by-Stop Chapters */}
+      <section className="section-space-compact bg-[#E8E2D8] text-[#1A1A1A]">
+        <div className="editorial-container">
+          <div className="mb-12 max-w-2xl space-y-4">
+            <div className="flex items-center gap-3 text-[#7A5F3A]">
+              <span aria-hidden="true" className="h-[1px] w-7 bg-[#B89B72]" />
+              <p className="type-label">Along the Route</p>
+            </div>
+            <h2 className="type-display text-[#1A1A1A]">
+              Chapters on this walk.
             </h2>
-            <p className="mt-2 text-base text-stone-700">
-              Every stop starts with the feeling it creates—expand any chapter below when
-              you’d like to read the full historical backstory.
+            <p className="text-sm leading-relaxed text-[#595651]">
+              Each chapter opens with the atmosphere you experience on foot—with
+              full historical notes ready whenever you choose to read deeper.
             </p>
           </div>
           <LandmarkAccordionList chapters={stops} />
@@ -214,15 +259,22 @@ export default async function TourDetailPage({
       </section>
 
       {/* Pricing Section */}
-      <section id="tour-pricing" className="bg-[#f6f1e7] py-16 text-stone-900 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 max-w-2xl">
-            <h2 className="text-3xl font-bold text-stone-900 sm:text-4xl">
-              Estimate Your {tour.name}
+      <section
+        id="tour-pricing"
+        className="section-space-compact bg-[#F8F7F4] text-[#1A1A1A]"
+      >
+        <div className="editorial-container">
+          <div className="mb-12 max-w-2xl space-y-4">
+            <div className="flex items-center gap-3 text-[#7A5F3A]">
+              <span aria-hidden="true" className="h-[1px] w-7 bg-[#B89B72]" />
+              <p className="type-label">Compose Your Booking</p>
+            </div>
+            <h2 className="type-display text-[#1A1A1A]">
+              Estimate your {tour.name}.
             </h2>
-            <p className="mt-2 text-base text-stone-700">
-              Pick your guest mix and preferred time—your WhatsApp confirmation opens
-              pre-filled with your exact estimate.
+            <p className="text-sm leading-relaxed text-[#595651]">
+              Choose your guest mix and preferred window—your WhatsApp inquiry
+              opens pre-filled with your exact estimate.
             </p>
           </div>
           <PricingEstimator initialSlug={tour.slug} />

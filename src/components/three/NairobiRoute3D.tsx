@@ -71,14 +71,14 @@ export function NairobiRoute3D({
     camera.position.set(0, 4.4, 6.2);
     camera.lookAt(0, 0.2, 0);
 
-    const ambient = new THREE.AmbientLight(0xf6f1e7, 0.85);
+    const ambient = new THREE.AmbientLight(0xf8f7f4, 0.9);
     scene.add(ambient);
 
-    const sunLight = new THREE.DirectionalLight(0xffd27d, 2.0);
+    const sunLight = new THREE.DirectionalLight(0xe5cfa9, 2.0);
     sunLight.position.set(4, 7, 5);
     scene.add(sunLight);
 
-    const fillLight = new THREE.DirectionalLight(0x1f6b52, 0.9);
+    const fillLight = new THREE.DirectionalLight(0x183d35, 1.1);
     fillLight.position.set(-5, 3, -4);
     scene.add(fillLight);
 
@@ -95,9 +95,9 @@ export function NairobiRoute3D({
     const baseGeo = track(new THREE.BoxGeometry(6.6, 0.22, 5.2));
     const baseMat = track(
       new THREE.MeshStandardMaterial({
-        color: 0x1a1714,
-        metalness: 0.2,
-        roughness: 0.8,
+        color: 0x112b25,
+        metalness: 0.18,
+        roughness: 0.82,
       })
     );
     const basePlate = new THREE.Mesh(baseGeo, baseMat);
@@ -105,7 +105,7 @@ export function NairobiRoute3D({
     mapGroup.add(basePlate);
 
     // Subtle Grid Overlay
-    const grid = new THREE.GridHelper(6.4, 16, 0x5c4723, 0x2c261f);
+    const grid = new THREE.GridHelper(6.4, 16, 0x5c4f3d, 0x1e443b);
     track(grid.geometry);
     const gridMaterials = Array.isArray(grid.material)
       ? grid.material
@@ -118,25 +118,25 @@ export function NairobiRoute3D({
     const parkGeo = track(new THREE.CylinderGeometry(0.75, 0.8, 0.06, 24));
     const parkMat = track(
       new THREE.MeshStandardMaterial({
-        color: 0x1f6b52,
-        roughness: 0.7,
+        color: 0x26594d,
+        roughness: 0.72,
       })
     );
     const parkPad = new THREE.Mesh(parkGeo, parkMat);
     parkPad.position.set(-2.05, 0.0, 0.55);
     mapGroup.add(parkPad);
 
-    // Glowing Golden Route Curve connecting all stops
+    // Glowing Champagne Gold Route Curve connecting all stops
     const points = chapters.map((ch) => new THREE.Vector3(ch.mapPosition[0], 0.08, ch.mapPosition[2]));
     const curve = new THREE.CatmullRomCurve3(points, false, 'catmullrom', 0.4);
     const tubeGeo = track(new THREE.TubeGeometry(curve, 96, 0.032, 8, false));
     const tubeMat = track(
       new THREE.MeshStandardMaterial({
-        color: 0xd99b26,
-        emissive: 0x996510,
-        emissiveIntensity: 0.6,
-        metalness: 0.4,
-        roughness: 0.3,
+        color: 0xb89b72,
+        emissive: 0x7a5f3a,
+        emissiveIntensity: 0.45,
+        metalness: 0.48,
+        roughness: 0.34,
       })
     );
     const routeTube = new THREE.Mesh(tubeGeo, tubeMat);
@@ -144,16 +144,16 @@ export function NairobiRoute3D({
 
     // Landmark Totems
     const goldMat = track(
-      new THREE.MeshStandardMaterial({ color: 0xd99b26, metalness: 0.5, roughness: 0.3 })
+      new THREE.MeshStandardMaterial({ color: 0xb89b72, metalness: 0.52, roughness: 0.32 })
     );
     const terracottaMat = track(
-      new THREE.MeshStandardMaterial({ color: 0xc85a32, metalness: 0.25, roughness: 0.5 })
+      new THREE.MeshStandardMaterial({ color: 0x9c7b56, metalness: 0.28, roughness: 0.48 })
     );
     const emeraldMat = track(
-      new THREE.MeshStandardMaterial({ color: 0x2c946e, metalness: 0.2, roughness: 0.55 })
+      new THREE.MeshStandardMaterial({ color: 0x2d6a5c, metalness: 0.2, roughness: 0.55 })
     );
     const stoneMat = track(
-      new THREE.MeshStandardMaterial({ color: 0xdfd3be, metalness: 0.15, roughness: 0.6 })
+      new THREE.MeshStandardMaterial({ color: 0xe8e2d8, metalness: 0.12, roughness: 0.62 })
     );
 
     const interactiveMeshes: THREE.Object3D[] = [];
@@ -220,7 +220,7 @@ export function NairobiRoute3D({
     const beaconGeo = track(new THREE.TorusGeometry(0.36, 0.032, 10, 32));
     const beaconMat = track(
       new THREE.MeshBasicMaterial({
-        color: 0xffcf70,
+        color: 0xd5be9b,
         transparent: true,
         opacity: 0.95,
       })
@@ -347,29 +347,29 @@ export function NairobiRoute3D({
   if (fallback) {
     return (
       <div
-        className={`relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border border-amber-500/20 bg-[#12100e] p-4 ${className}`}
+        className={`relative flex h-full w-full items-center justify-center overflow-hidden rounded-[4px] border border-[#B89B72]/20 bg-[#0D211C] p-4 ${className}`}
         role="img"
         aria-label={`Nairobi CBD route overview connecting ${chapters.length} tour stops`}
       >
         <svg viewBox="0 0 420 260" className="h-full w-full max-w-lg">
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#d99b26" />
-              <stop offset="100%" stopColor="#c85a32" />
+              <stop offset="0%" stopColor="#D5BE9B" />
+              <stop offset="100%" stopColor="#B89B72" />
             </linearGradient>
           </defs>
           <polygon
             points="35,215 110,55 385,55 320,215"
-            fill="#1a1714"
-            stroke="#3a3228"
+            fill="#112B25"
+            stroke="#26594D"
             strokeWidth="1.5"
           />
-          <ellipse cx="115" cy="160" rx="46" ry="24" fill="#1f6b52" fillOpacity="0.45" />
+          <ellipse cx="115" cy="160" rx="46" ry="24" fill="#183D35" fillOpacity="0.8" />
           <path
             d="M 210 135 Q 150 180 115 160 T 165 95 T 275 185 T 240 105 T 140 70 T 325 140"
             fill="none"
             stroke={`url(#${gradientId})`}
-            strokeWidth="3"
+            strokeWidth="2.5"
             strokeLinecap="round"
           />
           {chapters.map((ch) => {
@@ -388,23 +388,23 @@ export function NairobiRoute3D({
                     cy={cy}
                     r="15"
                     fill="none"
-                    stroke="#ffcf70"
-                    strokeWidth="2"
+                    stroke="#D5BE9B"
+                    strokeWidth="1.75"
                   />
                 )}
                 <circle
                   cx={cx}
                   cy={cy}
                   r={isSelected ? 7 : 5}
-                  fill={isSelected ? '#d99b26' : '#c85a32'}
-                  stroke="#0e0d0b"
+                  fill={isSelected ? '#F8F7F4' : '#B89B72'}
+                  stroke="#112B25"
                   strokeWidth="1.5"
                 />
                 <text
                   x={cx}
                   y={cy - 10}
                   textAnchor="middle"
-                  fill={isSelected ? '#ffcf70' : '#d6cfc4'}
+                  fill={isSelected ? '#F8F7F4' : '#D5BE9B'}
                   fontSize="9"
                   fontWeight={isSelected ? '700' : '500'}
                 >

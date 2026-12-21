@@ -1,6 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import '@fontsource-variable/fraunces';
-import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource/cormorant-garamond/300.css';
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource-variable/manrope';
 import '@fontsource-variable/jetbrains-mono';
 import './globals.css';
 import { SITE_CONFIG } from '@/config/site';
@@ -14,7 +19,7 @@ import { getOrganizationSchema, JsonLd } from '@/components/seo/JsonLd';
 import { getSocialMetadata } from '@/lib/socialMetadata';
 
 export const viewport: Viewport = {
-  themeColor: '#0e0d0b',
+  themeColor: '#183D35',
   width: 'device-width',
   initialScale: 1,
 };
@@ -22,11 +27,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: 'Urban 2 World — Nairobi Walking & Culture Tours',
+    default: 'Urban 2 World — Curated Nairobi Walking & Cultural Journeys',
     template: '%s | Urban 2 World',
   },
   description:
-    'Local-led walking tours from KICC rooftop to Uhuru Park, historic monuments, National Museum, and guide-led matatu culture experiences.',
+    'Local-led walking journeys across Nairobi—from KICC rooftop panoramas and Uhuru Park to heritage architecture, art galleries, and guided matatu culture.',
   keywords: [
     'Nairobi walking tour',
     'Urban 2 World',
@@ -52,7 +57,7 @@ export const metadata: Metadata = {
   ...getSocialMetadata({
     title: 'Urban 2 World — Experience Nairobi Like a Local',
     description:
-      'Walk Nairobi with calm confidence and local storytelling. From KICC rooftop to vibrant matatu culture.',
+      'Discover Nairobi on foot with a local storyteller—from KICC rooftop panoramas and Uhuru Park to Kenyan art and vibrant matatu culture.',
     path: '/',
   }),
 };
@@ -64,10 +69,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen antialiased selection:bg-amber-500/30 selection:text-stone-950">
+      <body className="min-h-screen bg-[#F8F7F4] text-[#1A1A1A] antialiased selection:bg-[#B89B72]/30 selection:text-[#1A1A1A]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-amber-500 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-stone-950"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[4px] focus:bg-[#183D35] focus:px-4 py-2.5 focus:text-sm focus:font-medium focus:text-[#F8F7F4]"
         >
           Skip to main content
         </a>

@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { HeartHandshake, MapPinned, Shield, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { BookButton } from '@/components/booking/BookButton';
+import { Reveal } from '@/components/motion/Reveal';
+import { ParallaxFrame } from '@/components/motion/ParallaxFrame';
 import { IMAGE_CONTENT } from '@/data/imageContent';
 import { getBreadcrumbSchema, JsonLd } from '@/components/seo/JsonLd';
 import { getSocialMetadata } from '@/lib/socialMetadata';
@@ -28,6 +30,29 @@ export const metadata: Metadata = {
   }),
 };
 
+const PRINCIPLES = [
+  {
+    title: 'Daylight Route Planning',
+    description:
+      'Every walking path and matatu route is planned for daylight hours, with your guide briefing you on street crossings, stops, and pacing before departure.',
+  },
+  {
+    title: 'Storytelling Over Lectures',
+    description:
+      'We connect 1899 railway beginnings, Wangari Maathai’s stand for Uhuru Park, and contemporary street culture into one human narrative.',
+  },
+  {
+    title: 'Honest, Upfront Clarity',
+    description:
+      'Transparent KSh rates for Kenyan citizens, students, and international visitors—with clear guidance on separate venue tickets before you confirm.',
+  },
+  {
+    title: 'Memories Carried Home',
+    description:
+      'Unhurried photography pauses across KICC, historic stone avenues, and galleries so you return home with lived perspective—not glass-window glimpses.',
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
@@ -38,100 +63,121 @@ export default function AboutPage() {
         ])}
       />
 
-      <section className="bg-[#0e0d0b] py-16 text-[#f6f1e7] sm:py-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="space-y-5 lg:col-span-6">
-            <p className="text-sm font-semibold text-amber-400">
-              Our Philosophy — Urban 2 World
-            </p>
-            <h1 className="text-4xl font-bold leading-tight text-white sm:text-5xl">
-              Nairobi isn’t a layover. It’s a living story waiting to welcome you.
-            </h1>
-            <p className="text-base leading-relaxed text-stone-300 sm:text-lg">
-              Too many visitors land in Nairobi and rush straight to a national park
-              without ever feeling the city’s pulse—or feeling confident enough to walk its
-              historic streets. Urban 2 World exists to change that feeling from your very
-              first step.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <BookButton label="Walk With Our Guides" variant="primary" />
-              <Link
-                href="/tours"
-                className="inline-flex items-center justify-center rounded-xl border border-stone-600 px-5 py-3.5 text-sm font-semibold text-stone-200 hover:border-amber-400 hover:text-amber-300"
-              >
-                Explore All Tours
-              </Link>
+      {/* Dark Editorial Hero */}
+      <section className="bg-[#1A1A1A] pb-20 pt-36 text-[#F8F7F4] sm:pb-28 sm:pt-44">
+        <div className="editorial-container">
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="space-y-7 lg:col-span-6">
+              <div className="flex items-center gap-3 text-[#D5BE9B]">
+                <span aria-hidden="true" className="h-[1px] w-7 bg-[#B89B72]" />
+                <p className="type-label">Our Philosophy · Urban 2 World</p>
+              </div>
+              <h1 className="type-hero text-[#F8F7F4]">
+                Nairobi is not a layover.
+              </h1>
+              <p className="text-base leading-relaxed text-[#F8F7F4]/80 sm:text-lg">
+                Too many travelers touch down in Kenya’s capital and hurry
+                straight out of the city without ever feeling its streets,
+                architecture, or warmth. Urban 2 World exists to change that
+                from your very first step.
+              </p>
+              <div className="flex flex-wrap items-center gap-5 pt-2">
+                <BookButton label="Walk With Our Guides" variant="ivory" />
+                <Link
+                  href="/tours"
+                  className="editorial-link text-[0.78rem] font-medium tracking-[0.14em] uppercase text-[#F8F7F4]/90 hover:text-[#D5BE9B]"
+                >
+                  <span>Explore All Experiences</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
-          </div>
 
-          <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-stone-700/70 shadow-2xl">
-              <Image
-                src={IMAGE_CONTENT.localGuide.src}
-                alt={IMAGE_CONTENT.localGuide.alt}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-[#262523]">
+                <Image
+                  src={IMAGE_CONTENT.localGuide.src}
+                  alt={IMAGE_CONTENT.localGuide.alt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-[#f6f1e7] py-16 text-stone-900 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <h2 className="text-3xl font-bold text-stone-900 sm:text-4xl">
-              How we keep every walk human, unhurried, and well-guided
+      {/* Guiding Principles — Editorial Columns */}
+      <section className="section-space bg-[#F8F7F4] text-[#1A1A1A]">
+        <div className="editorial-container">
+          <Reveal className="max-w-2xl space-y-4">
+            <div className="flex items-center gap-3 text-[#7A5F3A]">
+              <span aria-hidden="true" className="h-[1px] w-7 bg-[#B89B72]" />
+              <p className="type-label">How We Guide</p>
+            </div>
+            <h2 className="type-display text-[#1A1A1A]">
+              Human, unhurried, and grounded in local care.
             </h2>
-            <p className="mt-3 text-base text-stone-700">
-              Our commitment blends real Kenyan hospitality with thoughtful urban planning.
+            <p className="text-base leading-relaxed text-[#595651]">
+              Our walks pair Kenyan hospitality with thoughtful daylight
+              navigation so every guest feels oriented, safe, and genuinely
+              welcomed.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl border border-stone-300/80 bg-white p-6">
-              <Shield className="h-6 w-6 text-emerald-700" aria-hidden="true" />
-              <h3 className="mt-4 text-xl font-bold text-stone-900">
-                Daylight Route Planning
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-stone-700">
-                Every walking path and matatu route is planned for daylight hours, with
-                your guide briefing you on road crossings, stops, and pacing before
-                departure.
+          <div className="mt-16 grid gap-10 border-t border-[#E8E2D8] pt-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-12">
+            {PRINCIPLES.map((item, index) => (
+              <Reveal key={item.title} delay={index * 0.06} className="space-y-4">
+                <span className="font-mono-num text-xs tracking-[0.2em] text-[#7A5F3A]">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 className="type-subhead text-[#1A1A1A]">{item.title}</h3>
+                <p className="text-sm leading-relaxed text-[#595651]">
+                  {item.description}
+                </p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Photographic Diptych */}
+      <section className="section-space bg-[#E8E2D8] text-[#1A1A1A]">
+        <div className="editorial-container">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <Reveal className="space-y-4 lg:col-span-7">
+              <ParallaxFrame className="aspect-[16/10] w-full rounded-[4px] bg-[#1A1A1A]">
+                <Image
+                  src={IMAGE_CONTENT.railway.src}
+                  alt={IMAGE_CONTENT.railway.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 56vw"
+                  className="object-cover"
+                  loading="lazy"
+                />
+              </ParallaxFrame>
+              <p className="text-xs text-[#595651]">
+                Old Nairobi Railway heritage — where the capital began in 1899.
               </p>
-            </div>
-            <div className="rounded-2xl border border-stone-300/80 bg-white p-6">
-              <HeartHandshake className="h-6 w-6 text-amber-700" aria-hidden="true" />
-              <h3 className="mt-4 text-xl font-bold text-stone-900">
-                Storytelling Over Lectures
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-stone-700">
-                We connect 1899 railway roots, Wangari Maathai’s green stand, and modern
-                street culture into one living narrative.
+            </Reveal>
+
+            <Reveal delay={0.1} className="space-y-4 lg:col-span-5">
+              <ParallaxFrame className="aspect-[4/4.6] w-full rounded-[4px] bg-[#1A1A1A]">
+                <Image
+                  src={IMAGE_CONTENT.museum.src}
+                  alt={IMAGE_CONTENT.museum.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                  loading="lazy"
+                />
+              </ParallaxFrame>
+              <p className="text-xs text-[#595651]">
+                Nairobi Gallery &amp; National Museum — Kenya’s creative archive.
               </p>
-            </div>
-            <div className="rounded-2xl border border-stone-300/80 bg-white p-6">
-              <MapPinned className="h-6 w-6 text-amber-700" aria-hidden="true" />
-              <h3 className="mt-4 text-xl font-bold text-stone-900">
-                Honest, Upfront Clarity
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-stone-700">
-                Transparent KSh rates for citizens, students, and international visitors—plus
-                clear ticket estimates before you book.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-stone-300/80 bg-white p-6">
-              <Sparkles className="h-6 w-6 text-orange-700" aria-hidden="true" />
-              <h3 className="mt-4 text-xl font-bold text-stone-900">
-                Memories You Carry Home
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-stone-700">
-                Scenic photo pauses at KICC, monuments, and galleries so you bring home
-                real portraits—not blurry bus windows.
-              </p>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
