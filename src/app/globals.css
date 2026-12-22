@@ -58,9 +58,15 @@ body {
   font-size: clamp(0.95rem, 1.02vw, 1.03125rem);
   line-height: 1.7;
   overflow-x: hidden;
+  caret-color: var(--color-forest);
+  scrollbar-color: rgba(24, 61, 53, 0.35) transparent;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: rgba(184, 155, 114, 0.18);
+}
+
+p {
+  text-wrap: pretty;
 }
 
 h1,
@@ -76,41 +82,41 @@ h4 {
 /* Fluid Editorial Typography Scale */
 .type-hero {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 6.4vw, 5.75rem);
-  line-height: 0.98;
+  font-size: clamp(2.65rem, 6.2vw, 5.5rem);
+  line-height: 1.01;
   letter-spacing: -0.024em;
   font-weight: 400;
 }
 
 .type-display {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 4.1vw, 3.75rem);
-  line-height: 1.06;
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  line-height: 1.08;
   letter-spacing: -0.02em;
   font-weight: 400;
 }
 
 .type-heading {
   font-family: var(--font-display);
-  font-size: clamp(1.55rem, 2.3vw, 2.15rem);
-  line-height: 1.15;
+  font-size: clamp(1.45rem, 2.2vw, 2.1rem);
+  line-height: 1.16;
   letter-spacing: -0.014em;
   font-weight: 500;
 }
 
 .type-subhead {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.65vw, 1.55rem);
-  line-height: 1.25;
+  font-size: clamp(1.22rem, 1.6vw, 1.5rem);
+  line-height: 1.24;
   letter-spacing: -0.01em;
   font-weight: 500;
 }
 
 .type-label {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   line-height: 1.4;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 500;
 }
@@ -129,21 +135,25 @@ h4 {
   width: 100%;
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3.75rem);
+  padding-inline: clamp(1.125rem, 4vw, 3.75rem);
 }
 
 .section-space {
-  padding-block: clamp(3.75rem, 8.5vw, 8.5rem);
+  padding-block: clamp(3.25rem, 7.5vw, 7.5rem);
 }
 
 .section-space-compact {
-  padding-block: clamp(3.25rem, 6.5vw, 6.25rem);
+  padding-block: clamp(2.75rem, 6vw, 5.5rem);
 }
 
 /* Accessible focus ring across light and dark surfaces */
 :focus-visible {
   outline: 2px solid var(--color-champagne);
   outline-offset: 3px;
+}
+
+a {
+  text-underline-offset: 0.22em;
 }
 
 /* Animated editorial underline links */
@@ -158,7 +168,7 @@ h4 {
   content: '';
   position: absolute;
   left: 0;
-  bottom: -3px;
+  bottom: -2px;
   width: 100%;
   height: 1px;
   background-color: currentColor;
@@ -180,9 +190,11 @@ h4 {
   transition: transform var(--duration-slow) var(--ease-editorial), filter var(--duration-base) var(--ease-subtle);
 }
 
-.group:hover .editorial-photo {
-  transform: scale(1.045);
-  filter: saturate(1) contrast(1.04);
+@media (hover: hover) {
+  .group:hover .editorial-photo {
+    transform: scale(1.045);
+    filter: saturate(1) contrast(1.04);
+  }
 }
 
 /* Smooth horizontal swipeable gallery without noisy scrollbars */
@@ -198,7 +210,7 @@ h4 {
 /* Heading anchor offset below fixed navbar */
 section[id],
 div[id] {
-  scroll-margin-top: 5.75rem;
+  scroll-margin-top: 5.5rem;
 }
 
 /* Gentle scroll cue animation */
@@ -221,13 +233,19 @@ div[id] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-scroll-line {
+    animation: none;
+    transform: none;
+    opacity: 0.85;
+  }
+
+  .editorial-photo,
+  .editorial-link::after {
+    transition-duration: 120ms;
   }
 
   .group:hover .editorial-photo {

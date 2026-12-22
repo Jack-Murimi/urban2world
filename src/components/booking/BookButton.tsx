@@ -12,7 +12,7 @@ interface BookButtonProps {
 
 export function BookButton({
   tourSlug,
-  label = 'Plan Your Walk',
+  label = 'Plan Your Safari',
   variant = 'primary',
   className = '',
 }: BookButtonProps) {
@@ -31,7 +31,7 @@ export function BookButton({
     <button
       type="button"
       onClick={() => openBooking(tourSlug)}
-      className={`inline-flex cursor-pointer items-center justify-center rounded-[4px] px-7 py-3.5 text-[0.78rem] font-medium tracking-[0.14em] uppercase transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${variantClasses} ${className}`}
+      className={`inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-[4px] px-7 py-3.5 text-[0.78rem] font-medium tracking-[0.14em] uppercase transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${variantClasses} ${className}`}
     >
       {label}
     </button>

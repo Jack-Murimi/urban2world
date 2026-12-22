@@ -56,20 +56,14 @@ export function Navbar() {
           : 'border-b border-transparent bg-transparent text-[#F8F7F4]'
       }`}
     >
-      <div className="editorial-container flex h-20 items-center justify-between">
+      <div className="editorial-container flex h-18 items-center justify-between sm:h-20">
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
-          className="group inline-flex items-center gap-3 py-1 transition-opacity duration-300 hover:opacity-80"
+          className="group inline-flex min-h-[44px] items-center py-2 transition-opacity duration-300 hover:opacity-80"
           translate="no"
         >
-          <span
-            aria-hidden="true"
-            className={`inline-block h-2 w-2 rotate-45 transition-colors duration-500 ${
-              solidHeader ? 'bg-[#B89B72]' : 'bg-[#D5BE9B]'
-            }`}
-          />
-          <span className="whitespace-nowrap font-serif text-[1.02rem] font-medium tracking-[0.12em] uppercase [font-variant-numeric:lining-nums] sm:text-[1.32rem] sm:tracking-[0.16em]">
+          <span className="whitespace-nowrap font-serif text-[1.12rem] font-medium tracking-[0.14em] uppercase [font-variant-numeric:lining-nums] sm:text-[1.32rem] sm:tracking-[0.16em]">
             {SITE_CONFIG.brandName}
           </span>
         </Link>
@@ -87,7 +81,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`editorial-link text-[0.84rem] font-medium tracking-[0.06em] transition-colors duration-300 ${
+                className={`editorial-link py-2 text-[0.84rem] font-medium tracking-[0.06em] transition-colors duration-300 ${
                   solidHeader
                     ? active
                       ? 'text-[#183D35]'
@@ -105,7 +99,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => openBooking()}
-            className={`cursor-pointer whitespace-nowrap rounded-[4px] px-5 py-2.5 text-[0.78rem] font-medium tracking-[0.12em] uppercase transition-all duration-400 ${
+            className={`min-h-[44px] cursor-pointer whitespace-nowrap rounded-[4px] px-5 py-2.5 text-[0.78rem] font-medium tracking-[0.12em] uppercase transition-all duration-400 ${
               solidHeader
                 ? 'bg-[#183D35] text-[#F8F7F4] hover:bg-[#112B25]'
                 : 'border border-[#F8F7F4]/60 bg-[#F8F7F4]/10 text-[#F8F7F4] backdrop-blur-xs hover:border-[#F8F7F4] hover:bg-[#F8F7F4] hover:text-[#1A1A1A]'
@@ -123,10 +117,10 @@ export function Navbar() {
               setMobileOpen(false);
               openBooking();
             }}
-            className={`cursor-pointer whitespace-nowrap rounded-[4px] px-3 py-2 text-[0.68rem] font-medium tracking-[0.1em] uppercase transition-colors duration-300 ${
+            className={`min-h-[44px] cursor-pointer whitespace-nowrap rounded-[4px] px-3.5 py-2 text-xs font-medium tracking-[0.1em] uppercase transition-colors duration-300 ${
               solidHeader
                 ? 'bg-[#183D35] text-[#F8F7F4]'
-                : 'border border-[#F8F7F4]/60 bg-[#1A1A1A]/35 text-[#F8F7F4] backdrop-blur-xs'
+                : 'border border-[#F8F7F4]/60 bg-[#1A1A1A]/40 text-[#F8F7F4] backdrop-blur-xs'
             }`}
           >
             Plan Trip
@@ -143,7 +137,7 @@ export function Navbar() {
             className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-[4px] border transition-colors duration-300 ${
               solidHeader
                 ? 'border-[#1A1A1A]/15 text-[#1A1A1A] hover:bg-[#E8E2D8]/50'
-                : 'border-[#F8F7F4]/35 bg-[#1A1A1A]/25 text-[#F8F7F4]'
+                : 'border-[#F8F7F4]/35 bg-[#1A1A1A]/30 text-[#F8F7F4]'
             }`}
           >
             {mobileOpen ? (

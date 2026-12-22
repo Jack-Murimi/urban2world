@@ -23,7 +23,7 @@ export function FaqAccordion({ items }: { items: AccordionFaqItem[] }) {
         const panelId = `${idPrefix}-panel-${index}`;
 
         return (
-          <div key={item.question} className="py-6">
+          <div key={item.question} className="py-5 sm:py-6">
             <h3>
               <button
                 id={buttonId}
@@ -31,12 +31,12 @@ export function FaqAccordion({ items }: { items: AccordionFaqItem[] }) {
                 onClick={() => setOpenIndex(isOpen ? null : index)}
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                className="flex w-full cursor-pointer items-center justify-between gap-6 text-left font-serif text-xl font-medium leading-snug text-[#1A1A1A] transition-colors hover:text-[#183D35] sm:text-2xl"
+                className="flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-6 text-left font-serif text-xl font-medium leading-snug text-[#1A1A1A] transition-colors hover:text-[#183D35] sm:text-2xl"
               >
                 <span>{item.question}</span>
                 <span
                   aria-hidden="true"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center text-[#7A5F3A]"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center text-[#7A5F3A]"
                 >
                   {isOpen ? (
                     <Minus className="h-4 w-4" strokeWidth={1.5} />
@@ -58,7 +58,7 @@ export function FaqAccordion({ items }: { items: AccordionFaqItem[] }) {
                   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="max-w-2xl pt-4 text-sm leading-relaxed text-[#595651] sm:text-base">
+                  <p className="max-w-[54ch] pt-3.5 text-sm leading-relaxed text-[#595651] sm:text-base">
                     {item.answer}
                   </p>
                 </motion.div>

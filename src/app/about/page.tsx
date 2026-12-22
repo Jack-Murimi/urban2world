@@ -42,28 +42,24 @@ export default function AboutPage() {
       />
 
       {/* Dark Editorial Hero */}
-      <section className="bg-[#1A1A1A] pb-20 pt-36 text-[#F8F7F4] sm:pb-28 sm:pt-44">
+      <section className="bg-[#1A1A1A] pb-16 pt-28 text-[#F8F7F4] sm:pb-28 sm:pt-40">
         <div className="editorial-container">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="space-y-7 lg:col-span-6">
-              <div className="flex items-center gap-3 text-[#D5BE9B]">
-                <span aria-hidden="true" className="h-[1px] w-7 bg-[#B89B72]" />
-                <p className="type-label">Our Philosophy · Urban 2 World</p>
-              </div>
-              <h1 className="type-hero text-[#F8F7F4]">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="space-y-6 lg:col-span-6">
+              <h1 className="type-display text-[#F8F7F4]">
                 Private safaris designed from Africa, with care.
               </h1>
-              <p className="text-base leading-relaxed text-[#F8F7F4]/80 sm:text-lg">
+              <p className="max-w-[54ch] text-base leading-relaxed text-[#F8F7F4]/82 sm:text-lg">
                 Rooted in Nairobi, Urban 2 World designs private, unhurried
                 safaris and coastal retreats across Kenya, Uganda, Tanzania,
                 Botswana, Namibia, and South Africa—pairing authentic bush
                 expertise with transparent seasonal pricing.
               </p>
-              <div className="flex flex-wrap items-center gap-5 pt-2">
+              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
                 <BookButton label="Request Travel Proposal" variant="ivory" />
                 <Link
                   href="/safaris"
-                  className="editorial-link text-[0.78rem] font-medium tracking-[0.14em] uppercase text-[#F8F7F4]/90 hover:text-[#D5BE9B]"
+                  className="editorial-link min-h-[44px] py-2 text-[0.78rem] font-medium tracking-[0.14em] uppercase text-[#F8F7F4]/90 hover:text-[#D5BE9B]"
                 >
                   <span>Browse All 19 Safaris</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -91,26 +87,19 @@ export default function AboutPage() {
       <section className="section-space bg-[#F8F7F4] text-[#1A1A1A]">
         <div className="editorial-container">
           <Reveal className="max-w-2xl space-y-4">
-            <div className="flex items-center gap-3 text-[#7A5F3A]">
-              <span aria-hidden="true" className="h-[1px] w-7 bg-[#B89B72]" />
-              <p className="type-label">Why Travel With Us</p>
-            </div>
             <h2 className="type-display text-[#1A1A1A]">
               Private vehicles, local guides, and complete peace of mind.
             </h2>
-            <p className="text-base leading-relaxed text-[#595651]">
+            <p className="max-w-[58ch] text-base leading-relaxed text-[#595651]">
               On a private safari, your schedule belongs to you—linger beside a
               lion pride at sunrise, choose the lodges that suit your style, and
               let our team handle every permit, transfer, and bush flight.
             </p>
           </Reveal>
 
-          <div className="mt-16 grid gap-10 border-t border-[#E8E2D8] pt-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-12">
+          <div className="mt-12 grid gap-8 border-t border-[#E8E2D8] pt-10 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12 lg:pt-12">
             {SAFARI_PROMISES.map((item, index) => (
-              <Reveal key={item.title} delay={index * 0.06} className="space-y-4">
-                <span className="font-mono-num text-xs tracking-[0.2em] text-[#7A5F3A]">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
+              <Reveal key={item.title} delay={index * 0.05} className="space-y-3">
                 <h3 className="type-subhead text-[#1A1A1A]">{item.title}</h3>
                 <p className="text-sm leading-relaxed text-[#595651]">
                   {item.description}
@@ -125,7 +114,7 @@ export default function AboutPage() {
       <section className="section-space bg-[#E8E2D8] text-[#1A1A1A]">
         <div className="editorial-container">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
-            <Reveal className="space-y-4 lg:col-span-7">
+            <Reveal className="space-y-3 lg:col-span-7">
               <ParallaxFrame className="aspect-[16/10] w-full rounded-[4px] bg-[#1A1A1A]">
                 <Image
                   src={IMAGE_CONTENT.safariBotswanaOkavango.src}
@@ -141,8 +130,8 @@ export default function AboutPage() {
               </p>
             </Reveal>
 
-            <Reveal delay={0.1} className="space-y-4 lg:col-span-5">
-              <ParallaxFrame className="aspect-[4/4.6] w-full rounded-[4px] bg-[#1A1A1A]">
+            <Reveal delay={0.08} className="space-y-3 lg:col-span-5">
+              <ParallaxFrame className="aspect-[4/4.2] w-full rounded-[4px] bg-[#1A1A1A] sm:aspect-[4/4.6]">
                 <Image
                   src={IMAGE_CONTENT.safariNamibiaSossusvlei.src}
                   alt={IMAGE_CONTENT.safariNamibiaSossusvlei.alt}

@@ -94,11 +94,11 @@ export function SafarisCatalogClient({
   };
 
   return (
-    <div className="space-y-10">
-      {/* Destination Country Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1A1A1A]/12 pb-6">
+    <div className="space-y-8">
+      {/* Destination Country Tabs — Horizontal swipe rail on mobile, clean wrap on desktop */}
+      <div className="flex flex-col gap-4 border-b border-[#1A1A1A]/12 pb-5 lg:flex-row lg:items-center lg:justify-between">
         <div
-          className="flex flex-wrap gap-2"
+          className="no-scrollbar -mx-4 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
           role="group"
           aria-label="Filter safaris by destination"
         >
@@ -106,7 +106,7 @@ export function SafarisCatalogClient({
             type="button"
             onClick={() => setCountry('all')}
             aria-pressed={country === 'all'}
-            className={`cursor-pointer rounded-[4px] px-4 py-2 text-xs font-medium tracking-[0.12em] uppercase transition-colors ${
+            className={`min-h-[44px] shrink-0 cursor-pointer whitespace-nowrap rounded-[4px] px-4 py-2 text-xs font-medium tracking-[0.1em] uppercase transition-colors ${
               country === 'all'
                 ? 'bg-[#183D35] text-[#F8F7F4]'
                 : 'border border-[#1A1A1A]/16 bg-[#F8F7F4] text-[#1A1A1A] hover:border-[#183D35]'
@@ -125,7 +125,7 @@ export function SafarisCatalogClient({
                 type="button"
                 onClick={() => setCountry(dest.id)}
                 aria-pressed={active}
-                className={`cursor-pointer rounded-[4px] px-4 py-2 text-xs font-medium tracking-[0.12em] uppercase transition-colors ${
+                className={`min-h-[44px] shrink-0 cursor-pointer whitespace-nowrap rounded-[4px] px-4 py-2 text-xs font-medium tracking-[0.1em] uppercase transition-colors ${
                   active
                     ? 'bg-[#183D35] text-[#F8F7F4]'
                     : 'border border-[#1A1A1A]/16 bg-[#F8F7F4] text-[#1A1A1A] hover:border-[#183D35]'
@@ -139,7 +139,7 @@ export function SafarisCatalogClient({
 
         {/* Currency Switcher */}
         <div
-          className="inline-flex rounded-[4px] border border-[#1A1A1A]/16 bg-[#F8F7F4] p-0.5"
+          className="inline-flex w-fit rounded-[4px] border border-[#1A1A1A]/16 bg-[#F8F7F4] p-0.5"
           role="group"
           aria-label="Select price display currency"
         >
@@ -149,7 +149,7 @@ export function SafarisCatalogClient({
               type="button"
               onClick={() => setCurrency(code)}
               aria-pressed={currency === code}
-              className={`cursor-pointer rounded-[3px] px-3 py-1.5 text-xs font-medium tracking-[0.08em] transition-colors ${
+              className={`min-h-[40px] cursor-pointer rounded-[3px] px-3 py-1.5 text-xs font-medium tracking-[0.08em] transition-colors ${
                 currency === code
                   ? 'bg-[#1A1A1A] text-[#F8F7F4]'
                   : 'text-[#595651] hover:text-[#1A1A1A]'
@@ -162,8 +162,8 @@ export function SafarisCatalogClient({
       </div>
 
       {/* Secondary Filters Bar: Duration, Style, Sort */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:items-end">
+        <div>
           <label
             htmlFor="safari-duration-filter"
             className="type-label mb-1.5 block text-[#595651]"
@@ -176,7 +176,7 @@ export function SafarisCatalogClient({
             onChange={(event) =>
               setDuration(event.target.value as DurationFilter)
             }
-            className="w-full rounded-[4px] border border-[#1A1A1A]/16 bg-[#F8F7F4] px-3.5 py-2.5 text-sm text-[#1A1A1A]"
+            className="min-h-[46px] w-full rounded-[4px] border border-[#1A1A1A]/16 bg-[#F8F7F4] px-3.5 py-2.5 text-base text-[#1A1A1A] sm:text-sm"
           >
             <option value="all">All Durations</option>
             <option value="short">1 to 5 Days (Short Escape)</option>
@@ -185,7 +185,7 @@ export function SafarisCatalogClient({
           </select>
         </div>
 
-        <div className="lg:col-span-4">
+        <div>
           <label
             htmlFor="safari-style-filter"
             className="type-label mb-1.5 block text-[#595651]"
@@ -196,7 +196,7 @@ export function SafarisCatalogClient({
             id="safari-style-filter"
             value={style}
             onChange={(event) => setStyle(event.target.value)}
-            className="w-full rounded-[4px] border border-[#1A1A1A]/16 bg-[#F8F7F4] px-3.5 py-2.5 text-sm text-[#1A1A1A]"
+            className="min-h-[46px] w-full rounded-[4px] border border-[#1A1A1A]/16 bg-[#F8F7F4] px-3.5 py-2.5 text-base text-[#1A1A1A] sm:text-sm"
           >
             {STYLE_FILTERS.map((option) => (
               <option key={option} value={option}>
@@ -206,7 +206,7 @@ export function SafarisCatalogClient({
           </select>
         </div>
 
-        <div className="lg:col-span-4">
+        <div>
           <label
             htmlFor="safari-sort"
             className="type-label mb-1.5 block text-[#595651]"
@@ -217,7 +217,7 @@ export function SafarisCatalogClient({
             id="safari-sort"
             value={sortBy}
             onChange={(event) => setSortBy(event.target.value as SortOption)}
-            className="w-full rounded-[4px] border border-[#1A1A1A]/16 bg-[#F8F7F4] px-3.5 py-2.5 text-sm text-[#1A1A1A]"
+            className="min-h-[46px] w-full rounded-[4px] border border-[#1A1A1A]/16 bg-[#F8F7F4] px-3.5 py-2.5 text-base text-[#1A1A1A] sm:text-sm"
           >
             <option value="featured">Featured Order</option>
             <option value="price-asc">Price: Low to High</option>
@@ -241,7 +241,7 @@ export function SafarisCatalogClient({
           <button
             type="button"
             onClick={resetFilters}
-            className="editorial-link cursor-pointer text-xs font-medium tracking-[0.12em] uppercase text-[#183D35]"
+            className="editorial-link min-h-[40px] cursor-pointer py-1 text-xs font-medium tracking-[0.12em] uppercase text-[#183D35]"
           >
             Reset Filters
           </button>

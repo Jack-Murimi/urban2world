@@ -14,7 +14,6 @@ import { BookingProvider } from '@/components/booking/BookingContext';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { BookingModal } from '@/components/booking/BookingModal';
-import { FloatingWhatsAppBar } from '@/components/booking/FloatingWhatsAppBar';
 import { getOrganizationSchema, JsonLd } from '@/components/seo/JsonLd';
 import { getSocialMetadata } from '@/lib/socialMetadata';
 
@@ -22,6 +21,7 @@ export const viewport: Viewport = {
   themeColor: '#183D35',
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
 };
 
 export const metadata: Metadata = {
@@ -74,7 +74,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-[#F8F7F4] text-[#1A1A1A] antialiased selection:bg-[#B89B72]/30 selection:text-[#1A1A1A]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[4px] focus:bg-[#183D35] focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-[#F8F7F4]"
+          className="fixed left-4 top-4 z-50 -translate-y-24 rounded-[4px] bg-[#183D35] px-4 py-2.5 text-sm font-medium text-[#F8F7F4] opacity-0 transition-transform duration-200 focus:translate-y-0 focus:opacity-100"
         >
           Skip to main content
         </a>
@@ -89,7 +89,6 @@ export default function RootLayout({
               <Footer />
             </div>
             <BookingModal />
-            <FloatingWhatsAppBar />
           </BookingProvider>
         </SmoothScrollProvider>
       </body>
