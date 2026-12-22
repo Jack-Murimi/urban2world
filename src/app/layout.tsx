@@ -27,19 +27,21 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: 'Urban 2 World — Curated Nairobi Walking & Cultural Journeys',
+    default: 'Urban 2 World — Tailor-Made African Safaris & Beach Holidays',
     template: '%s | Urban 2 World',
   },
   description:
-    'Local-led walking journeys across Nairobi—from KICC rooftop panoramas and Uhuru Park to heritage architecture, art galleries, and guided matatu culture.',
+    'Private, tailor-made African safaris and Indian Ocean beach holidays across Kenya, Uganda, Tanzania, Botswana, Namibia, and South Africa.',
   keywords: [
-    'Nairobi walking tour',
+    'African safari',
     'Urban 2 World',
-    'Nairobi heritage tour',
-    'KICC rooftop tour',
-    'Nairobi matatu culture tour',
-    'local Nairobi guide',
-    'things to do in Nairobi',
+    'Kenya safari packages',
+    'Masai Mara safari',
+    'Uganda gorilla trekking',
+    'Tanzania Serengeti safari',
+    'Botswana Okavango Delta safari',
+    'Namibia Sossusvlei safari',
+    'South Africa Kruger Cape Town',
   ],
   robots: {
     index: SITE_CONFIG.isIndexable,
@@ -55,9 +57,9 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   ...getSocialMetadata({
-    title: 'Urban 2 World — Experience Nairobi Like a Local',
+    title: 'Urban 2 World — Tailor-Made African Safaris & Beach Holidays',
     description:
-      'Discover Nairobi on foot with a local storyteller—from KICC rooftop panoramas and Uhuru Park to Kenyan art and vibrant matatu culture.',
+      'Private safaris across Kenya, Uganda, Tanzania, Botswana, Namibia, and South Africa with transparent seasonal rates and handpicked lodges.',
     path: '/',
   }),
 };
@@ -72,7 +74,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-[#F8F7F4] text-[#1A1A1A] antialiased selection:bg-[#B89B72]/30 selection:text-[#1A1A1A]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[4px] focus:bg-[#183D35] focus:px-4 py-2.5 focus:text-sm focus:font-medium focus:text-[#F8F7F4]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[4px] focus:bg-[#183D35] focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-[#F8F7F4]"
         >
           Skip to main content
         </a>

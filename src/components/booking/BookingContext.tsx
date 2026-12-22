@@ -7,12 +7,12 @@ import React, {
   useMemo,
   useState,
 } from 'react';
-import { TOUR_EXPERIENCES } from '@/data/tours';
+import { SAFARI_PACKAGES } from '@/data/safaris';
 
 interface BookingContextValue {
   isOpen: boolean;
   selectedSlug: string;
-  openBooking: (tourSlug?: string) => void;
+  openBooking: (safariSlug?: string) => void;
   closeBooking: () => void;
 }
 
@@ -31,14 +31,14 @@ export function useBooking(): BookingContextValue {
 export function BookingProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedSlug, setSelectedSlug] = useState<string>(
-    TOUR_EXPERIENCES[0].slug
+    SAFARI_PACKAGES[0].slug
   );
 
-  const openBooking = useCallback((tourSlug?: string) => {
+  const openBooking = useCallback((safariSlug?: string) => {
     const nextSlug =
-      tourSlug && TOUR_EXPERIENCES.some((tour) => tour.slug === tourSlug)
-        ? tourSlug
-        : TOUR_EXPERIENCES[0].slug;
+      safariSlug && SAFARI_PACKAGES.some((item) => item.slug === safariSlug)
+        ? safariSlug
+        : SAFARI_PACKAGES[0].slug;
 
     setSelectedSlug(nextSlug);
     setIsOpen(true);

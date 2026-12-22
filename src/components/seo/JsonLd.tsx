@@ -1,6 +1,6 @@
 import React from 'react';
 import { SITE_CONFIG } from '@/config/site';
-import { FAQS, PRICING_TIERS, type TourExperience } from '@/data/tours';
+import { SAFARI_FAQS, type SafariPackage } from '@/data/safaris';
 
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
@@ -23,21 +23,25 @@ export function getOrganizationSchema() {
         name: SITE_CONFIG.brandName,
         url: SITE_CONFIG.url,
         description:
-          'Local-led guided walking tours, heritage storytelling, museum walks, and matatu culture experiences in Nairobi, Kenya.',
+          'Tailor-made private African safaris and beach holidays across Kenya, Uganda, Tanzania, Botswana, Namibia, and South Africa.',
         telephone: SITE_CONFIG.contact.phoneDisplay,
         email: SITE_CONFIG.contact.email,
         image: `${SITE_CONFIG.url}${SITE_CONFIG.defaultOgImage}`,
-        priceRange: 'KSh 500 - KSh 2,500',
+        priceRange: '$700 - $6,906 USD',
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Nairobi',
           addressRegion: 'Nairobi County',
           addressCountry: 'KE',
         },
-        areaServed: {
-          '@type': 'City',
-          name: 'Nairobi',
-        },
+        areaServed: [
+          { '@type': 'Country', name: 'Kenya' },
+          { '@type': 'Country', name: 'Uganda' },
+          { '@type': 'Country', name: 'Tanzania' },
+          { '@type': 'Country', name: 'Botswana' },
+          { '@type': 'Country', name: 'Namibia' },
+          { '@type': 'Country', name: 'South Africa' },
+        ],
         sameAs: [
           SITE_CONFIG.contact.instagramUrl,
           SITE_CONFIG.contact.tiktokUrl,
@@ -62,7 +66,9 @@ export function getOrganizationSchema() {
   };
 }
 
-export function getBreadcrumbSchema(items: Array<{ name: string; path: string }>) {
+export function getBreadcrumbSchema(
+  items: Array<{ name: string; path: string }>
+) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -79,7 +85,7 @@ export function getFaqSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: FAQS.map((faq) => ({
+    mainEntity: SAFARI_FAQS.map((faq) => ({
       '@type': 'Question',
       name: faq.question,
       acceptedAnswer: {
@@ -90,29 +96,27 @@ export function getFaqSchema() {
   };
 }
 
-export function getTourSchema(tour: TourExperience) {
+export function getSafariSchema(safari: SafariPackage) {
   return {
     '@context': 'https://schema.org',
     '@type': 'TouristTrip',
-    name: tour.name,
-    description: tour.seoDescription,
-    image: `${SITE_CONFIG.url}${tour.heroImage}`,
-    url: `${SITE_CONFIG.url}/tours/${tour.slug}`,
-    touristType: tour.idealFor,
+    name: safari.title,
+    description: safari.seoDescription,
+    image: `${SITE_CONFIG.url}${safari.heroImage}`,
+    url: `${SITE_CONFIG.url}/safaris/${safari.slug}`,
+    touristType: safari.travelStyles.join(', '),
     provider: {
       '@type': 'TravelAgency',
       '@id': `${SITE_CONFIG.url}/#organization`,
       name: SITE_CONFIG.brandName,
       url: SITE_CONFIG.url,
     },
-    offers: PRICING_TIERS.filter(
-      (tier) => tour.pricingTierIds.includes(tier.id) && tier.priceKSh > 0
-    ).map((tier) => ({
+    offers: {
       '@type': 'Offer',
-      name: tier.label,
-      price: tier.priceKSh,
-      priceCurrency: 'KES',
-      url: `${SITE_CONFIG.url}/tours/${tour.slug}`,
-    })),
+      name: `${safari.title} (Per Person Starting Rate)`,
+      price: safari.priceUsdFrom,
+      priceCurrency: 'USD',
+      url: `${SITE_CONFIG.url}/safaris/${safari.slug}`,
+    },
   };
 }

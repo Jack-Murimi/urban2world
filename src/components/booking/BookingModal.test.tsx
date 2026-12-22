@@ -9,8 +9,11 @@ function Harness() {
   const { openBooking } = useBooking();
   return (
     <>
-      <button type="button" onClick={() => openBooking('nairobi-matatu-culture')}>
-        Open booking
+      <button
+        type="button"
+        onClick={() => openBooking('10-days-kenya-complete-safari-package')}
+      >
+        Open safari planner
       </button>
       <BookingModal />
     </>
@@ -30,24 +33,28 @@ describe('BookingModal', () => {
     const user = userEvent.setup();
     renderModal();
 
-    await user.click(screen.getByRole('button', { name: 'Open booking' }));
+    await user.click(
+      screen.getByRole('button', { name: 'Open safari planner' })
+    );
 
     const dialog = screen.getByRole('dialog', {
-      name: 'Plan Your Nairobi Walk',
+      name: 'Plan Your African Safari',
     });
     expect(dialog).toBeVisible();
     expect(dialog).toHaveAttribute('aria-modal', 'true');
     expect(dialog).toHaveFocus();
     expect(document.body.style.overflow).toBe('hidden');
-    expect(screen.getByLabelText(/Choose Your Nairobi Experience/)).toHaveValue(
-      'nairobi-matatu-culture'
-    );
+    expect(
+      screen.getByLabelText(/Starting Itinerary Blueprint/)
+    ).toHaveValue('10-days-kenya-complete-safari-package');
   });
 
   it('closes on Escape and restores scrolling and trigger focus', async () => {
     const user = userEvent.setup();
     renderModal();
-    const trigger = screen.getByRole('button', { name: 'Open booking' });
+    const trigger = screen.getByRole('button', {
+      name: 'Open safari planner',
+    });
 
     await user.click(trigger);
     const dialog = screen.getByRole('dialog');
@@ -64,7 +71,9 @@ describe('BookingModal', () => {
     const user = userEvent.setup();
     renderModal();
 
-    await user.click(screen.getByRole('button', { name: 'Open booking' }));
+    await user.click(
+      screen.getByRole('button', { name: 'Open safari planner' })
+    );
     const dialog = screen.getByRole('dialog');
     fireEvent.click(dialog);
 

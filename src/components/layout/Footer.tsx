@@ -2,19 +2,24 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { buildWhatsAppUrl, SITE_CONFIG } from '@/config/site';
-import { TOUR_EXPERIENCES } from '@/data/tours';
+import { SAFARI_DESTINATIONS, SAFARI_PACKAGES } from '@/data/safaris';
 
 export function Footer() {
   const quickWhatsApp = buildWhatsAppUrl(
-    'Hello Urban 2 World! I would like to ask about booking a Nairobi walking tour.'
+    'Hello Urban 2 World! I would like to request a tailor-made African safari proposal.'
+  );
+
+  const featuredSafaris = SAFARI_PACKAGES.filter((s) => s.featuredOnHome).slice(
+    0,
+    5
   );
 
   return (
     <footer className="border-t border-[#F8F7F4]/10 bg-[#1A1A1A] text-[#F8F7F4]">
       <div className="editorial-container py-20 lg:py-24">
-        <div className="grid gap-14 md:grid-cols-12 lg:gap-12">
+        <div className="grid gap-14 md:grid-cols-12 lg:gap-10">
           {/* Brand Column */}
-          <div className="space-y-6 md:col-span-5">
+          <div className="space-y-6 md:col-span-4">
             <div className="flex items-center gap-3">
               <span
                 aria-hidden="true"
@@ -28,37 +33,56 @@ export function Footer() {
               </p>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-[#F8F7F4]/72">
-              Local-led walking journeys through Nairobi. Architecture, green
-              sanctuaries, living history, and contemporary street art—shared at
-              a human pace.
+              Tailor-made private African safaris and Indian Ocean beach
+              holidays across Kenya, Uganda, Tanzania, Botswana, Namibia, and
+              South Africa.
             </p>
             <p className="type-label text-[#D5BE9B]">
-              Nairobi, Kenya · 1.2884° S, 36.8232° E
+              Based in Nairobi, Kenya · Designing Across Africa
             </p>
           </div>
 
-          {/* Experiences Column */}
-          <div className="space-y-5 md:col-span-3">
+          {/* Destinations Column */}
+          <div className="space-y-5 md:col-span-2">
             <h2 className="type-label font-sans text-[#D5BE9B]">
-              Experiences
+              Destinations
             </h2>
-            <ul className="space-y-3 text-sm">
-              {TOUR_EXPERIENCES.map((tour) => (
-                <li key={tour.slug}>
+            <ul className="space-y-2.5 text-sm">
+              {SAFARI_DESTINATIONS.map((dest) => (
+                <li key={dest.id}>
                   <Link
-                    href={`/tours/${tour.slug}`}
+                    href={`/safaris?destination=${dest.id}`}
                     className="editorial-link text-[#F8F7F4]/85 transition-colors hover:text-[#F8F7F4]"
                   >
-                    {tour.name}
+                    {dest.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Popular Safaris Column */}
+          <div className="space-y-5 md:col-span-3">
+            <h2 className="type-label font-sans text-[#D5BE9B]">
+              Popular Safaris
+            </h2>
+            <ul className="space-y-2.5 text-sm">
+              {featuredSafaris.map((safari) => (
+                <li key={safari.slug}>
+                  <Link
+                    href={`/safaris/${safari.slug}`}
+                    className="editorial-link text-[#F8F7F4]/85 transition-colors hover:text-[#F8F7F4]"
+                  >
+                    {safari.title}
                   </Link>
                 </li>
               ))}
               <li className="pt-1">
                 <Link
-                  href="/tours"
+                  href="/safaris"
                   className="editorial-link text-[#D5BE9B] transition-colors hover:text-[#F8F7F4]"
                 >
-                  <span>View All Experiences</span>
+                  <span>View All 19 Safaris</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </li>
@@ -66,9 +90,9 @@ export function Footer() {
           </div>
 
           {/* Direct Contact Column */}
-          <div className="space-y-5 md:col-span-4">
+          <div className="space-y-5 md:col-span-3">
             <h2 className="type-label font-sans text-[#D5BE9B]">
-              Direct Concierge
+              Safari Concierge
             </h2>
             <ul className="space-y-3 text-sm">
               <li>
@@ -123,8 +147,8 @@ export function Footer() {
         {/* Bottom Hairline Bar */}
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-[#F8F7F4]/12 pt-8 text-xs text-[#F8F7F4]/65 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} {SITE_CONFIG.brandName}. Experience
-            Nairobi Like a Local.
+            © {new Date().getFullYear()} {SITE_CONFIG.brandName}. Tailor-Made
+            African Safaris &amp; Coastal Retreats.
           </p>
           <div className="flex items-center gap-8">
             <Link
@@ -137,7 +161,7 @@ export function Footer() {
               href="/contact"
               className="transition-colors hover:text-[#F8F7F4]"
             >
-              Contact &amp; Inquiries
+              Contact &amp; Proposals
             </Link>
           </div>
         </div>

@@ -1,14 +1,16 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { TOUR_EXPERIENCES } from '../../src/data/tours';
 import { gotoReady } from './helpers';
 
 const routes = [
   '/',
-  '/tours',
+  '/safaris',
   '/about',
   '/contact',
-  ...TOUR_EXPERIENCES.map((tour) => `/tours/${tour.slug}`),
+  '/safaris/18-days-kenya-big-five-spectacle-and-beach',
+  '/safaris/10-days-kenya-complete-safari-package',
+  '/safaris/16-days-uganda-gorilla-trekking-all-pearls',
+  '/safaris/6-days-south-africa-cape-town-whales-and-wines',
 ];
 
 test('all public routes render without duplicate IDs', async ({ page }) => {
@@ -52,11 +54,13 @@ test('non-production origins emit noindex and disallow-all rules', async ({
   );
 });
 
-test('axe WCAG scan: open booking modal', async ({ page }) => {
+test('axe WCAG scan: open safari proposal modal', async ({ page }) => {
   await gotoReady(page, '/');
-  await page.getByRole('button', { name: 'Plan Your Walk', exact: true }).click();
+  await page
+    .getByRole('button', { name: 'Plan Your Safari', exact: true })
+    .click();
   await expect(
-    page.getByRole('dialog', { name: 'Plan Your Nairobi Walk' })
+    page.getByRole('dialog', { name: 'Plan Your African Safari' })
   ).toBeVisible();
 
   const results = await new AxeBuilder({ page })

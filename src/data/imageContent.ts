@@ -1,34 +1,38 @@
 export const IMAGE_CONTENT = {
-  kiccSkyline: {
-    src: '/images/hero-kicc-skyline.jpg',
-    alt: 'Warm evening aerial view of the Nairobi skyline, park lake, and curved rooftop',
+  safariKenyaMara: {
+    src: '/images/safaris/kenya-mara.jpg',
+    alt: 'Elephants and zebras crossing golden sunlit Kenyan savannah with snow-capped Mount Kilimanjaro in the distance',
   },
-  uhuruPark: {
-    src: '/images/uhuru-park.jpg',
-    alt: 'Park landscape with trees, lake, and Nairobi city towers at sunset',
+  safariKenyaCoast: {
+    src: '/images/safaris/kenya-coast.jpg',
+    alt: 'Curving white sand shoreline of Diani Beach with swaying palms and a traditional wooden dhow on turquoise Indian Ocean waters',
   },
-  heritageMonuments: {
-    src: '/images/heritage-monuments.jpg',
-    alt: 'Historic stone building and bronze statue beside a palm-lined pedestrian street in Nairobi',
+  safariKenyaSamburu: {
+    src: '/images/safaris/kenya-samburu.jpg',
+    alt: 'Two reticulated giraffes beneath acacia trees overlooking sunlit Samburu savannah hills in Kenya',
   },
-  railway: {
-    src: '/images/railway-heritage.jpg',
-    alt: 'Steam locomotive beside a covered brick railway platform in warm morning light',
+  safariUgandaGorilla: {
+    src: '/images/safaris/uganda-gorilla.jpg',
+    alt: 'Mountain gorilla family resting peacefully amid emerald ferns and morning light in Bwindi Impenetrable Forest, Uganda',
   },
-  localGuide: {
-    src: '/images/local-guide-experience.jpg',
-    alt: 'Local guide walking with four travelers beside a historic stone building and trees',
+  safariTanzaniaSerengeti: {
+    src: '/images/safaris/tanzania-serengeti.jpg',
+    alt: 'Two male lions resting on a sunlit granite kopje overlooking golden Serengeti plains in Tanzania',
   },
-  museum: {
-    src: '/images/museum-gallery.jpg',
-    alt: 'Gallery interior with wooden sculptures, woven wall hangings, paintings, and display cases',
+  safariBotswanaOkavango: {
+    src: '/images/safaris/botswana-okavango.jpg',
+    alt: 'Golden-hour aerial view of winding waterways and emerald reed islands across Botswana’s Okavango Delta',
   },
-  matatu: {
-    src: '/images/matatu-culture.jpg',
-    alt: 'Brightly patterned matatu minibus on a tree-lined Nairobi street',
+  safariNamibiaSossusvlei: {
+    src: '/images/safaris/namibia-sossusvlei.jpg',
+    alt: 'Sculptural apricot sand dunes rising behind ancient camelthorn trees across the white clay pan of Deadvlei, Namibia',
   },
-  social: {
-    src: '/images/og-urban2world.jpg',
-    alt: 'Warm evening aerial view of a Nairobi city tower, surrounding skyline, and park lake',
+  safariSouthAfricaCape: {
+    src: '/images/safaris/south-africa-cape.jpg',
+    alt: 'Sunlit coastal vineyards and dramatic mountain cliffs meeting the ocean along South Africa’s Western Cape',
+  },
+  safariLuxuryLodge: {
+    src: '/images/safaris/luxury-lodge.jpg',
+    alt: 'Lantern-lit luxury safari canvas tented suite with teak wooden deck overlooking acacia savannah at dusk',
   },
 } as const;

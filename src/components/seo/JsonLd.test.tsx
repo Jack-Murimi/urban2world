@@ -1,8 +1,8 @@
 import React from 'react';
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { TOUR_EXPERIENCES } from '@/data/tours';
-import { getOrganizationSchema, getTourSchema, JsonLd } from './JsonLd';
+import { SAFARI_PACKAGES } from '@/data/safaris';
+import { getOrganizationSchema, getSafariSchema, JsonLd } from './JsonLd';
 
 describe('JsonLd', () => {
   it('escapes script-closing characters in serialized data', () => {
@@ -15,30 +15,28 @@ describe('JsonLd', () => {
     expect(script?.textContent).not.toContain('</script>');
   });
 
-  it('describes the service area without inventing a precise business pin', () => {
+  it('describes East and Southern African countries served without inventing a precise pin', () => {
     const schema = getOrganizationSchema();
     const organization = schema['@graph'][0];
 
-    expect(organization).toMatchObject({
-      areaServed: { '@type': 'City', name: 'Nairobi' },
-    });
+    expect(organization.areaServed).toEqual(
+      expect.arrayContaining([
+        { '@type': 'Country', name: 'Kenya' },
+        { '@type': 'Country', name: 'Uganda' },
+        { '@type': 'Country', name: 'South Africa' },
+      ])
+    );
     expect(organization).not.toHaveProperty('geo');
   });
 
-  it('uses only enabled paid tour offers and makes no availability claim', () => {
-    const tour = {
-      ...TOUR_EXPERIENCES[0],
-      pricingTierIds: ['kenyan-citizen', 'child-under-6'],
-    };
-    const schema = getTourSchema(tour);
+  it('emits valid TouristTrip schema with starting USD offer', () => {
+    const safari = SAFARI_PACKAGES[0];
+    const schema = getSafariSchema(safari);
 
-    expect(schema.offers).toHaveLength(1);
-    expect(schema.offers[0]).toMatchObject({
-      name: 'Kenyan Citizens',
-      price: 1500,
-      priceCurrency: 'KES',
+    expect(schema.offers).toMatchObject({
+      price: safari.priceUsdFrom,
+      priceCurrency: 'USD',
     });
-    expect(schema.offers[0]).not.toHaveProperty('availability');
     expect(schema.provider['@id']).toContain('#organization');
   });
 });

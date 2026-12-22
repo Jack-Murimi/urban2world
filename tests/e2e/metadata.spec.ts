@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { gotoReady } from './helpers';
 
-test('tour Open Graph and Twitter metadata describe the same tour', async ({
+test('safari Open Graph and Twitter metadata describe the same itinerary', async ({
   page,
 }) => {
-  await gotoReady(page, '/tours/nairobi-heritage-walking-tour');
+  await gotoReady(page, '/safaris/10-days-kenya-complete-safari-package');
 
   const openGraphTitle = await page
     .locator('meta[property="og:title"]')
@@ -16,7 +16,7 @@ test('tour Open Graph and Twitter metadata describe the same tour', async ({
     .locator('meta[property="og:image"]')
     .getAttribute('content');
 
-  expect(openGraphTitle).toContain('Nairobi Heritage Walking Tour');
+  expect(openGraphTitle).toContain('10 Days Kenya');
   await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute(
     'content',
     openGraphTitle ?? ''
@@ -30,6 +30,8 @@ test('tour Open Graph and Twitter metadata describe the same tour', async ({
   );
   await expect(page.locator('meta[name="twitter:image:alt"]')).toHaveAttribute(
     'content',
-    await page.locator('meta[property="og:image:alt"]').getAttribute('content') ?? ''
+    (await page
+      .locator('meta[property="og:image:alt"]')
+      .getAttribute('content')) ?? ''
   );
 });

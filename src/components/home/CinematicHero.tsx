@@ -20,28 +20,28 @@ interface HeroSlide {
 
 const HERO_SLIDES: HeroSlide[] = [
   {
-    id: 'kicc-skyline',
-    src: IMAGE_CONTENT.kiccSkyline.src,
-    alt: IMAGE_CONTENT.kiccSkyline.alt,
-    location: 'KICC Rooftop · Nairobi, Kenya',
-    coordinates: '1.2884° S, 36.8232° E',
-    caption: 'Twenty-eight floors above the capital at dusk',
+    id: 'kenya-savannah',
+    src: IMAGE_CONTENT.safariKenyaMara.src,
+    alt: IMAGE_CONTENT.safariKenyaMara.alt,
+    location: 'Amboseli & Masai Mara · Kenya',
+    coordinates: '2.6527° S, 37.2606° E',
+    caption: 'Elephants beneath Mount Kilimanjaro at golden hour',
   },
   {
-    id: 'uhuru-park',
-    src: IMAGE_CONTENT.uhuruPark.src,
-    alt: IMAGE_CONTENT.uhuruPark.alt,
-    location: 'Uhuru Park · Nairobi, Kenya',
-    coordinates: '1.2903° S, 36.8165° E',
-    caption: 'Acacia canopy and still water beside the skyline',
+    id: 'uganda-bwindi',
+    src: IMAGE_CONTENT.safariUgandaGorilla.src,
+    alt: IMAGE_CONTENT.safariUgandaGorilla.alt,
+    location: 'Bwindi Impenetrable Forest · Uganda',
+    coordinates: '1.0500° S, 29.6167° E',
+    caption: 'Quiet morning light among wild mountain gorillas',
   },
   {
-    id: 'heritage-avenue',
-    src: IMAGE_CONTENT.heritageMonuments.src,
-    alt: IMAGE_CONTENT.heritageMonuments.alt,
-    location: 'Kenyatta Avenue · Nairobi, Kenya',
-    coordinates: '1.2845° S, 36.8195° E',
-    caption: 'Cut stone, palms, and a century of living memory',
+    id: 'kenya-diani',
+    src: IMAGE_CONTENT.safariKenyaCoast.src,
+    alt: IMAGE_CONTENT.safariKenyaCoast.alt,
+    location: 'Diani Beach · Indian Ocean, Kenya',
+    coordinates: '4.3167° S, 39.5667° E',
+    caption: 'Powder-white coral shores after days in the wild',
   },
 ];
 
@@ -74,12 +74,12 @@ export function CinematicHero() {
 
   return (
     <section
-      aria-label="Urban 2 World Nairobi showcase"
+      aria-label="Urban 2 World African Safari showcase"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#1A1A1A] text-[#F8F7F4]"
     >
-      {/* Full-bleed cross-fading cinematic photography */}
+      {/* Full-bleed cross-fading safari photography */}
       <div className="pointer-events-none absolute inset-0">
         <AnimatePresence mode="sync" initial={false}>
           <motion.div
@@ -119,10 +119,7 @@ export function CinematicHero() {
           {/* Left editorial headline & CTAs */}
           <div className="space-y-7 lg:col-span-8">
             <div className="flex flex-wrap items-center gap-3 text-[#D5BE9B]">
-              <span
-                aria-hidden="true"
-                className="h-[1px] w-8 bg-[#B89B72]"
-              />
+              <span aria-hidden="true" className="h-[1px] w-8 bg-[#B89B72]" />
               <p className="type-label" aria-live="polite">
                 {activeSlide.location}
               </p>
@@ -133,20 +130,20 @@ export function CinematicHero() {
             </h1>
 
             <p className="max-w-xl text-base leading-relaxed text-[#F8F7F4]/86 sm:text-lg">
-              Discover extraordinary destinations, unforgettable experiences,
-              and Nairobi’s living story—walked unhurried beside a local
-              storyteller.
+              Tailor-made private African safaris, iconic national parks, and
+              Indian Ocean beach escapes—crafted around your dates, pace, and
+              comfort tier.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
-                href="#experiences"
+                href="/safaris"
                 className="inline-flex items-center justify-center rounded-[4px] bg-[#F8F7F4] px-7 py-3.5 text-[0.78rem] font-medium tracking-[0.14em] uppercase text-[#1A1A1A] transition-all duration-400 hover:bg-[#E8E2D8]"
               >
-                Explore Destinations
+                Explore Safaris
               </Link>
 
-              <BookButton label="Plan Your Walk" variant="secondary" />
+              <BookButton label="Plan Your Safari" variant="secondary" />
 
               <Link
                 href="/about"
@@ -168,12 +165,15 @@ export function CinematicHero() {
             </div>
 
             <div className="flex w-full items-center justify-between gap-5 lg:w-auto lg:justify-end">
-              {/* Minimal slide counter */}
               <div className="flex items-center gap-3">
                 <span className="font-mono-num text-xs tracking-[0.18em] text-[#F8F7F4]">
                   {String(activeIndex + 1).padStart(2, '0')}
                 </span>
-                <div className="flex items-center gap-1.5" role="tablist" aria-label="Featured Nairobi scenes">
+                <div
+                  className="flex items-center gap-1.5"
+                  role="tablist"
+                  aria-label="Featured African safari scenes"
+                >
                   {HERO_SLIDES.map((slide, index) => {
                     const isCurrent = index === activeIndex;
                     return (
@@ -202,7 +202,6 @@ export function CinematicHero() {
                 </span>
               </div>
 
-              {/* Subtle arrows */}
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -210,7 +209,11 @@ export function CinematicHero() {
                   aria-label="Previous destination scene"
                   className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[4px] border border-[#F8F7F4]/25 text-[#F8F7F4]/85 transition-colors hover:border-[#F8F7F4] hover:text-[#F8F7F4]"
                 >
-                  <ChevronLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                  <ChevronLeft
+                    className="h-4 w-4"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
                 </button>
                 <button
                   type="button"
@@ -218,7 +221,11 @@ export function CinematicHero() {
                   aria-label="Next destination scene"
                   className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[4px] border border-[#F8F7F4]/25 text-[#F8F7F4]/85 transition-colors hover:border-[#F8F7F4] hover:text-[#F8F7F4]"
                 >
-                  <ChevronRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                  <ChevronRight
+                    className="h-4 w-4"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
                 </button>
               </div>
             </div>
@@ -228,11 +235,13 @@ export function CinematicHero() {
 
       {/* Minimal Scroll Indicator */}
       <a
-        href="#philosophy"
-        aria-label="Scroll to discover Nairobi"
+        href="#safari-studio"
+        aria-label="Scroll to tailor-made safari studio"
         className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[#F8F7F4]/70 transition-colors hover:text-[#F8F7F4] lg:flex"
       >
-        <span className="text-[0.62rem] tracking-[0.26em] uppercase">Scroll</span>
+        <span className="text-[0.62rem] tracking-[0.26em] uppercase">
+          Scroll
+        </span>
         <span className="relative h-8 w-[1px] overflow-hidden bg-[#F8F7F4]/25">
           <span className="animate-scroll-line absolute inset-x-0 top-0 h-full bg-[#B89B72]" />
         </span>

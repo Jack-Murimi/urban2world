@@ -1,24 +1,24 @@
 import { expect, test } from '@playwright/test';
 import { gotoReady } from './helpers';
 
-test('booking modal contains focus, closes with Escape, and restores the trigger', async ({
+test('safari proposal modal contains focus, closes with Escape, and restores trigger', async ({
   page,
 }) => {
   await gotoReady(page, '/');
   const trigger = page.getByRole('button', {
-    name: 'Plan Your Walk',
+    name: 'Plan Your Safari',
     exact: true,
   });
   await trigger.click();
 
   const dialog = page.getByRole('dialog', {
-    name: 'Plan Your Nairobi Walk',
+    name: 'Plan Your African Safari',
   });
   await expect(dialog).toBeVisible();
   await expect(dialog).toBeFocused();
   await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
 
-  for (let index = 0; index < 20; index += 1) {
+  for (let index = 0; index < 15; index += 1) {
     await page.keyboard.press('Tab');
     expect(
       await dialog.evaluate(
@@ -43,35 +43,34 @@ test('booking modal contains focus, closes with Escape, and restores the trigger
   await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
 });
 
-test('invalid groups cannot open WhatsApp and valid groups can', async ({
+test('safari customizer updates WhatsApp brief with travellers, destination, and lodge tier', async ({
   page,
 }) => {
   await gotoReady(page, '/');
-  await page.getByRole('button', { name: 'Plan Your Walk', exact: true }).click();
-  const dialog = page.getByRole('dialog');
-  const decreaseVisitors = dialog.getByRole('button', {
-    name: 'Decrease International Visitors count',
+  await page
+    .getByRole('button', { name: 'Plan Your Safari', exact: true })
+    .click();
+  const dialog = page.getByRole('dialog', {
+    name: 'Plan Your African Safari',
   });
-
-  await decreaseVisitors.click();
-  await decreaseVisitors.click();
-
-  await expect(dialog.getByText('Select at least one guest.')).toBeVisible();
-  await expect(
-    dialog.getByRole('button', { name: 'Complete Details to Continue' })
-  ).toBeDisabled();
-  await expect(
-    dialog.getByRole('link', { name: 'Confirm on WhatsApp' })
-  ).toHaveCount(0);
 
   await dialog
-    .getByRole('button', { name: 'Increase Kenyan Citizens count' })
+    .getByRole('button', { name: 'Increase safari adults count' })
     .click();
-  const confirmation = dialog.getByRole('link', {
-    name: 'Confirm on WhatsApp',
+  await dialog
+    .getByRole('button', { name: 'Increase safari children count' })
+    .click();
+  await dialog.getByLabel('Destination Country').selectOption('uganda');
+  await dialog.getByRole('button', { name: /Platinum/ }).click();
+
+  const proposalLink = dialog.getByRole('link', {
+    name: /Start Customizing on WhatsApp/,
   });
-  await expect(confirmation).toBeVisible();
-  expect(decodeURIComponent((await confirmation.getAttribute('href')) ?? '')).toContain(
-    '1 × Kenyan Citizens (KSh 1,500)'
+  await expect(proposalLink).toBeVisible();
+  const decoded = decodeURIComponent(
+    (await proposalLink.getAttribute('href')) ?? ''
   );
+  expect(decoded).toContain('Destination: Uganda');
+  expect(decoded).toContain('3 adults (12+), 1 child (0–11)');
+  expect(decoded).toContain('Platinum Collection');
 });

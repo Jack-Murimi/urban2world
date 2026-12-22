@@ -6,52 +6,30 @@ import { BookButton } from '@/components/booking/BookButton';
 import { Reveal } from '@/components/motion/Reveal';
 import { ParallaxFrame } from '@/components/motion/ParallaxFrame';
 import { IMAGE_CONTENT } from '@/data/imageContent';
+import { SAFARI_PROMISES } from '@/data/safaris';
 import { getBreadcrumbSchema, JsonLd } from '@/components/seo/JsonLd';
 import { getSocialMetadata } from '@/lib/socialMetadata';
 
 export const metadata: Metadata = {
-  title: 'Our Story & Local Nairobi Guides',
+  title: 'Our Story & African Safari Specialists',
   description:
-    'Meet Urban 2 World: why we guide travelers on foot through Nairobi’s skyline, parks, freedom monuments, museums, and matatu culture with local context.',
+    'Meet Urban 2 World: Nairobi-based African safari specialists designing private, tailor-made wildlife and beach journeys across East and Southern Africa.',
   alternates: {
     canonical: '/about',
   },
   ...getSocialMetadata({
     title: 'Our Story | Urban 2 World',
     description:
-      'Discover why Urban 2 World exists: turning Nairobi from a quick layover into the emotional highlight of your Kenya journey.',
+      'Discover how Urban 2 World crafts private, custom-paced African safaris across Kenya, Uganda, Tanzania, Botswana, Namibia, and South Africa.',
     path: '/about',
     image: {
-      url: IMAGE_CONTENT.localGuide.src,
+      url: IMAGE_CONTENT.safariKenyaSamburu.src,
       width: 1152,
       height: 864,
-      alt: IMAGE_CONTENT.localGuide.alt,
+      alt: IMAGE_CONTENT.safariKenyaSamburu.alt,
     },
   }),
 };
-
-const PRINCIPLES = [
-  {
-    title: 'Daylight Route Planning',
-    description:
-      'Every walking path and matatu route is planned for daylight hours, with your guide briefing you on street crossings, stops, and pacing before departure.',
-  },
-  {
-    title: 'Storytelling Over Lectures',
-    description:
-      'We connect 1899 railway beginnings, Wangari Maathai’s stand for Uhuru Park, and contemporary street culture into one human narrative.',
-  },
-  {
-    title: 'Honest, Upfront Clarity',
-    description:
-      'Transparent KSh rates for Kenyan citizens, students, and international visitors—with clear guidance on separate venue tickets before you confirm.',
-  },
-  {
-    title: 'Memories Carried Home',
-    description:
-      'Unhurried photography pauses across KICC, historic stone avenues, and galleries so you return home with lived perspective—not glass-window glimpses.',
-  },
-];
 
 export default function AboutPage() {
   return (
@@ -73,21 +51,21 @@ export default function AboutPage() {
                 <p className="type-label">Our Philosophy · Urban 2 World</p>
               </div>
               <h1 className="type-hero text-[#F8F7F4]">
-                Nairobi is not a layover.
+                Private safaris designed from Africa, with care.
               </h1>
               <p className="text-base leading-relaxed text-[#F8F7F4]/80 sm:text-lg">
-                Too many travelers touch down in Kenya’s capital and hurry
-                straight out of the city without ever feeling its streets,
-                architecture, or warmth. Urban 2 World exists to change that
-                from your very first step.
+                Rooted in Nairobi, Urban 2 World designs private, unhurried
+                safaris and coastal retreats across Kenya, Uganda, Tanzania,
+                Botswana, Namibia, and South Africa—pairing authentic bush
+                expertise with transparent seasonal pricing.
               </p>
               <div className="flex flex-wrap items-center gap-5 pt-2">
-                <BookButton label="Walk With Our Guides" variant="ivory" />
+                <BookButton label="Request Travel Proposal" variant="ivory" />
                 <Link
-                  href="/tours"
+                  href="/safaris"
                   className="editorial-link text-[0.78rem] font-medium tracking-[0.14em] uppercase text-[#F8F7F4]/90 hover:text-[#D5BE9B]"
                 >
-                  <span>Explore All Experiences</span>
+                  <span>Browse All 19 Safaris</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
@@ -96,8 +74,8 @@ export default function AboutPage() {
             <div className="lg:col-span-6">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-[#262523]">
                 <Image
-                  src={IMAGE_CONTENT.localGuide.src}
-                  alt={IMAGE_CONTENT.localGuide.alt}
+                  src={IMAGE_CONTENT.safariKenyaSamburu.src}
+                  alt={IMAGE_CONTENT.safariKenyaSamburu.alt}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 48vw"
@@ -109,26 +87,26 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Guiding Principles — Editorial Columns */}
+      {/* Guiding Principles */}
       <section className="section-space bg-[#F8F7F4] text-[#1A1A1A]">
         <div className="editorial-container">
           <Reveal className="max-w-2xl space-y-4">
             <div className="flex items-center gap-3 text-[#7A5F3A]">
               <span aria-hidden="true" className="h-[1px] w-7 bg-[#B89B72]" />
-              <p className="type-label">How We Guide</p>
+              <p className="type-label">Why Travel With Us</p>
             </div>
             <h2 className="type-display text-[#1A1A1A]">
-              Human, unhurried, and grounded in local care.
+              Private vehicles, local guides, and complete peace of mind.
             </h2>
             <p className="text-base leading-relaxed text-[#595651]">
-              Our walks pair Kenyan hospitality with thoughtful daylight
-              navigation so every guest feels oriented, safe, and genuinely
-              welcomed.
+              On a private safari, your schedule belongs to you—linger beside a
+              lion pride at sunrise, choose the lodges that suit your style, and
+              let our team handle every permit, transfer, and bush flight.
             </p>
           </Reveal>
 
           <div className="mt-16 grid gap-10 border-t border-[#E8E2D8] pt-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-12">
-            {PRINCIPLES.map((item, index) => (
+            {SAFARI_PROMISES.map((item, index) => (
               <Reveal key={item.title} delay={index * 0.06} className="space-y-4">
                 <span className="font-mono-num text-xs tracking-[0.2em] text-[#7A5F3A]">
                   {String(index + 1).padStart(2, '0')}
@@ -150,8 +128,8 @@ export default function AboutPage() {
             <Reveal className="space-y-4 lg:col-span-7">
               <ParallaxFrame className="aspect-[16/10] w-full rounded-[4px] bg-[#1A1A1A]">
                 <Image
-                  src={IMAGE_CONTENT.railway.src}
-                  alt={IMAGE_CONTENT.railway.alt}
+                  src={IMAGE_CONTENT.safariBotswanaOkavango.src}
+                  alt={IMAGE_CONTENT.safariBotswanaOkavango.alt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 56vw"
                   className="object-cover"
@@ -159,15 +137,15 @@ export default function AboutPage() {
                 />
               </ParallaxFrame>
               <p className="text-xs text-[#595651]">
-                Old Nairobi Railway heritage — where the capital began in 1899.
+                Okavango Delta, Botswana — fly-in waterways and secluded camps.
               </p>
             </Reveal>
 
             <Reveal delay={0.1} className="space-y-4 lg:col-span-5">
               <ParallaxFrame className="aspect-[4/4.6] w-full rounded-[4px] bg-[#1A1A1A]">
                 <Image
-                  src={IMAGE_CONTENT.museum.src}
-                  alt={IMAGE_CONTENT.museum.alt}
+                  src={IMAGE_CONTENT.safariNamibiaSossusvlei.src}
+                  alt={IMAGE_CONTENT.safariNamibiaSossusvlei.alt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
@@ -175,7 +153,7 @@ export default function AboutPage() {
                 />
               </ParallaxFrame>
               <p className="text-xs text-[#595651]">
-                Nairobi Gallery &amp; National Museum — Kenya’s creative archive.
+                Deadvlei &amp; Sossusvlei, Namibia — sculptural dunes at dawn.
               </p>
             </Reveal>
           </div>

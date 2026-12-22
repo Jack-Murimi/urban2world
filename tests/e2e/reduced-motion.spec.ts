@@ -35,26 +35,18 @@ test('reveal content becomes visible with and without reduced motion', async ({
   }
 });
 
-test('reduced-motion route selection redraws the canvas and active panel', async ({
+test('safari catalog filtering works cleanly under reduced motion', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await gotoReady(page, '/tours');
+  await gotoReady(page, '/safaris');
 
-  const uhuruTab = page.getByRole('tab', { name: /Uhuru Park/ });
-  await uhuruTab.scrollIntoViewIfNeeded();
-  const canvas = page.locator('canvas');
-  await expect(canvas).toBeVisible();
-  await page.waitForTimeout(250);
-  const before = await canvas.screenshot();
-
-  await uhuruTab.click();
-  await expect(uhuruTab).toHaveAttribute('aria-selected', 'true');
-  await expect(page.getByRole('tabpanel')).toContainText(
-    'Uhuru Park Sanctuary'
-  );
-  await page.waitForTimeout(100);
-  const after = await canvas.screenshot();
-
-  expect(before.equals(after)).toBe(false);
+  const catalog = page.locator('#browse-safaris');
+  await catalog.getByRole('button', { name: /South Africa/ }).click();
+  await expect(
+    catalog.getByText('6 Days South Africa: Cape Town, Whales & Wines')
+  ).toBeVisible();
+  await expect(
+    catalog.getByText('18 Days Kenya: Big Five Spectacle & Beach')
+  ).toHaveCount(0);
 });

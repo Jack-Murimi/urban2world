@@ -74,7 +74,7 @@ const siteUrl = resolveSiteUrl();
 export const SITE_CONFIG = {
   brandName: 'Urban 2 World',
   shortName: 'Urban 2 World',
-  tagline: 'Experience Nairobi Like a Local',
+  tagline: 'Tailor-Made African Safaris & Coastal Retreats',
   url: siteUrl,
   isIndexable: resolveIsIndexable(siteUrl),
   locale: 'en_US',
@@ -83,8 +83,6 @@ export const SITE_CONFIG = {
   contact: {
     phoneDisplay: '+254 184 603 330',
     phoneHref: 'tel:+254184603330',
-    // Verify this destination before every release. The legacy Google Site used
-    // different display and CTA numbers, so a typo here can lose every booking.
     whatsappNumber: '254184603330',
     email: 'Urban2World@gmail.com',
     emailHref: 'mailto:Urban2World@gmail.com',
@@ -93,10 +91,10 @@ export const SITE_CONFIG = {
     tiktokHandle: '@urban2world',
     tiktokUrl: 'https://tiktok.com/@urban2world',
   },
-  defaultOgImage: IMAGE_CONTENT.social.src,
-  defaultOgImageWidth: 1344,
-  defaultOgImageHeight: 756,
-  defaultOgImageAlt: IMAGE_CONTENT.social.alt,
+  defaultOgImage: IMAGE_CONTENT.safariKenyaMara.src,
+  defaultOgImageWidth: 1152,
+  defaultOgImageHeight: 864,
+  defaultOgImageAlt: IMAGE_CONTENT.safariKenyaMara.alt,
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {

@@ -31,7 +31,7 @@ export function FloatingWhatsAppBar() {
           strokeWidth={1.75}
           aria-hidden="true"
         />
-        <span>Plan My Nairobi Walk</span>
+        <span>Plan My Safari</span>
       </button>
     </div>
   );

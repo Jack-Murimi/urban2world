@@ -3,10 +3,14 @@
 import React, { useId, useState } from 'react';
 import { Minus, Plus } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import type { FaqItem } from '@/data/tours';
 import { usePrefersReducedMotion } from '@/lib/useMediaQuery';
 
-export function FaqAccordion({ items }: { items: FaqItem[] }) {
+export interface AccordionFaqItem {
+  question: string;
+  answer: string;
+}
+
+export function FaqAccordion({ items }: { items: AccordionFaqItem[] }) {
   const idPrefix = `faq-${useId()}`;
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const prefersReduced = usePrefersReducedMotion();

@@ -10,7 +10,8 @@ import { useBooking } from '@/components/booking/BookingContext';
 import { usePrefersReducedMotion } from '@/lib/useMediaQuery';
 
 const NAV_ITEMS = [
-  { href: '/tours', label: 'Experiences' },
+  { href: '/safaris', label: 'Safaris' },
+  { href: '/#destinations', label: 'Destinations' },
   { href: '/about', label: 'Our Story' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -44,7 +45,7 @@ export function Navbar() {
 
   const solidHeader = scrolled || mobileOpen;
   const directWhatsApp = buildWhatsAppUrl(
-    'Hello Urban 2 World! I would like to inquire about a Nairobi walking experience.'
+    'Hello Urban 2 World! I would like to request a tailor-made African safari proposal.'
   );
 
   return (
@@ -68,15 +69,19 @@ export function Navbar() {
               solidHeader ? 'bg-[#B89B72]' : 'bg-[#D5BE9B]'
             }`}
           />
-          <span className="font-serif text-[1.2rem] font-medium tracking-[0.16em] uppercase [font-variant-numeric:lining-nums] sm:text-[1.32rem]">
+          <span className="whitespace-nowrap font-serif text-[1.02rem] font-medium tracking-[0.12em] uppercase [font-variant-numeric:lining-nums] sm:text-[1.32rem] sm:tracking-[0.16em]">
             {SITE_CONFIG.brandName}
           </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav aria-label="Main navigation" className="hidden items-center gap-10 md:flex">
+        <nav
+          aria-label="Main navigation"
+          className="hidden items-center gap-9 md:flex"
+        >
           {NAV_ITEMS.map((item) => {
-            const active = pathname.startsWith(item.href);
+            const active =
+              !item.href.includes('#') && pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}
@@ -100,37 +105,39 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => openBooking()}
-            className={`cursor-pointer rounded-[4px] px-5 py-2.5 text-[0.78rem] font-medium tracking-[0.12em] uppercase transition-all duration-400 ${
+            className={`cursor-pointer whitespace-nowrap rounded-[4px] px-5 py-2.5 text-[0.78rem] font-medium tracking-[0.12em] uppercase transition-all duration-400 ${
               solidHeader
                 ? 'bg-[#183D35] text-[#F8F7F4] hover:bg-[#112B25]'
                 : 'border border-[#F8F7F4]/60 bg-[#F8F7F4]/10 text-[#F8F7F4] backdrop-blur-xs hover:border-[#F8F7F4] hover:bg-[#F8F7F4] hover:text-[#1A1A1A]'
             }`}
           >
-            Book on WhatsApp
+            Plan My Trip
           </button>
         </nav>
 
         {/* Mobile Actions */}
-        <div className="flex items-center gap-2.5 md:hidden">
+        <div className="flex shrink-0 items-center gap-2 md:hidden">
           <button
             type="button"
             onClick={() => {
               setMobileOpen(false);
               openBooking();
             }}
-            className={`cursor-pointer rounded-[4px] px-3.5 py-2 text-[0.7rem] font-medium tracking-[0.12em] uppercase transition-colors duration-300 ${
+            className={`cursor-pointer whitespace-nowrap rounded-[4px] px-3 py-2 text-[0.68rem] font-medium tracking-[0.1em] uppercase transition-colors duration-300 ${
               solidHeader
                 ? 'bg-[#183D35] text-[#F8F7F4]'
                 : 'border border-[#F8F7F4]/60 bg-[#1A1A1A]/35 text-[#F8F7F4] backdrop-blur-xs'
             }`}
           >
-            Inquire
+            Plan Trip
           </button>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={
+              mobileOpen ? 'Close navigation menu' : 'Open navigation menu'
+            }
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-[4px] border transition-colors duration-300 ${
@@ -172,11 +179,15 @@ export function Navbar() {
                     }`}
                   >
                     <span>Home</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#7A5F3A]" aria-hidden="true" />
+                    <ArrowUpRight
+                      className="h-4 w-4 text-[#7A5F3A]"
+                      aria-hidden="true"
+                    />
                   </Link>
                 </li>
                 {NAV_ITEMS.map((item) => {
-                  const active = pathname.startsWith(item.href);
+                  const active =
+                    !item.href.includes('#') && pathname.startsWith(item.href);
                   return (
                     <li key={item.href}>
                       <Link
@@ -188,7 +199,10 @@ export function Navbar() {
                         }`}
                       >
                         <span>{item.label}</span>
-                        <ArrowUpRight className="h-4 w-4 text-[#7A5F3A]" aria-hidden="true" />
+                        <ArrowUpRight
+                          className="h-4 w-4 text-[#7A5F3A]"
+                          aria-hidden="true"
+                        />
                       </Link>
                     </li>
                   );
@@ -204,10 +218,10 @@ export function Navbar() {
                   }}
                   className="w-full cursor-pointer rounded-[4px] bg-[#183D35] px-5 py-3.5 text-xs font-medium tracking-[0.14em] uppercase text-[#F8F7F4] transition-colors hover:bg-[#112B25]"
                 >
-                  Reserve a Walk
+                  Request Free Safari Proposal
                 </button>
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#595651]">
-                  <span>Nairobi, Kenya</span>
+                  <span>Nairobi, Kenya · Africa Specialists</span>
                   <a
                     href={directWhatsApp}
                     target="_blank"

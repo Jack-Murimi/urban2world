@@ -1,29 +1,29 @@
 import type { Metadata } from 'next';
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { buildWhatsAppUrl, SITE_CONFIG } from '@/config/site';
-import { FAQS } from '@/data/tours';
-import { PricingEstimator } from '@/components/booking/PricingEstimator';
+import { SAFARI_FAQS } from '@/data/safaris';
+import { SafariTripCustomizer } from '@/components/safaris/SafariTripCustomizer';
 import { FaqAccordion } from '@/components/tours/FaqAccordion';
 import { getBreadcrumbSchema, getFaqSchema, JsonLd } from '@/components/seo/JsonLd';
 import { getSocialMetadata } from '@/lib/socialMetadata';
 
 export const metadata: Metadata = {
-  title: 'Book Your Nairobi Walk & Contact Us',
-  description: `Book your Urban 2 World Nairobi tour directly on WhatsApp (${SITE_CONFIG.contact.phoneDisplay}) or email ${SITE_CONFIG.contact.email}. Build your group estimate in KSh instantly.`,
+  title: 'Request a Safari Proposal & Contact Us',
+  description: `Connect with Urban 2 World on WhatsApp (${SITE_CONFIG.contact.phoneDisplay}) or email ${SITE_CONFIG.contact.email} for a free, tailor-made African safari proposal.`,
   alternates: {
     canonical: '/contact',
   },
   ...getSocialMetadata({
-    title: 'Book & Contact | Urban 2 World',
+    title: 'Contact & Safari Proposals | Urban 2 World',
     description:
-      'Connect with Urban 2 World on WhatsApp, phone, email, Instagram, or TikTok to schedule your Nairobi walking tour.',
+      'Request a custom African safari proposal or speak directly with our specialists on WhatsApp, phone, or email.',
     path: '/contact',
   }),
 };
 
 export default function ContactPage() {
   const directWhatsApp = buildWhatsAppUrl(
-    'Hello Urban 2 World! I have a question about booking a Nairobi tour.'
+    'Hello Urban 2 World! I would like to ask about planning an African safari.'
   );
 
   return (
@@ -42,15 +42,15 @@ export default function ContactPage() {
           <div className="max-w-3xl space-y-6">
             <div className="flex items-center gap-3 text-[#D5BE9B]">
               <span aria-hidden="true" className="h-[1px] w-7 bg-[#B89B72]" />
-              <p className="type-label">Direct Connection With Your Guide</p>
+              <p className="type-label">Direct Safari Concierge</p>
             </div>
             <h1 className="type-hero text-[#F8F7F4]">
-              Plan your walk or ask anything.
+              Plan your safari or ask us anything.
             </h1>
             <p className="max-w-2xl text-base leading-relaxed text-[#F8F7F4]/80 sm:text-lg">
-              Use the instant rate studio below or write to us directly. Your
-              place and meeting pin are confirmed personally once your guide
-              replies.
+              Build your custom proposal brief below or write to us directly on
+              WhatsApp. Every quote is free, transparent, and crafted around
+              your dates and comfort preferences.
             </p>
           </div>
 
@@ -149,23 +149,23 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Booking Studio */}
+      {/* Safari Proposal Studio */}
       <section className="section-space-compact bg-[#F8F7F4] text-[#1A1A1A]">
         <div className="editorial-container">
           <div className="mb-12 max-w-2xl space-y-4">
             <div className="flex items-center gap-3 text-[#7A5F3A]">
               <span aria-hidden="true" className="h-[1px] w-7 bg-[#B89B72]" />
-              <p className="type-label">Request Studio</p>
+              <p className="type-label">Proposal Studio</p>
             </div>
             <h2 className="type-display text-[#1A1A1A]">
-              Build your tour request.
+              Build your custom safari brief.
             </h2>
             <p className="text-sm leading-relaxed text-[#595651]">
-              Select your experience, guest mix, and preferred window—then send
-              your pre-filled summary on WhatsApp.
+              Share your travellers, travel month, destination, and lodge tier—
+              then tap Start Customizing on WhatsApp.
             </p>
           </div>
-          <PricingEstimator />
+          <SafariTripCustomizer />
         </div>
       </section>
 
@@ -180,7 +180,7 @@ export default function ContactPage() {
               </h2>
             </div>
             <div className="lg:col-span-8">
-              <FaqAccordion items={FAQS} />
+              <FaqAccordion items={SAFARI_FAQS} />
             </div>
           </div>
         </div>
