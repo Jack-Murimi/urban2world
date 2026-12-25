@@ -68,6 +68,27 @@ describe('safari data integrity', () => {
       expect(pkg.routeStops.length).toBeGreaterThan(0);
       expect(pkg.itinerary.length).toBeGreaterThan(0);
       expect(pkg.seasonalPricing).toHaveLength(3);
+
+      const allTablePrices = pkg.seasonalPricing.flatMap((row) => [
+        row.twoTravellersUsd,
+        row.fourTravellersUsd,
+        row.sixTravellersUsd,
+      ]);
+      expect(Math.min(...allTablePrices)).toBe(pkg.priceUsdFrom);
+
+      for (const row of pkg.seasonalPricing) {
+        expect(row.twoTravellersUsd).toBeGreaterThan(row.fourTravellersUsd);
+        expect(row.fourTravellersUsd).toBeGreaterThan(row.sixTravellersUsd);
+      }
+    }
+
+    for (const dest of SAFARI_DESTINATIONS) {
+      const countryMin = Math.min(
+        ...SAFARI_PACKAGES.filter((pkg) => pkg.countryId === dest.id).map(
+          (pkg) => pkg.priceUsdFrom
+        )
+      );
+      expect(dest.startingPriceUsd).toBe(countryMin);
     }
   });
 

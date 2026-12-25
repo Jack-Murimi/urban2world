@@ -59,12 +59,12 @@ export function SafariTripCustomizer({
 
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
-  const [travelMonth, setTravelMonth] = useState('July');
+  const [travelMonth, setTravelMonth] = useState('May');
   const [destinationId, setDestinationId] =
     useState<SafariCountryId>(initialDestination);
   const [safariSlug, setSafariSlug] = useState(initialSafariSlug);
   const [accommodationTier, setAccommodationTier] =
-    useState<AccommodationTierId>('gold');
+    useState<AccommodationTierId>('silver');
   const [currency, setCurrency] = useState<CurrencyCode>('USD');
   const [interests, setInterests] = useState<string[]>(['Big Five Game Drives']);
   const [notes, setNotes] = useState('');
@@ -79,7 +79,10 @@ export function SafariTripCustomizer({
     if (safariSlug) {
       return SAFARI_PACKAGES.find((item) => item.slug === safariSlug);
     }
-    return destinationPackages[0];
+    return (
+      destinationPackages.find((pkg) => pkg.days >= 6 && pkg.days <= 10) ??
+      destinationPackages[0]
+    );
   }, [destinationPackages, safariSlug]);
 
   const season = getSeasonForMonth(travelMonth);
@@ -95,6 +98,21 @@ export function SafariTripCustomizer({
       tier: accommodationTier,
     });
   }, [accommodationTier, activeSafari, season, totalTravellers]);
+
+  const twoGuestReferenceUsd = useMemo(() => {
+    if (!activeSafari) return 0;
+    return estimateSafariPerPersonUsd({
+      safari: activeSafari,
+      totalTravellers: 2,
+      season,
+      tier: accommodationTier,
+    });
+  }, [accommodationTier, activeSafari, season]);
+
+  const savingsPerPersonUsd = Math.max(
+    0,
+    twoGuestReferenceUsd - indicativePerPersonUsd
+  );
 
   const whatsappHref = useMemo(
     () =>
@@ -126,10 +144,7 @@ export function SafariTripCustomizer({
 
   const handleDestinationChange = (nextDestination: SafariCountryId) => {
     setDestinationId(nextDestination);
-    const firstMatch = SAFARI_PACKAGES.find(
-      (item) => item.countryId === nextDestination
-    );
-    setSafariSlug(firstMatch?.slug ?? '');
+    setSafariSlug('');
   };
 
   const toggleInterest = (label: string) => {
@@ -459,13 +474,26 @@ export function SafariTripCustomizer({
             <div className="space-y-2.5 border-b border-[#E8E2D8] pb-5">
               <div className="flex items-baseline justify-between gap-2">
                 <span className="text-xs font-medium tracking-[0.08em] uppercase text-[#595651]">
-                  Indicative ({seasonMeta.label})
+                  Per Person ({seasonMeta.label})
                 </span>
-                <span className="font-mono-num text-2xl font-medium text-[#183D35]">
-                  {formatSafariCurrency(indicativePerPersonUsd, currency)}
+                <span
+                  data-testid="customizer-per-person-price"
+                  className="font-mono-num text-2xl font-medium text-[#183D35]"
+                >
+                  {formatSafariCurrency(indicativePerPersonUsd, currency)}{' '}
+                  <span className="font-sans text-xs font-normal text-[#595651]">
+                    p.p.
+                  </span>
                 </span>
               </div>
-              <p className="text-xs leading-relaxed text-[#595651]">
+              <p className="max-w-[50ch] text-xs font-medium text-[#183D35]">
+                {totalTravellers > 2 && savingsPerPersonUsd > 0
+                  ? `Group sharing saves ${formatSafariCurrency(savingsPerPersonUsd, currency)} per person vs. 2 travellers.`
+                  : totalTravellers === 1
+                    ? 'Solo private 4×4 rate — adding a 2nd traveller lowers the per-person cost.'
+                    : 'Sharing 1 private 4×4 — add travellers to lower the per-person rate.'}
+              </p>
+              <p className="max-w-[50ch] text-xs leading-relaxed text-[#595651]">
                 Estimated per person for {totalTravellers}{' '}
                 {totalTravellers === 1 ? 'traveller' : 'travellers'} in{' '}
                 <strong className="font-medium text-[#1A1A1A]">

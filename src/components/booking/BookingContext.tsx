@@ -28,17 +28,21 @@ export function useBooking(): BookingContextValue {
   return context;
 }
 
+const DEFAULT_SAFARI_SLUG =
+  SAFARI_PACKAGES.find(
+    (item) => item.slug === '10-days-kenya-complete-safari-package'
+  )?.slug ?? SAFARI_PACKAGES[0].slug;
+
 export function BookingProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedSlug, setSelectedSlug] = useState<string>(
-    SAFARI_PACKAGES[0].slug
-  );
+  const [selectedSlug, setSelectedSlug] =
+    useState<string>(DEFAULT_SAFARI_SLUG);
 
   const openBooking = useCallback((safariSlug?: string) => {
     const nextSlug =
       safariSlug && SAFARI_PACKAGES.some((item) => item.slug === safariSlug)
         ? safariSlug
-        : SAFARI_PACKAGES[0].slug;
+        : DEFAULT_SAFARI_SLUG;
 
     setSelectedSlug(nextSlug);
     setIsOpen(true);

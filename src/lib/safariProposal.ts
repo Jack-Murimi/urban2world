@@ -50,19 +50,31 @@ export function estimateSafariPerPersonUsd({
     safari.seasonalPricing.find((entry) => entry.season === season) ??
     safari.seasonalPricing[0];
 
-  let baseUsd = row.twoTravellersUsd;
-  if (totalTravellers >= 6) {
-    baseUsd = row.sixTravellersUsd;
-  } else if (totalTravellers >= 4) {
-    baseUsd = row.fourTravellersUsd;
-  } else if (totalTravellers === 3) {
-    baseUsd = Math.round((row.twoTravellersUsd + row.fourTravellersUsd) / 2);
-  } else if (totalTravellers === 5) {
-    baseUsd = Math.round((row.fourTravellersUsd + row.sixTravellersUsd) / 2);
+  const r2 = row.twoTravellersUsd;
+  const r4 = Math.min(r2, row.fourTravellersUsd);
+  const r6 = Math.min(r4, row.sixTravellersUsd);
+  const count = Math.max(1, Math.floor(totalTravellers));
+
+  let baseUsd: number;
+  if (count === 1) {
+    baseUsd = Math.round(r2 * 1.24);
+  } else if (count === 2) {
+    baseUsd = r2;
+  } else if (count === 3) {
+    baseUsd = Math.round((r2 + r4) / 2);
+  } else if (count === 4) {
+    baseUsd = r4;
+  } else if (count === 5) {
+    baseUsd = Math.round((r4 + r6) / 2);
+  } else if (count === 6) {
+    baseUsd = r6;
+  } else {
+    const extraGuests = Math.min(14, count - 6);
+    baseUsd = Math.round(r6 * (1 - extraGuests * 0.01));
   }
 
   const tierMultiplier =
-    tier === 'platinum' ? 1.45 : tier === 'gold' ? 1.18 : 1;
+    tier === 'platinum' ? 1.28 : tier === 'gold' ? 1.14 : 1;
 
   return Math.round(baseUsd * tierMultiplier);
 }

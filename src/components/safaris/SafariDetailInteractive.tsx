@@ -18,7 +18,8 @@ export function SafariDetailInteractive({
   safari,
 }: SafariDetailInteractiveProps) {
   const [currency, setCurrency] = useState<CurrencyCode>('USD');
-  const [selectedTier, setSelectedTier] = useState<AccommodationTierId>('gold');
+  const [selectedTier, setSelectedTier] =
+    useState<AccommodationTierId>('silver');
 
   const hasPerDayLodges = safari.itinerary.some((day) => day.accommodations);
 

@@ -74,3 +74,50 @@ test('safari customizer updates WhatsApp brief with travellers, destination, and
   expect(decoded).toContain('3 adults (12+), 1 child (0–11)');
   expect(decoded).toContain('Platinum Collection');
 });
+
+test('safari customizer decreases per-person price as travellers are added', async ({
+  page,
+}) => {
+  await gotoReady(page, '/');
+  await page
+    .getByRole('button', { name: 'Plan Your Safari', exact: true })
+    .click();
+  const dialog = page.getByRole('dialog', {
+    name: 'Plan Your African Safari',
+  });
+
+  const priceEl = dialog.getByTestId('customizer-per-person-price');
+  const parsePrice = async () => {
+    const raw = (await priceEl.textContent()) ?? '';
+    return Number(raw.replace(/[^0-9]/g, ''));
+  };
+
+  const priceFor2 = await parsePrice();
+  expect(priceFor2).toBe(3375);
+
+  await dialog
+    .getByRole('button', { name: 'Increase safari adults count' })
+    .click();
+  const priceFor3 = await parsePrice();
+  expect(priceFor3).toBeLessThan(priceFor2);
+
+  await dialog
+    .getByRole('button', { name: 'Increase safari adults count' })
+    .click();
+  const priceFor4 = await parsePrice();
+  expect(priceFor4).toBe(2753);
+  expect(priceFor4).toBeLessThan(priceFor3);
+
+  await dialog
+    .getByRole('button', { name: 'Increase safari children count' })
+    .click();
+  const priceFor5 = await parsePrice();
+  expect(priceFor5).toBeLessThan(priceFor4);
+
+  await dialog
+    .getByRole('button', { name: 'Increase safari children count' })
+    .click();
+  const priceFor6 = await parsePrice();
+  expect(priceFor6).toBe(2554);
+  expect(priceFor6).toBeLessThan(priceFor5);
+});

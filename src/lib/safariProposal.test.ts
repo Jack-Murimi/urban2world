@@ -45,6 +45,61 @@ describe('safariProposal helpers', () => {
     ).toBe(4470);
   });
 
+  it('strictly reduces per-person price as travellers are added (1 -> 12) across every safari, season, and tier', () => {
+    const seasons = ['low', 'mid', 'high'] as const;
+    const tiers = ['silver', 'gold', 'platinum'] as const;
+
+    for (const safari of SAFARI_PACKAGES) {
+      for (const season of seasons) {
+        for (const tier of tiers) {
+          let previousRate = Infinity;
+          for (let guests = 1; guests <= 12; guests += 1) {
+            const rate = estimateSafariPerPersonUsd({
+              safari,
+              totalTravellers: guests,
+              season,
+              tier,
+            });
+            expect(rate).toBeLessThan(previousRate);
+            previousRate = rate;
+          }
+        }
+      }
+    }
+  });
+
+  it('matches exact Africa Safari Trips seasonal benchmarks without artificial inflation', () => {
+    const bySlug = (slug: string) =>
+      SAFARI_PACKAGES.find((item) => item.slug === slug)!;
+
+    expect(
+      estimateSafariPerPersonUsd({
+        safari: bySlug('18-days-kenya-big-five-spectacle-and-beach'),
+        totalTravellers: 2,
+        season: 'high',
+        tier: 'silver',
+      })
+    ).toBe(6993);
+
+    expect(
+      estimateSafariPerPersonUsd({
+        safari: bySlug('16-days-namibia-greatest-hits'),
+        totalTravellers: 2,
+        season: 'high',
+        tier: 'silver',
+      })
+    ).toBe(6724);
+
+    expect(
+      estimateSafariPerPersonUsd({
+        safari: bySlug('5-days-south-africa-kruger-adventures'),
+        totalTravellers: 6,
+        season: 'low',
+        tier: 'silver',
+      })
+    ).toBe(1066);
+  });
+
   it('builds a structured WhatsApp safari brief with all client details', () => {
     const message = buildSafariProposalMessage({
       adults: 2,

@@ -297,7 +297,7 @@ export const SAFARI_DESTINATIONS: SafariDestination[] = [
       'Ziwa Rhino Sanctuary',
     ],
     bestMonths: 'Dec – Feb & Jun – Sep',
-    startingPriceUsd: 2556,
+    startingPriceUsd: 2478,
     image: IMAGE_CONTENT.safariUgandaGorilla.src,
     imageAlt: IMAGE_CONTENT.safariUgandaGorilla.alt,
   },
@@ -316,7 +316,7 @@ export const SAFARI_DESTINATIONS: SafariDestination[] = [
       'Zanzibar',
     ],
     bestMonths: 'Jun – Oct & Jan – Feb',
-    startingPriceUsd: 1618,
+    startingPriceUsd: 1586,
     image: IMAGE_CONTENT.safariTanzaniaSerengeti.src,
     imageAlt: IMAGE_CONTENT.safariTanzaniaSerengeti.alt,
   },
@@ -335,7 +335,7 @@ export const SAFARI_DESTINATIONS: SafariDestination[] = [
       'Chobe Riverfront',
     ],
     bestMonths: 'May – Oct (Delta flood Jun – Aug)',
-    startingPriceUsd: 4697,
+    startingPriceUsd: 3891,
     image: IMAGE_CONTENT.safariBotswanaOkavango.src,
     imageAlt: IMAGE_CONTENT.safariBotswanaOkavango.alt,
   },
@@ -354,7 +354,7 @@ export const SAFARI_DESTINATIONS: SafariDestination[] = [
       'Okonjima',
     ],
     bestMonths: 'May – Oct',
-    startingPriceUsd: 2301,
+    startingPriceUsd: 1349,
     image: IMAGE_CONTENT.safariNamibiaSossusvlei.src,
     imageAlt: IMAGE_CONTENT.safariNamibiaSossusvlei.alt,
   },
@@ -442,52 +442,39 @@ export const DISCOVER_AFRICA_PILLARS: DiscoverAfricaPillar[] = [
   },
 ];
 
-function buildSeasonalMatrix(
-  lowSix: number,
-  overrides?: {
-    low2?: number;
-    low4?: number;
-    mid2?: number;
-    mid4?: number;
-    mid6?: number;
-    high2?: number;
-    high4?: number;
-    high6?: number;
-  }
-): SafariSeasonalPrice[] {
-  const low2 = overrides?.low2 ?? Math.round(lowSix * 1.32);
-  const low4 = overrides?.low4 ?? Math.round(lowSix * 1.08);
-  const mid6 = overrides?.mid6 ?? Math.round(lowSix * 1.06);
-  const mid4 = overrides?.mid4 ?? Math.round(low4 * 1.09);
-  const mid2 = overrides?.mid2 ?? Math.round(low2 * 1.15);
-  const high6 = overrides?.high6 ?? Math.round(lowSix * 1.28);
-  const high4 = overrides?.high4 ?? Math.round(low4 * 1.29);
-  const high2 = overrides?.high2 ?? Math.round(low2 * 1.32);
-
+function exactSeasonalMatrix({
+  low,
+  mid,
+  high,
+}: {
+  low: [number, number, number];
+  mid: [number, number, number];
+  high: [number, number, number];
+}): SafariSeasonalPrice[] {
   return [
     {
       season: 'low',
       label: 'Low Season',
       months: 'Mar, Apr, May & Nov 1 – Dec 19',
-      twoTravellersUsd: low2,
-      fourTravellersUsd: low4,
-      sixTravellersUsd: lowSix,
+      twoTravellersUsd: low[0],
+      fourTravellersUsd: low[1],
+      sixTravellersUsd: low[2],
     },
     {
       season: 'mid',
       label: 'Mid Season',
       months: 'Feb, Jun & Oct',
-      twoTravellersUsd: mid2,
-      fourTravellersUsd: mid4,
-      sixTravellersUsd: mid6,
+      twoTravellersUsd: mid[0],
+      fourTravellersUsd: mid[1],
+      sixTravellersUsd: mid[2],
     },
     {
       season: 'high',
       label: 'High Season',
       months: 'Jan, Jul, Aug, Sep & Dec 20 – 31',
-      twoTravellersUsd: high2,
-      fourTravellersUsd: high4,
-      sixTravellersUsd: high6,
+      twoTravellersUsd: high[0],
+      fourTravellersUsd: high[1],
+      sixTravellersUsd: high[2],
     },
   ];
 }
@@ -545,7 +532,11 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.safariKenyaMara.alt,
     transportMode: 'Private 4×4 Safari Jeep & Coastal Transfers',
-    seasonalPricing: buildSeasonalMatrix(4345),
+    seasonalPricing: exactSeasonalMatrix({
+      low: [5572, 4616, 4345],
+      mid: [6483, 5107, 4698],
+      high: [6993, 5639, 5240],
+    }),
     itinerary: [
       {
         dayLabel: 'Day 1',
@@ -683,7 +674,11 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.safariKenyaSamburu.alt,
     transportMode: 'Private 4×4 Safari Jeep & Coastal Connection',
-    seasonalPricing: buildSeasonalMatrix(3710),
+    seasonalPricing: exactSeasonalMatrix({
+      low: [4761, 3936, 3710],
+      mid: [5525, 4345, 4001],
+      high: [6032, 4870, 4535],
+    }),
     itinerary: [
       {
         dayLabel: 'Day 1',
@@ -749,16 +744,10 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.safariKenyaSamburu.alt,
     transportMode: 'Private 4×4 Safari Jeep with Pop-Up Roof',
-    // Exact verified pricing table from africasafaritrips.com
-    seasonalPricing: buildSeasonalMatrix(2554, {
-      low2: 3375,
-      low4: 2753,
-      mid2: 3893,
-      mid4: 2982,
-      mid6: 2687,
-      high2: 4470,
-      high4: 3576,
-      high6: 3287,
+    seasonalPricing: exactSeasonalMatrix({
+      low: [3375, 2753, 2554],
+      mid: [3893, 2982, 2687],
+      high: [4470, 3576, 3287],
     }),
     itinerary: [
       {
@@ -881,7 +870,11 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.safariKenyaCoast.alt,
     transportMode: 'Private 4×4 Safari Jeep & Scenic Train Transfer',
-    seasonalPricing: buildSeasonalMatrix(3094),
+    seasonalPricing: exactSeasonalMatrix({
+      low: [3948, 3271, 3094],
+      mid: [4566, 3597, 3325],
+      high: [4920, 3967, 3702],
+    }),
     itinerary: [
       {
         dayLabel: 'Days 1 – 3',
@@ -932,7 +925,11 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.safariKenyaCoast.alt,
     transportMode: 'Private 4×4 Safari Jeep',
-    seasonalPricing: buildSeasonalMatrix(1328),
+    seasonalPricing: exactSeasonalMatrix({
+      low: [1606, 1380, 1328],
+      mid: [1899, 1576, 1492],
+      high: [1793, 1475, 1394],
+    }),
     itinerary: [
       {
         dayLabel: 'Days 1 – 2',
@@ -977,7 +974,11 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.safariKenyaMara.alt,
     transportMode: 'Private 4×4 Safari Jeep',
-    seasonalPricing: buildSeasonalMatrix(700),
+    seasonalPricing: exactSeasonalMatrix({
+      low: [1011, 807, 748],
+      mid: [1091, 791, 700],
+      high: [1453, 1159, 1070],
+    }),
     itinerary: [
       {
         dayLabel: 'Day 1',
@@ -1037,7 +1038,11 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.safariUgandaGorilla.alt,
     transportMode: 'Private 4×4 Safari Land Cruiser',
-    seasonalPricing: buildSeasonalMatrix(4596),
+    seasonalPricing: exactSeasonalMatrix({
+      low: [5903, 4922, 4596],
+      mid: [6773, 5643, 5266],
+      high: [6732, 5628, 5260],
+    }),
     itinerary: [
       {
         dayLabel: 'Days 1 – 4',
@@ -1078,7 +1083,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     title: '12 Days Uganda: Remote & Scenic Landscapes',
     highlightTag: 'Off the Beaten Track',
     days: 12,
-    priceUsdFrom: 2556,
+    priceUsdFrom: 2478,
     featuredOnHome: true,
     travelStyles: ['Private Guide', 'Big Five'],
     routeStops: [
@@ -1098,7 +1103,11 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.safariUgandaGorilla.alt,
     transportMode: 'Private 4×4 Safari Land Cruiser',
-    seasonalPricing: buildSeasonalMatrix(2556),
+    seasonalPricing: exactSeasonalMatrix({
+      low: [3340, 2648, 2478],
+      mid: [3781, 2946, 2730],
+      high: [3778, 2956, 2746],
+    }),
     itinerary: [
       {
         dayLabel: 'Days 1 – 4',
@@ -1123,7 +1132,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     excluded: STANDARD_EXCLUDED,
     seoTitle: '12 Days Uganda Safari: Remote Kidepo & Murchison Falls',
     seoDescription:
-      'From $2,556 USD p.p. Private 12-day off-the-beaten-track Uganda itinerary featuring Sipi Falls, Kidepo Valley, Murchison Falls, and Ziwa Rhino Sanctuary.',
+      'From $2,478 USD p.p. Private 12-day off-the-beaten-track Uganda itinerary featuring Sipi Falls, Kidepo Valley, Murchison Falls, and Ziwa Rhino Sanctuary.',
   },
   {
     slug: '9-days-uganda-gorillas-and-chimpanzees',
@@ -1133,7 +1142,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     title: '9 Days Uganda: Visiting Gorillas & Chimpanzees',
     highlightTag: 'Primate Expedition',
     days: 9,
-    priceUsdFrom: 2818,
+    priceUsdFrom: 2693,
     travelStyles: ['Private Guide', 'Gorilla Trekking'],
     routeStops: [
       'Entebbe',
@@ -1150,7 +1159,11 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.safariUgandaGorilla.alt,
     transportMode: 'Private 4×4 Safari Land Cruiser',
-    seasonalPricing: buildSeasonalMatrix(2818),
+    seasonalPricing: exactSeasonalMatrix({
+      low: [3306, 2846, 2693],
+      mid: [4132, 3560, 3370],
+      high: [4109, 3554, 3368],
+    }),
     itinerary: [
       {
         dayLabel: 'Days 1 – 3',
@@ -1175,7 +1188,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     excluded: STANDARD_EXCLUDED,
     seoTitle: '9 Days Uganda Safari: Gorillas & Chimpanzees',
     seoDescription:
-      'From $2,818 USD p.p. Private 9-day Uganda primate safari covering Kibale chimpanzees, Queen Elizabeth National Park, and Bwindi mountain gorillas.',
+      'From $2,693 USD p.p. Private 9-day Uganda primate safari covering Kibale chimpanzees, Queen Elizabeth National Park, and Bwindi mountain gorillas.',
   },
 
   // ======================== TANZANIA ========================
@@ -1204,7 +1217,11 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.safariTanzaniaSerengeti.alt,
     transportMode: 'Private 4×4 Safari Land Cruiser',
-    seasonalPricing: buildSeasonalMatrix(2391),
+    seasonalPricing: exactSeasonalMatrix({
+      low: [3166, 2585, 2391],
+      mid: [3851, 3133, 2894],
+      high: [4202, 3303, 3003],
+    }),
     itinerary: [
       {
         dayLabel: 'Days 1 – 2',
@@ -1261,7 +1278,11 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.safariTanzaniaSerengeti.alt,
     transportMode: 'Private 4×4 Safari Jeep & Domestic Flight to Zanzibar',
-    seasonalPricing: buildSeasonalMatrix(2204),
+    seasonalPricing: exactSeasonalMatrix({
+      low: [2823, 2339, 2204],
+      mid: [3085, 2502, 2334],
+      high: [3495, 2779, 2568],
+    }),
     itinerary: [
       {
         dayLabel: 'Days 1 – 5',
@@ -1290,7 +1311,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     title: '7 Days Tanzania: Serengeti & Ngorongoro Classic',
     highlightTag: 'Northern Circuit Classic',
     days: 7,
-    priceUsdFrom: 1618,
+    priceUsdFrom: 1586,
     travelStyles: ['Private Guide', 'Big Five', 'Family-Friendly'],
     routeStops: ['Arusha', 'Lake Manyara', 'Central Serengeti', 'Ngorongoro Crater'],
     summary:
@@ -1300,7 +1321,11 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.safariTanzaniaSerengeti.alt,
     transportMode: 'Private 4×4 Safari Land Cruiser',
-    seasonalPricing: buildSeasonalMatrix(1618),
+    seasonalPricing: exactSeasonalMatrix({
+      low: [2142, 1725, 1586],
+      mid: [2453, 1910, 1729],
+      high: [2848, 2174, 1949],
+    }),
     itinerary: [
       {
         dayLabel: 'Days 1 – 2',
@@ -1325,10 +1350,65 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     excluded: STANDARD_EXCLUDED,
     seoTitle: '7 Days Tanzania Safari: Serengeti & Ngorongoro',
     seoDescription:
-      'From $1,618 USD p.p. Private 7-day Tanzania safari visiting Lake Manyara, Central Serengeti, and Ngorongoro Crater.',
+      'From $1,586 USD p.p. Private 7-day Tanzania safari visiting Lake Manyara, Central Serengeti, and Ngorongoro Crater.',
   },
 
   // ======================== BOTSWANA ========================
+  {
+    slug: '5-days-botswana-central-kalahari-fly-in',
+    countryId: 'botswana',
+    countryName: 'Botswana',
+    region: 'Southern Africa',
+    title: '5 Days Botswana: Fly into the Central Kalahari',
+    highlightTag: 'Kalahari Fly-In',
+    days: 5,
+    priceUsdFrom: 3891,
+    travelStyles: ['Fly-In Safari', 'Big Five'],
+    routeStops: ['Maun', 'Central Kalahari Game Reserve'],
+    summary:
+      'Board a light aircraft from Maun straight into the vast golden plains of the Central Kalahari—home to black-maned Kalahari lions, gemsbok herds, meerkats, and ancient San tracking heritage.',
+    heroImage: IMAGE_CONTENT.safariBotswanaOkavango.src,
+    heroImageWidth: 1152,
+    heroImageHeight: 864,
+    heroAlt: IMAGE_CONTENT.safariBotswanaOkavango.alt,
+    transportMode: 'Light-Aircraft Fly-In Transfers & Open 4×4 Camp Vehicles',
+    seasonalPricing: exactSeasonalMatrix({
+      low: [4520, 4390, 4310],
+      mid: [4090, 3975, 3891],
+      high: [5240, 5095, 4990],
+    }),
+    itinerary: [
+      {
+        dayLabel: 'Day 1',
+        title: 'Maun Charter Flight into the Central Kalahari',
+        description:
+          'Low-altitude bush flight over vast pans into your remote Kalahari camp for an afternoon desert game drive.',
+      },
+      {
+        dayLabel: 'Days 2 – 4',
+        title: 'Central Kalahari Game Reserve',
+        description:
+          'Three immersive days tracking black-maned lions, cheetahs, and desert wildlife alongside San bushmen nature walks and starlit dinners.',
+      },
+      {
+        dayLabel: 'Day 5',
+        title: 'Return Bush Flight to Maun',
+        description:
+          'Morning wildlife activity before flying back to Maun International Airport for onward connections.',
+      },
+    ],
+    included: [
+      'Return light-aircraft bush flights from Maun',
+      'Remote Kalahari wilderness camp accommodation',
+      'All meals, local house beverages, and guided game drives',
+      'San bushmen cultural nature walk and park fees',
+      '24/7 trip support from our Africa specialists',
+    ],
+    excluded: STANDARD_EXCLUDED,
+    seoTitle: '5 Days Botswana Fly-In Safari: Central Kalahari',
+    seoDescription:
+      'From $3,891 USD p.p. 5-day fly-in Botswana safari from Maun into the Central Kalahari Game Reserve.',
+  },
   {
     slug: '8-days-botswana-northern-safari-wonders',
     countryId: 'botswana',
@@ -1347,7 +1427,11 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.safariBotswanaOkavango.alt,
     transportMode: 'Light-Aircraft Fly-In Transfers & Open 4×4 Camp Vehicles',
-    seasonalPricing: buildSeasonalMatrix(4697),
+    seasonalPricing: exactSeasonalMatrix({
+      low: [5140, 4860, 4697],
+      mid: [5490, 5190, 5020],
+      high: [5980, 5650, 5460],
+    }),
     itinerary: [
       {
         dayLabel: 'Days 1 – 3',
@@ -1406,7 +1490,11 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.safariBotswanaOkavango.alt,
     transportMode: 'Light-Aircraft Fly-In Transfers & Open 4×4 Camp Vehicles',
-    seasonalPricing: buildSeasonalMatrix(6906),
+    seasonalPricing: exactSeasonalMatrix({
+      low: [7480, 7120, 6906],
+      mid: [7960, 7580, 7350],
+      high: [8750, 8340, 8090],
+    }),
     itinerary: [
       {
         dayLabel: 'Days 1 – 2',
@@ -1441,6 +1529,71 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
 
   // ======================== NAMIBIA ========================
   {
+    slug: '7-days-namibia-etosha-wildlife-and-coast',
+    countryId: 'namibia',
+    countryName: 'Namibia',
+    region: 'Southern Africa',
+    title: '7 Days Namibia: Etosha Wildlife, Damaraland & Coast',
+    highlightTag: 'Best of Many Worlds',
+    days: 7,
+    priceUsdFrom: 1349,
+    travelStyles: ['Self-Drive', 'Big Five', 'Family-Friendly'],
+    routeStops: [
+      'Windhoek',
+      'Etosha National Park',
+      'Damaraland',
+      'Swakopmund',
+    ],
+    summary:
+      'A crisp one-week Namibian circuit pairing two wildlife-filled days on Etosha’s salt pans with ancient rock engravings at Twyfelfontein and coastal dunes at Sandwich Harbour near Swakopmund.',
+    heroImage: IMAGE_CONTENT.safariNamibiaSossusvlei.src,
+    heroImageWidth: 1152,
+    heroImageHeight: 864,
+    heroAlt: IMAGE_CONTENT.safariNamibiaSossusvlei.alt,
+    transportMode: '4×4 Self-Drive (or Private Driver-Guide Upgrade)',
+    seasonalPricing: exactSeasonalMatrix({
+      low: [1735, 1481, 1354],
+      mid: [1755, 1484, 1349],
+      high: [1867, 1594, 1457],
+    }),
+    itinerary: [
+      {
+        dayLabel: 'Day 1',
+        title: 'Windhoek Arrival',
+        description:
+          'Airport meet-and-greet, vehicle handover, and an unhurried first evening in Namibia’s capital.',
+      },
+      {
+        dayLabel: 'Days 2 – 3',
+        title: 'Etosha National Park',
+        description:
+          'Two rewarding days watching elephants, black rhinos, lions, and giraffes gather around Etosha’s floodlit waterholes.',
+      },
+      {
+        dayLabel: 'Day 4',
+        title: 'Damaraland & Twyfelfontein',
+        description:
+          'Explore ancient San rock petroglyphs and dramatic red-granite desert valleys.',
+      },
+      {
+        dayLabel: 'Days 5 – 7',
+        title: 'Swakopmund & Sandwich Harbour Coast',
+        description:
+          'Experience towering golden dunes meeting the Atlantic Ocean before returning to Windhoek for departure.',
+      },
+    ],
+    included: [
+      'Insured rental vehicle (or optional private driver-guide)',
+      'Handpicked lodges in Windhoek, Etosha, Damaraland, and Swakopmund',
+      'Detailed route notes, offline navigation, and daily breakfast',
+      '24/7 local ground and roadside support',
+    ],
+    excluded: STANDARD_EXCLUDED,
+    seoTitle: '7 Days Namibia Safari: Etosha, Damaraland & Swakopmund',
+    seoDescription:
+      'From $1,349 USD p.p. 7-day Namibia safari through Windhoek, Etosha National Park, Damaraland, and Swakopmund.',
+  },
+  {
     slug: '8-days-namibia-dunes-salt-and-wildlife',
     countryId: 'namibia',
     countryName: 'Namibia',
@@ -1464,7 +1617,11 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.safariNamibiaSossusvlei.alt,
     transportMode: '4×4 Self-Drive (or Private Driver-Guide Upgrade)',
-    seasonalPricing: buildSeasonalMatrix(2301),
+    seasonalPricing: exactSeasonalMatrix({
+      low: [3042, 2751, 2606],
+      mid: [2599, 2400, 2301],
+      high: [3274, 2961, 2805],
+    }),
     itinerary: [
       {
         dayLabel: 'Days 1 – 2',
@@ -1531,7 +1688,11 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.safariNamibiaSossusvlei.alt,
     transportMode: '4×4 Self-Drive (or Private Driver-Guide Upgrade)',
-    seasonalPricing: buildSeasonalMatrix(6063),
+    seasonalPricing: exactSeasonalMatrix({
+      low: [6480, 6190, 6063],
+      mid: [6590, 6260, 6115],
+      high: [6724, 6323, 6063],
+    }),
     itinerary: [
       {
         dayLabel: 'Days 1 – 5',
@@ -1573,7 +1734,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     title: '5 Days South Africa: Kruger Adventures',
     highlightTag: 'Exceed Your Wildest Expectations',
     days: 5,
-    priceUsdFrom: 1083,
+    priceUsdFrom: 1066,
     featuredOnHome: true,
     travelStyles: ['Self-Drive', 'Big Five', 'Family-Friendly'],
     routeStops: ['Johannesburg', 'Kruger National Park'],
@@ -1584,7 +1745,11 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.safariTanzaniaSerengeti.alt,
     transportMode: 'Self-Drive or Private Transfer & Open-Vehicle Kruger Drives',
-    seasonalPricing: buildSeasonalMatrix(1083),
+    seasonalPricing: exactSeasonalMatrix({
+      low: [1268, 1069, 1066],
+      mid: [1291, 1095, 1088],
+      high: [1320, 1105, 1088],
+    }),
     itinerary: [
       {
         dayLabel: 'Day 1',
@@ -1614,7 +1779,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     excluded: STANDARD_EXCLUDED,
     seoTitle: '5 Days South Africa: Kruger Adventures Safari',
     seoDescription:
-      'From $1,083 USD p.p. 5-day South Africa Kruger National Park safari starting from Johannesburg.',
+      'From $1,066 USD p.p. 5-day South Africa Kruger National Park safari starting from Johannesburg.',
   },
   {
     slug: '6-days-south-africa-cape-town-whales-and-wines',
@@ -1640,7 +1805,11 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.safariSouthAfricaCape.alt,
     transportMode: 'Self-Drive or Private Chauffeur-Guide',
-    seasonalPricing: buildSeasonalMatrix(945),
+    seasonalPricing: exactSeasonalMatrix({
+      low: [1185, 1015, 945],
+      mid: [1253, 1123, 1045],
+      high: [1283, 1155, 1085],
+    }),
     itinerary: [
       {
         dayLabel: 'Days 1 – 2',
@@ -1699,7 +1868,11 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     heroImageHeight: 864,
     heroAlt: IMAGE_CONTENT.safariSouthAfricaCape.alt,
     transportMode: 'Self-Drive or Private Guide',
-    seasonalPricing: buildSeasonalMatrix(1236),
+    seasonalPricing: exactSeasonalMatrix({
+      low: [1431, 1315, 1257],
+      mid: [1446, 1338, 1284],
+      high: [1395, 1289, 1236],
+    }),
     itinerary: [
       {
         dayLabel: 'Days 1 – 2',
