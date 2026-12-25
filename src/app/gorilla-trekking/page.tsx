@@ -10,6 +10,7 @@ import { SAFARI_PACKAGES } from '@/data/safaris';
 import { SafariPackageCard } from '@/components/safaris/SafariPackageCard';
 import { BookButton } from '@/components/booking/BookButton';
 import { Reveal } from '@/components/motion/Reveal';
+import { DiscoverCategoryBar } from '@/components/safaris/DiscoverCategoryBar';
 import { getBreadcrumbSchema, JsonLd } from '@/components/seo/JsonLd';
 import { getSocialMetadata } from '@/lib/socialMetadata';
 
@@ -80,6 +81,8 @@ export default function GorillaTrekkingPage() {
           </div>
         </div>
       </section>
+
+      <DiscoverCategoryBar activePath="/gorilla-trekking" />
 
       {/* Sectors & Packing */}
       <section className="section-space bg-[#F8F7F4] text-[#1A1A1A]">

@@ -7,6 +7,7 @@ import { IMAGE_CONTENT } from '@/data/imageContent';
 import { BookButton } from '@/components/booking/BookButton';
 import { Reveal } from '@/components/motion/Reveal';
 import { ParallaxFrame } from '@/components/motion/ParallaxFrame';
+import { DiscoverCategoryBar } from '@/components/safaris/DiscoverCategoryBar';
 import { getBreadcrumbSchema, JsonLd } from '@/components/seo/JsonLd';
 import { getSocialMetadata } from '@/lib/socialMetadata';
 
@@ -98,6 +99,8 @@ export default function AccommodationsPage() {
           </div>
         </div>
       </section>
+
+      <DiscoverCategoryBar activePath="/accommodations" />
 
       {/* Tier Comparison Ledger */}
       <section className="section-space bg-[#F8F7F4] text-[#1A1A1A]">

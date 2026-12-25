@@ -189,49 +189,52 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. DISCOVER AFRICA — EDITORIAL INDEX OF SIX EXPERIENCE PILLARS (WARM IVORY) */}
-      <section className="section-space bg-[#F8F7F4] text-[#1A1A1A]">
+      {/* 5. DISCOVER AFRICA — CATEGORY SELECTOR CARDS */}
+      <section
+        id="discover-africa"
+        className="section-space bg-[#F3EFE8] text-[#1A1A1A]"
+      >
         <div className="editorial-container">
-          <Reveal className="mb-10 max-w-2xl sm:mb-14">
-            <h2 className="type-display text-[#1A1A1A]">
-              Your adventure starts with what moves you most.
-            </h2>
+          <Reveal className="max-w-2xl">
+            <h2 className="type-display text-[#1A1A1A]">Discover Africa</h2>
+            <p className="mt-3 max-w-[52ch] text-base leading-relaxed text-[#595651]">
+              Your adventure starts here — choose between safaris, national
+              parks, accommodations, activities, and seasonal wildlife
+              highlights.
+            </p>
           </Reveal>
 
-          <div className="grid gap-x-10 divide-y divide-[#E8E2D8] border-y border-[#E8E2D8] md:grid-cols-2 lg:grid-cols-3 lg:divide-y-0">
+          <div className="mt-10 grid gap-3.5 sm:mt-12 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
             {DISCOVER_AFRICA_PILLARS.map((pillar, index) => (
-              <Reveal
-                key={pillar.id}
-                delay={index * 0.04}
-                className="lg:border-b lg:border-[#E8E2D8]"
-              >
+              <Reveal key={pillar.id} delay={index * 0.04}>
                 <Link
                   href={pillar.href}
-                  className="group flex items-center gap-4 py-5 transition-colors duration-300 sm:gap-5 sm:py-6"
+                  className="group flex min-h-[88px] items-center gap-4 overflow-hidden rounded-[4px] border border-[#1A1A1A]/12 bg-[#F8F7F4] pr-4 transition-colors duration-300 hover:border-[#183D35] sm:min-h-[96px] sm:gap-5 sm:pr-5"
                 >
-                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[4px] bg-[#1A1A1A] sm:h-24 sm:w-24">
+                  <div className="relative h-24 w-24 shrink-0 overflow-hidden bg-[#1A1A1A] sm:h-28 sm:w-28">
                     <Image
                       src={pillar.image}
                       alt={pillar.imageAlt}
                       fill
-                      sizes="96px"
+                      sizes="112px"
                       className="editorial-photo object-cover"
                       loading="lazy"
                     />
                   </div>
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <h3 className="type-subhead text-[#1A1A1A] transition-colors group-hover:text-[#183D35]">
+                  <div className="min-w-0 flex-1 py-3">
+                    <h3 className="font-serif text-xl font-medium text-[#1A1A1A] transition-colors group-hover:text-[#183D35] sm:text-2xl">
                       {pillar.title}
                     </h3>
-                    <p className="line-clamp-2 text-xs leading-relaxed text-[#595651]">
-                      {pillar.description}
+                    <p className="mt-0.5 text-xs text-[#595651]">
+                      {pillar.subtitle}
                     </p>
                   </div>
-                  <ArrowRight
-                    className="h-4 w-4 shrink-0 text-[#7A5F3A] transition-transform duration-300 group-hover:translate-x-1"
-                    strokeWidth={1.5}
+                  <span
                     aria-hidden="true"
-                  />
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E8E2D8] text-[#183D35] transition-colors duration-300 group-hover:bg-[#183D35] group-hover:text-[#F8F7F4]"
+                  >
+                    <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+                  </span>
                 </Link>
               </Reveal>
             ))}

@@ -10,6 +10,7 @@ import {
   SAFARI_PROMISES,
 } from '@/data/safaris';
 import { Reveal } from '@/components/motion/Reveal';
+import { DiscoverCategoryBar } from '@/components/safaris/DiscoverCategoryBar';
 import { SafarisCatalogClient } from '@/components/safaris/SafarisCatalogClient';
 import { SafariTripCustomizer } from '@/components/safaris/SafariTripCustomizer';
 import { FaqAccordion } from '@/components/tours/FaqAccordion';
@@ -25,8 +26,7 @@ export const metadata: Metadata = {
   },
   ...getSocialMetadata({
     title: 'African Safaris & Beach Expeditions | Urban 2 World',
-    description:
-      'Explore 19 tailor-made African safari and beach blueprints across Kenya, Uganda, Tanzania, Botswana, Namibia, and South Africa with transparent seasonal pricing.',
+    description: `Explore ${SAFARI_PACKAGES.length} tailor-made African safari and beach blueprints across Kenya, Uganda, Tanzania, Botswana, Namibia, and South Africa with transparent seasonal pricing.`,
     path: '/safaris',
     image: {
       url: IMAGE_CONTENT.safariKenyaMara.src,
@@ -76,10 +76,10 @@ export default async function SafarisPage({
               Tailor-Made African Safaris.
             </h1>
             <p className="max-w-[56ch] text-base leading-relaxed text-[#F8F7F4]/84 sm:text-lg">
-              Nineteen proven safari and coastal blueprints across Kenya,
-              Uganda, Tanzania, Botswana, Namibia, and South Africa—each with
-              transparent seasonal rates, Silver to Platinum lodge tiers, and
-              complete freedom to customize every night.
+              {SAFARI_PACKAGES.length} proven safari and coastal blueprints
+              across Kenya, Uganda, Tanzania, Botswana, Namibia, and South
+              Africa—each with transparent seasonal rates, Silver to Platinum
+              lodge tiers, and complete freedom to customize every night.
             </p>
             <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
               <a
@@ -113,6 +113,8 @@ export default async function SafarisPage({
           </div>
         </div>
       </section>
+
+      <DiscoverCategoryBar activePath="/safaris" />
 
       {/* Filterable Safari Plans Catalog */}
       <section

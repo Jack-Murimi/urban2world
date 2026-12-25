@@ -6,6 +6,7 @@ import { SAFARI_ACTIVITIES_GUIDE } from '@/data/discoverAfrica';
 import { IMAGE_CONTENT } from '@/data/imageContent';
 import { BookButton } from '@/components/booking/BookButton';
 import { Reveal } from '@/components/motion/Reveal';
+import { DiscoverCategoryBar } from '@/components/safaris/DiscoverCategoryBar';
 import { getBreadcrumbSchema, JsonLd } from '@/components/seo/JsonLd';
 import { getSocialMetadata } from '@/lib/socialMetadata';
 
@@ -59,6 +60,8 @@ export default function ActivitiesPage() {
           </div>
         </div>
       </section>
+
+      <DiscoverCategoryBar activePath="/activities" />
 
       <section className="section-space bg-[#F8F7F4] text-[#1A1A1A]">
         <div className="editorial-container">

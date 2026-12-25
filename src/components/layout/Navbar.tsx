@@ -1,16 +1,16 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { buildWhatsAppUrl, SITE_CONFIG } from '@/config/site';
+import { DISCOVER_AFRICA_PILLARS } from '@/data/safaris';
 import { useBooking } from '@/components/booking/BookingContext';
 import { usePrefersReducedMotion } from '@/lib/useMediaQuery';
 
-const NAV_ITEMS = [
-  { href: '/safaris', label: 'Safaris' },
+const SECONDARY_NAV_ITEMS = [
   { href: '/#destinations', label: 'Destinations' },
   { href: '/about', label: 'Our Story' },
   { href: '/contact', label: 'Contact' },
@@ -22,6 +22,8 @@ export function Navbar() {
   const prefersReduced = usePrefersReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [discoverOpen, setDiscoverOpen] = useState(false);
+  const discoverRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -33,17 +35,37 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (!mobileOpen) return;
+    if (!mobileOpen && !discoverOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMobileOpen(false);
+        setDiscoverOpen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mobileOpen]);
+  }, [mobileOpen, discoverOpen]);
+
+  useEffect(() => {
+    if (!discoverOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (
+        discoverRef.current &&
+        event.target instanceof Node &&
+        !discoverRef.current.contains(event.target)
+      ) {
+        setDiscoverOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [discoverOpen]);
 
   const solidHeader = scrolled || mobileOpen;
+  const safarisActive = pathname.startsWith('/safaris');
+  const discoverActive = DISCOVER_AFRICA_PILLARS.some(
+    (pillar) => pillar.href !== '/safaris' && pathname.startsWith(pillar.href)
+  );
   const directWhatsApp = buildWhatsAppUrl(
     'Hello Urban 2 World! I would like to request a tailor-made African safari proposal.'
   );
@@ -59,7 +81,10 @@ export function Navbar() {
       <div className="editorial-container flex h-18 items-center justify-between sm:h-20">
         <Link
           href="/"
-          onClick={() => setMobileOpen(false)}
+          onClick={() => {
+            setMobileOpen(false);
+            setDiscoverOpen(false);
+          }}
           className="group inline-flex min-h-[44px] items-center py-2 transition-opacity duration-300 hover:opacity-80"
           translate="no"
         >
@@ -71,9 +96,95 @@ export function Navbar() {
         {/* Desktop Navigation */}
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-9 md:flex"
+          className="hidden items-center gap-6 md:flex lg:gap-8"
         >
-          {NAV_ITEMS.map((item) => {
+          <Link
+            href="/safaris"
+            aria-current={safarisActive ? 'page' : undefined}
+            onClick={() => setDiscoverOpen(false)}
+            className={`editorial-link whitespace-nowrap py-2 text-[0.84rem] font-medium tracking-[0.06em] transition-colors duration-300 ${
+              solidHeader
+                ? safarisActive
+                  ? 'text-[#183D35]'
+                  : 'text-[#1A1A1A]/85 hover:text-[#183D35]'
+                : safarisActive
+                  ? 'text-[#F8F7F4]'
+                  : 'text-[#F8F7F4]/90 hover:text-[#F8F7F4]'
+            }`}
+          >
+            Safaris
+          </Link>
+
+          <div ref={discoverRef} className="relative">
+            <button
+              type="button"
+              aria-expanded={discoverOpen}
+              aria-controls="desktop-discover-menu"
+              onClick={() => setDiscoverOpen((open) => !open)}
+              className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 whitespace-nowrap py-2 text-[0.84rem] font-medium tracking-[0.06em] transition-colors duration-300 ${
+                solidHeader
+                  ? discoverActive || discoverOpen
+                    ? 'text-[#183D35]'
+                    : 'text-[#1A1A1A]/85 hover:text-[#183D35]'
+                  : discoverActive || discoverOpen
+                    ? 'text-[#F8F7F4]'
+                    : 'text-[#F8F7F4]/90 hover:text-[#F8F7F4]'
+              }`}
+            >
+              <span>Discover Africa</span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform duration-300 ${
+                  discoverOpen ? 'rotate-180' : ''
+                }`}
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+            </button>
+
+            <AnimatePresence initial={false}>
+              {discoverOpen && (
+                <motion.div
+                  id="desktop-discover-menu"
+                  initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReduced ? undefined : { opacity: 0, y: 4 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute left-0 top-full mt-3 w-[340px] rounded-[4px] border border-[#1A1A1A]/14 bg-[#F8F7F4] p-2 text-[#1A1A1A] shadow-xl"
+                >
+                  {DISCOVER_AFRICA_PILLARS.map((pillar) => {
+                    const isCurrent = pathname === pillar.href;
+                    return (
+                      <Link
+                        key={pillar.id}
+                        href={pillar.href}
+                        aria-current={isCurrent ? 'page' : undefined}
+                        onClick={() => setDiscoverOpen(false)}
+                        className={`flex items-center justify-between gap-3 rounded-[3px] px-3.5 py-2.5 transition-colors hover:bg-[#E8E2D8]/60 ${
+                          isCurrent ? 'bg-[#E8E2D8]/70 text-[#183D35]' : ''
+                        }`}
+                      >
+                        <span className="min-w-0">
+                          <span className="block text-sm font-medium text-[#1A1A1A]">
+                            {pillar.title}
+                          </span>
+                          <span className="block text-xs text-[#595651]">
+                            {pillar.subtitle}
+                          </span>
+                        </span>
+                        <ArrowUpRight
+                          className="h-3.5 w-3.5 shrink-0 text-[#7A5F3A]"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    );
+                  })}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {SECONDARY_NAV_ITEMS.map((item) => {
             const active =
               !item.href.includes('#') && pathname.startsWith(item.href);
             return (
@@ -81,7 +192,8 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`editorial-link py-2 text-[0.84rem] font-medium tracking-[0.06em] transition-colors duration-300 ${
+                onClick={() => setDiscoverOpen(false)}
+                className={`editorial-link whitespace-nowrap py-2 text-[0.84rem] font-medium tracking-[0.06em] transition-colors duration-300 ${
                   solidHeader
                     ? active
                       ? 'text-[#183D35]'
@@ -98,8 +210,11 @@ export function Navbar() {
 
           <button
             type="button"
-            onClick={() => openBooking()}
-            className={`min-h-[44px] cursor-pointer whitespace-nowrap rounded-[4px] px-5 py-2.5 text-[0.78rem] font-medium tracking-[0.12em] uppercase transition-all duration-400 ${
+            onClick={() => {
+              setDiscoverOpen(false);
+              openBooking();
+            }}
+            className={`min-h-[44px] cursor-pointer whitespace-nowrap rounded-[4px] px-4 py-2.5 text-[0.78rem] font-medium tracking-[0.12em] uppercase transition-all duration-400 lg:px-5 ${
               solidHeader
                 ? 'bg-[#183D35] text-[#F8F7F4] hover:bg-[#112B25]'
                 : 'border border-[#F8F7F4]/60 bg-[#F8F7F4]/10 text-[#F8F7F4] backdrop-blur-xs hover:border-[#F8F7F4] hover:bg-[#F8F7F4] hover:text-[#1A1A1A]'
@@ -115,6 +230,7 @@ export function Navbar() {
             type="button"
             onClick={() => {
               setMobileOpen(false);
+              setDiscoverOpen(false);
               openBooking();
             }}
             className={`min-h-[44px] cursor-pointer whitespace-nowrap rounded-[4px] px-3.5 py-2 text-xs font-medium tracking-[0.1em] uppercase transition-colors duration-300 ${
@@ -159,16 +275,16 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-[#E8E2D8] bg-[#F8F7F4] text-[#1A1A1A] md:hidden"
+            className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-t border-[#E8E2D8] bg-[#F8F7F4] text-[#1A1A1A] md:hidden"
           >
-            <div className="editorial-container py-8">
+            <div className="editorial-container py-6">
               <ul className="divide-y divide-[#E8E2D8]">
                 <li>
                   <Link
                     href="/"
                     onClick={() => setMobileOpen(false)}
                     aria-current={pathname === '/' ? 'page' : undefined}
-                    className={`flex items-center justify-between py-4 font-serif text-3xl transition-colors ${
+                    className={`flex items-center justify-between py-3.5 font-serif text-2xl transition-colors ${
                       pathname === '/' ? 'text-[#183D35]' : 'text-[#1A1A1A]'
                     }`}
                   >
@@ -179,7 +295,7 @@ export function Navbar() {
                     />
                   </Link>
                 </li>
-                {NAV_ITEMS.map((item) => {
+                {SECONDARY_NAV_ITEMS.map((item) => {
                   const active =
                     !item.href.includes('#') && pathname.startsWith(item.href);
                   return (
@@ -188,7 +304,7 @@ export function Navbar() {
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
                         aria-current={active ? 'page' : undefined}
-                        className={`flex items-center justify-between py-4 font-serif text-3xl transition-colors ${
+                        className={`flex items-center justify-between py-3.5 font-serif text-2xl transition-colors ${
                           active ? 'text-[#183D35]' : 'text-[#1A1A1A]'
                         }`}
                       >
@@ -203,7 +319,39 @@ export function Navbar() {
                 })}
               </ul>
 
-              <div className="mt-8 space-y-4 border-t border-[#E8E2D8] pt-6">
+              <div className="mt-6 border-t border-[#E8E2D8] pt-5">
+                <p className="type-label mb-3 text-[#7A5F3A]">
+                  Discover Africa
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  {DISCOVER_AFRICA_PILLARS.map((pillar) => {
+                    const isCurrent = pathname === pillar.href;
+                    return (
+                      <Link
+                        key={pillar.id}
+                        href={pillar.href}
+                        onClick={() => setMobileOpen(false)}
+                        aria-current={isCurrent ? 'page' : undefined}
+                        className={`flex min-h-[44px] items-center justify-between gap-2 rounded-[4px] border px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                          isCurrent
+                            ? 'border-[#183D35] bg-[#183D35] text-[#F8F7F4]'
+                            : 'border-[#1A1A1A]/14 bg-[#F8F7F4] text-[#1A1A1A] hover:border-[#183D35]'
+                        }`}
+                      >
+                        <span className="truncate">{pillar.title}</span>
+                        <ArrowUpRight
+                          className={`h-3.5 w-3.5 shrink-0 ${
+                            isCurrent ? 'text-[#D5BE9B]' : 'text-[#7A5F3A]'
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="mt-6 space-y-4 border-t border-[#E8E2D8] pt-5">
                 <button
                   type="button"
                   onClick={() => {

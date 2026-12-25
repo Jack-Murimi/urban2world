@@ -382,7 +382,7 @@ export const SAFARI_DESTINATIONS: SafariDestination[] = [
 export const DISCOVER_AFRICA_PILLARS: DiscoverAfricaPillar[] = [
   {
     id: 'safaris',
-    title: 'Private Safaris',
+    title: 'Safaris',
     subtitle: 'Witness the Big Five',
     description:
       'Dedicated 4×4 Land Cruisers with pop-up roofs and local driver-guides—set your own morning departures and linger at every sighting.',
@@ -412,7 +412,7 @@ export const DISCOVER_AFRICA_PILLARS: DiscoverAfricaPillar[] = [
   },
   {
     id: 'activities',
-    title: 'Signature Activities',
+    title: 'Activities',
     subtitle: 'Beyond the game drive',
     description:
       'Sunrise hot-air balloon flights, Lake Naivasha hippo boat safaris, Crescent Island walks, cultural visits, and Indian Ocean dhow cruises.',

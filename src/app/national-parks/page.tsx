@@ -7,6 +7,7 @@ import { IMAGE_CONTENT } from '@/data/imageContent';
 import { SAFARI_PACKAGES } from '@/data/safaris';
 import { BookButton } from '@/components/booking/BookButton';
 import { Reveal } from '@/components/motion/Reveal';
+import { DiscoverCategoryBar } from '@/components/safaris/DiscoverCategoryBar';
 import { getBreadcrumbSchema, JsonLd } from '@/components/seo/JsonLd';
 import { getSocialMetadata } from '@/lib/socialMetadata';
 
@@ -69,6 +70,8 @@ export default function NationalParksPage() {
           </div>
         </div>
       </section>
+
+      <DiscoverCategoryBar activePath="/national-parks" />
 
       {/* Parks Editorial Grid */}
       <section className="section-space bg-[#F8F7F4] text-[#1A1A1A]">
