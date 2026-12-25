@@ -82,7 +82,7 @@ export default function HomePage() {
                 href="/safaris"
                 className="editorial-link min-h-[44px] py-2 text-xs font-medium tracking-[0.12em] uppercase text-[#183D35] hover:text-[#1A1A1A]"
               >
-                <span>Explore All 19 Itineraries</span>
+                <span>Explore All {SAFARI_PACKAGES.length} Itineraries</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </Reveal>
@@ -159,7 +159,7 @@ export default function HomePage() {
                 href="/safaris"
                 className="editorial-link min-h-[44px] py-2 text-xs font-medium tracking-[0.12em] uppercase text-[#183D35] hover:text-[#1A1A1A]"
               >
-                <span>View All 19 Trips</span>
+                <span>View All {SAFARI_PACKAGES.length} Trips</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </Reveal>
@@ -182,7 +182,7 @@ export default function HomePage() {
               href="/safaris"
               className="inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-[4px] bg-[#183D35] px-8 py-3.5 text-xs font-medium tracking-[0.14em] uppercase text-[#F8F7F4] transition-colors duration-300 hover:bg-[#112B25] sm:w-auto"
             >
-              <span>View All 19 Safari Plans</span>
+              <span>View All {SAFARI_PACKAGES.length} Safari Plans</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -206,7 +206,7 @@ export default function HomePage() {
                 className="lg:border-b lg:border-[#E8E2D8]"
               >
                 <Link
-                  href={`/safaris${pillar.filterQuery}`}
+                  href={pillar.href}
                   className="group flex items-center gap-4 py-5 transition-colors duration-300 sm:gap-5 sm:py-6"
                 >
                   <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[4px] bg-[#1A1A1A] sm:h-24 sm:w-24">
@@ -255,7 +255,7 @@ export default function HomePage() {
               </p>
               <div className="pt-1">
                 <Link
-                  href="/safaris#accommodation-tiers"
+                  href="/accommodations"
                   className="editorial-link min-h-[44px] py-2 text-xs font-medium tracking-[0.12em] uppercase text-[#D5BE9B] hover:text-[#F8F7F4]"
                 >
                   <span>Compare All Lodge Tiers</span>

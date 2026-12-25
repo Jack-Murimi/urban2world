@@ -79,7 +79,7 @@ export interface DiscoverAfricaPillar {
   title: string;
   subtitle: string;
   description: string;
-  filterQuery: string;
+  href: string;
   image: string;
   imageAlt: string;
 }
@@ -386,7 +386,7 @@ export const DISCOVER_AFRICA_PILLARS: DiscoverAfricaPillar[] = [
     subtitle: 'Witness the Big Five',
     description:
       'Dedicated 4×4 Land Cruisers with pop-up roofs and local driver-guides—set your own morning departures and linger at every sighting.',
-    filterQuery: '?style=Private+Guide',
+    href: '/safaris',
     image: IMAGE_CONTENT.safariTanzaniaSerengeti.src,
     imageAlt: IMAGE_CONTENT.safariTanzaniaSerengeti.alt,
   },
@@ -396,7 +396,7 @@ export const DISCOVER_AFRICA_PILLARS: DiscoverAfricaPillar[] = [
     subtitle: 'Iconic reserves & conservancies',
     description:
       'From Masai Mara, Amboseli, and Ol’ Pejeta to Serengeti, Bwindi, Etosha, and Okavango Delta—curated around habitat diversity.',
-    filterQuery: '',
+    href: '/national-parks',
     image: IMAGE_CONTENT.safariKenyaMara.src,
     imageAlt: IMAGE_CONTENT.safariKenyaMara.alt,
   },
@@ -406,7 +406,7 @@ export const DISCOVER_AFRICA_PILLARS: DiscoverAfricaPillar[] = [
     subtitle: 'Silver, Gold & Platinum stays',
     description:
       'Handpicked canvas tented camps, waterhole lodges, and coastal retreats matched to your comfort preference and budget.',
-    filterQuery: '#accommodation-tiers',
+    href: '/accommodations',
     image: IMAGE_CONTENT.safariLuxuryLodge.src,
     imageAlt: IMAGE_CONTENT.safariLuxuryLodge.alt,
   },
@@ -416,7 +416,7 @@ export const DISCOVER_AFRICA_PILLARS: DiscoverAfricaPillar[] = [
     subtitle: 'Beyond the game drive',
     description:
       'Sunrise hot-air balloon flights, Lake Naivasha hippo boat safaris, Crescent Island walks, cultural visits, and Indian Ocean dhow cruises.',
-    filterQuery: '?style=Safari+%26+Beach',
+    href: '/activities',
     image: IMAGE_CONTENT.safariKenyaCoast.src,
     imageAlt: IMAGE_CONTENT.safariKenyaCoast.alt,
   },
@@ -426,7 +426,7 @@ export const DISCOVER_AFRICA_PILLARS: DiscoverAfricaPillar[] = [
     subtitle: 'Follow the wildebeest herds',
     description:
       'Time your itinerary between July and October in the Masai Mara and Northern Serengeti for dramatic Mara River crossings.',
-    filterQuery: '?destination=tanzania',
+    href: '/great-migration',
     image: IMAGE_CONTENT.safariKenyaSamburu.src,
     imageAlt: IMAGE_CONTENT.safariKenyaSamburu.alt,
   },
@@ -436,7 +436,7 @@ export const DISCOVER_AFRICA_PILLARS: DiscoverAfricaPillar[] = [
     subtitle: 'Encounter mountain gorillas',
     description:
       'Permit-secured rainforest treks into Uganda’s Bwindi Impenetrable National Park paired with Kibale chimpanzees and savannah parks.',
-    filterQuery: '?destination=uganda',
+    href: '/gorilla-trekking',
     image: IMAGE_CONTENT.safariUgandaGorilla.src,
     imageAlt: IMAGE_CONTENT.safariUgandaGorilla.alt,
   },

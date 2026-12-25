@@ -5,6 +5,11 @@ import { gotoReady } from './helpers';
 const routes = [
   '/',
   '/safaris',
+  '/national-parks',
+  '/accommodations',
+  '/activities',
+  '/great-migration',
+  '/gorilla-trekking',
   '/about',
   '/contact',
   '/safaris/18-days-kenya-big-five-spectacle-and-beach',

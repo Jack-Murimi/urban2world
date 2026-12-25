@@ -6,7 +6,7 @@ import { BookButton } from '@/components/booking/BookButton';
 import { Reveal } from '@/components/motion/Reveal';
 import { ParallaxFrame } from '@/components/motion/ParallaxFrame';
 import { IMAGE_CONTENT } from '@/data/imageContent';
-import { SAFARI_PROMISES } from '@/data/safaris';
+import { SAFARI_PACKAGES, SAFARI_PROMISES } from '@/data/safaris';
 import { getBreadcrumbSchema, JsonLd } from '@/components/seo/JsonLd';
 import { getSocialMetadata } from '@/lib/socialMetadata';
 
@@ -61,7 +61,7 @@ export default function AboutPage() {
                   href="/safaris"
                   className="editorial-link min-h-[44px] py-2 text-[0.78rem] font-medium tracking-[0.14em] uppercase text-[#F8F7F4]/90 hover:text-[#D5BE9B]"
                 >
-                  <span>Browse All 19 Safaris</span>
+                  <span>Browse All {SAFARI_PACKAGES.length} Safaris</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>

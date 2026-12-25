@@ -8,7 +8,7 @@ describe('sitemap', () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
 
-    expect(entries).toHaveLength(SAFARI_PACKAGES.length + 4);
+    expect(entries).toHaveLength(SAFARI_PACKAGES.length + 9);
     expect(new Set(urls).size).toBe(urls.length);
 
     for (const entry of entries) {

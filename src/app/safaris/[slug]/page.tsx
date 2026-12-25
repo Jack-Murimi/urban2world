@@ -210,7 +210,7 @@ export default async function SafariDetailPage({
               href="/safaris"
               className="editorial-link min-h-[44px] py-2 text-xs font-medium tracking-[0.12em] uppercase text-[#183D35]"
             >
-              <span>View All 19 Itineraries</span>
+              <span>View All {SAFARI_PACKAGES.length} Itineraries</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>

@@ -76,7 +76,7 @@ export function Footer() {
                   href="/safaris"
                   className="editorial-link py-1.5 text-[#D5BE9B] transition-colors hover:text-[#F8F7F4]"
                 >
-                  <span>View All 19 Safaris</span>
+                  <span>View All {SAFARI_PACKAGES.length} Safaris</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </li>
@@ -139,12 +139,42 @@ export function Footer() {
         </div>
 
         {/* Bottom Hairline Bar */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#F8F7F4]/12 pt-8 text-xs text-[#F8F7F4]/68 sm:mt-16 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#F8F7F4]/12 pt-8 text-xs text-[#F8F7F4]/68 sm:mt-16 sm:flex-row sm:flex-wrap sm:items-center">
           <p>
             © {new Date().getFullYear()} {SITE_CONFIG.brandName}. Tailor-Made
             African Safaris &amp; Coastal Retreats.
           </p>
-          <div className="flex items-center gap-8">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link
+              href="/national-parks"
+              className="py-1.5 transition-colors hover:text-[#F8F7F4]"
+            >
+              National Parks
+            </Link>
+            <Link
+              href="/accommodations"
+              className="py-1.5 transition-colors hover:text-[#F8F7F4]"
+            >
+              Accommodations
+            </Link>
+            <Link
+              href="/activities"
+              className="py-1.5 transition-colors hover:text-[#F8F7F4]"
+            >
+              Activities
+            </Link>
+            <Link
+              href="/great-migration"
+              className="py-1.5 transition-colors hover:text-[#F8F7F4]"
+            >
+              Great Migration
+            </Link>
+            <Link
+              href="/gorilla-trekking"
+              className="py-1.5 transition-colors hover:text-[#F8F7F4]"
+            >
+              Gorilla Trekking
+            </Link>
             <Link
               href="/about"
               className="py-1.5 transition-colors hover:text-[#F8F7F4]"
@@ -155,7 +185,7 @@ export function Footer() {
               href="/contact"
               className="py-1.5 transition-colors hover:text-[#F8F7F4]"
             >
-              Contact &amp; Proposals
+              Contact
             </Link>
           </div>
         </div>

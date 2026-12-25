@@ -6,6 +6,7 @@ import {
   ACCOMMODATION_TIERS,
   SAFARI_CLIENT_BRIEF_CHECKLIST,
   SAFARI_FAQS,
+  SAFARI_PACKAGES,
   SAFARI_PROMISES,
 } from '@/data/safaris';
 import { Reveal } from '@/components/motion/Reveal';
@@ -91,7 +92,7 @@ export default async function SafarisPage({
                 href="#browse-safaris"
                 className="editorial-link min-h-[44px] py-2 text-[0.78rem] font-medium tracking-[0.14em] uppercase text-[#F8F7F4]/90 hover:text-[#D5BE9B]"
               >
-                <span>Browse All 19 Itineraries</span>
+                <span>Browse All {SAFARI_PACKAGES.length} Itineraries</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
